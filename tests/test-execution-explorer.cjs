@@ -1,3 +1,5 @@
+const { launchBrowser, newTestPage } = require('./browser.cjs');
+const {withCanvas}=require('./preview-fixture.cjs');
 const { chromium } = require("playwright"),
   packed = require("@sparticuz/chromium").default,
   assert = require("assert").strict,
@@ -20,14 +22,11 @@ const original = `function onClick(event, context) {
   return total;
 }`;
 (async () => {
-  const b = await chromium.launch({
-      headless: true,
-      executablePath: await packed.executablePath(),
-      args: packed.args,
-    }),
-    p = await b.newPage({ viewport: { width: 1440, height: 1050 } }),
+  const b = await launchBrowser(),
+    p = await newTestPage(b, { viewport: { width: 1440, height: 1050 } }),
     errors = [],
     checks = [];
+  withCanvas(p);
   p.on("pageerror", (e) => errors.push(e.stack));
   p.on("dialog", (d) => d.accept());
   async function check(name, fn) {
@@ -44,7 +43,7 @@ const original = `function onClick(event, context) {
   async function pair(name, view) {
     await p
       .waitForFunction(
-        () => !document.getElementById("toast").classList.contains("show"),
+        () => !(window.StudioDocument || document).getElementById("toast").classList.contains("show"),
         { timeout: 3500 },
       )
       .catch(() => {});
@@ -156,7 +155,7 @@ const original = `function onClick(event, context) {
       async () => {
         await p.evaluate(() => SS.showDebugTimeline());
         await p.waitForFunction(
-          () => document.querySelectorAll(".ss-event-step").length > 10,
+          () => (window.StudioDocument || document).querySelectorAll(".ss-event-step").length > 10,
         );
         assert(await p.locator("#ss-debug-scrubber").isVisible());
         assert(await p.locator("#ss-debug-fork-map svg").isVisible());
@@ -177,9 +176,9 @@ const original = `function onClick(event, context) {
         await p.waitForFunction(() => state.debugSession.state === "finished");
         const x = await p.evaluate(() => ({
           result: SS.debugEvents[0].result,
-          original: document.querySelector("#block-0-1 .quote-total")
+          original: (window.StudioDocument || document).querySelector("#block-0-1 .quote-total")
             .textContent,
-          preview: document.querySelector("#ss-debug-projection .quote-total")
+          preview: (window.StudioDocument || document).querySelector("#ss-debug-projection .quote-total")
             ?.textContent,
         }));
         assert.equal(x.result, 164);
@@ -223,7 +222,7 @@ const original = `function onClick(event, context) {
           ),
         );
         await p.waitForFunction(
-          () => !document.getElementById("dbg-apply-edits").disabled,
+          () => !(window.StudioDocument || document).getElementById("dbg-apply-edits").disabled,
         );
         assert.equal(
           await p.evaluate(() => state.debugSession.getLocals().subtotal),
@@ -245,9 +244,9 @@ const original = `function onClick(event, context) {
         await p.waitForFunction(() => state.debugSession.state === "finished");
         const x = await p.evaluate(() => ({
           result: SS.debugEvents[0].result,
-          preview: document.querySelector("#ss-debug-projection .quote-total")
+          preview: (window.StudioDocument || document).querySelector("#ss-debug-projection .quote-total")
             .textContent,
-          original: document.querySelector("#block-0-1 .quote-total")
+          original: (window.StudioDocument || document).querySelector("#block-0-1 .quote-total")
             .textContent,
           branchPoint: state.debugSession
             .getTimeline()
@@ -311,7 +310,7 @@ const original = `function onClick(event, context) {
         _runHandler(
           "var x=1;",
           { type: "click" },
-          document.getElementById("block-0-1"),
+          (window.StudioDocument || document).getElementById("block-0-1"),
         );
       });
       await p.waitForTimeout(50);

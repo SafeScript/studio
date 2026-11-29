@@ -81,7 +81,9 @@ A section is a layout row. It holds an array of blocks.
   "gap": "24px",
   "customCSS": "",
   "mobileLayout": "",
-  "mobileBreakpoint": 768,
+  "desktopColumns": "",
+  "mobileMinColumnWidth": 180,
+  "mobileScrollWidth": 720,
   "blocks": [ ... ]
 }
 ```
@@ -92,7 +94,11 @@ A section is a layout row. It holds an array of blocks.
 
 **bg** options: `""` (default surface), `"tint"` (accent tint), `"gradient"` (brand gradient with white text).
 
-**mobileLayout** options: `""` (stack), `"accordion"` (one-at-a-time expand), `"tabs"` (tab bar), `"carousel"` (horizontal swipe).
+**mobileLayout** options: `""` or `"stack"` (full-width columns), `"wrap"` (wrap at the minimum column width), `"desktop"` (retain the desktop grid), `"scroll"` (retain a minimum grid width and scroll sideways), `"accordion"`, `"tabs"`, `"carousel"`. Mobile arrangements apply at canvas widths below 768px. Desktop remains the authored grid; tabs and carousel do not hide desktop columns. The old `mobileBreakpoint` field does not configure this threshold.
+
+**desktopColumns** overrides the layout grid when nonempty. Use up to 12 space-separated positive widths in `fr`, `%`, `px`, or `auto`, e.g. `4fr 1fr` or `80% 20%`. An all-percentage grid is treated as proportional tracks so gaps do not add overflow. Empty inherits `layoutKey`.
+
+**mobileMinColumnWidth** defaults to 180px, bounded to 120–1200px; it applies to `wrap`. Wrapped columns use the desktop weights where possible while respecting their minimum width. **mobileScrollWidth** defaults to 720px, bounded to 320–2400px; it applies to `scroll`. These fields are supported in nested tool sections and survive project JSON and HTML export. Tables retain native table structure and receive a horizontally scrollable container when needed. See [responsive layouts](docs/responsive-layouts.md).
 
 ## 4. Block Object
 
@@ -638,3 +644,13 @@ Set `toolOptions` with metatype values:
 | Setting `toolOptions` on a tool that has none | Check §8 for available options | Not all tools have configurable options |
 | `bg: "blue"` on a section | `bg: "gradient"` or `bg: "tint"` | bg is a preset, not a color — use customCSS for arbitrary colors |
 | Putting handlers inside `tools[].structure` with page-level indices | Use indices relative to the tool's own sections | Tool handlers are scoped to the tool's structure |
+
+## Content security
+
+Use SafeScript handler definitions for behavior. Native HTML scripts, inline event attributes, embedded documents, resource-loading CSS, and attributes/classes that impersonate Studio or Qbix controls are removed. Keep styling within the supported inline declaration and class-style formats. Uploaded raster assets work offline; project JSON cannot grant external resource, account, or native-tool permissions.
+
+A connected host must explicitly allow native tools and validate their options. Shared previews receive no native tools or account capabilities. Publication requires the host's authenticated validation-and-save integration. See [content security and host setup](docs/security.md).
+
+Shared previews also start without resource grants, including same-origin resources. A reviewer's explicit approval applies only to that preview. Do not depend on imported JSON or previously saved authoring permissions to load external assets.
+
+Studio uses native allocation preflights and a timed worker for protected string, JSON, and regex operations. Keep workloads small. Protected native callbacks and iterator results need explicit adapters; use resumable loops, `match`, or `exec` instead. Trusted native host functions are outside the worker watchdog. See the [execution limits](docs/security.md#execution-limits) for exact bounds.

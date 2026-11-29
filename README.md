@@ -21,6 +21,7 @@ The editor runs from a **self-contained HTML file**. **No server, account, or de
 - [Explore what could happen](#explore-what-could-happen)
 - [Connect a living application](#connect-a-living-application)
 - [See it in action](#see-it-in-action)
+- [Content security](#content-security)
 - [Go deeper](#go-deeper)
 
 ## Open it and make something
@@ -32,7 +33,11 @@ git clone https://github.com/SafeScript/studio.git
 cd studio
 ```
 
-Choose a template, select something on the canvas, and make it yours. Switch from **Edit** to **Test** to try its behavior. Export your project to keep a portable copy.
+Tap **Create in a minute →**, choose a personal page, small business page, or interactive demo, and give it a name. The starter guides you through editing the headline, trying the working button, and downloading your project. You can also choose from the full template gallery.
+
+On a phone, open a hosted copy of the editor in your mobile browser. A static host is enough; the editor requires no account or application backend. Downloaded HTML may open as a file preview on mobile, so use the hosted URL for editing.
+
+**[Make your first page, including on mobile →](docs/getting-started.md)**
 
 ## Know your workspace
 
@@ -53,6 +58,8 @@ Start with **98 templates, 41 layouts, and 75 tools**, then add your own. Build 
 ## Create wherever you are
 
 Use the desktop canvas or the phone editor's bottom navigation and slide-up panels. Revise copy, adjust a theme, add content, or inspect a handler on the go. Give the page itself responsive grids, tabs, accordions, carousels, and drawers.
+
+Choose mobile behavior per section: stack, wrap, retain desktop ratios such as 80/20, or scroll horizontally. Tables keep their rows and columns. Manage these settings from the same Properties controls on desktop and mobile, including inside nested layouts. **[Responsive-layout guide →](docs/responsive-layouts.md)**
 
 ![Mobile Properties and Add sheets, with the bottom navigation explained](docs/images/mobile-drawers.svg)
 
@@ -91,6 +98,12 @@ Connect Safe Studio to **[Qbix Platform](https://github.com/Qbix/Platform)** to 
 ![Safe Studio desktop editor with a landing page, properties, and handlers](final-screenshots/03-desktop.png)
 
 **[Browse desktop and mobile screenshots, debugging captures, and SVG illustrations →](docs/screenshots.md)**
+
+## Content security
+
+Imported content is sanitized before rendering. The canvas runs in a script-disabled sandbox; page behavior uses scoped SafeScript handlers. External resources require editor or host grants, and native Qbix tools require an explicit host allowlist and validated options.
+
+**[Content security and trusted host setup →](docs/security.md)** · **[Security verification →](SECURITY-VERIFICATION.md)**
 
 ## Go deeper
 

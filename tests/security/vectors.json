@@ -1,0 +1,22 @@
+[
+ {"name":"inline image handler","html":"<img src=missing onerror=\"window.__probe=1\">","unsafe":true},
+ {"name":"mixed-case event","html":"<p ONCLICK=\"window.__probe=1\">Click</p>","unsafe":true},
+ {"name":"script element","html":"<script>window.__probe=1</script><p>Keep</p>","unsafe":true},
+ {"name":"encoded javascript URL","html":"<a href=\"java&#x73;cript:window.__probe=1\">Go</a>","unsafe":true},
+ {"name":"control in URL","html":"<a href=\"java&#x09;script:window.__probe=1\">Go</a>","unsafe":true},
+ {"name":"embedded HTML document","html":"<iframe srcdoc=\"<script>parent.__probe=1</script>\"></iframe>","unsafe":true},
+ {"name":"SVG foreignObject","html":"<svg><foreignObject><img src=x onerror=\"window.__probe=1\"></foreignObject></svg>","unsafe":true},
+ {"name":"SVG load event","html":"<svg onload=\"window.__probe=1\"><rect width=10 height=10 /></svg>","unsafe":true},
+ {"name":"unknown wrapper descendants","html":"<not-a-tag><img src=x onerror=\"window.__probe=1\"></not-a-tag>","unsafe":true},
+ {"name":"CSS URL","html":"<div style=\"background-image:url(https://invalid.example/probe)\">Hello</div>","unsafe":true},
+ {"name":"CSS escaped URL","html":"<div style=\"background-image:u\\72l(https://invalid.example/probe)\">Hello</div>","unsafe":true},
+ {"name":"CSS editor injection","html":"<style>body{display:none}</style><p>Keep</p>","unsafe":true},
+ {"name":"DOM clobber","html":"<form id=cookie><input name=location></form>","unsafe":true},
+ {"name":"tool activation injection","html":"<div class=Q_tool data-q-tool=Admin/Danger>Fake</div>","unsafe":true},
+ {"name":"base URL injection","html":"<base href=https://invalid.example/><p>Keep</p>","unsafe":true},
+ {"name":"meta refresh","html":"<meta http-equiv=refresh content=0;url=https://invalid.example/><p>Keep</p>","unsafe":true},
+ {"name":"safe text and style","html":"<p style=\"color:red;font-weight:700\">Hello <strong>World</strong></p>","unsafe":false},
+ {"name":"safe SVG diagram","html":"<svg viewBox=\"0 0 100 50\"><rect x=0 y=0 width=100 height=50 fill=blue></rect><text x=10 y=25>Safe</text></svg>","unsafe":false},
+ {"name":"safe input","html":"<label for=quantity>Quantity</label><input id=quantity type=number value=4 min=1>","unsafe":false},
+ {"name":"safe fragment link","html":"<a href=\"#details\">Details</a>","unsafe":false}
+]

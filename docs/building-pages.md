@@ -68,6 +68,8 @@ Browse **98 templates**, **41 layouts**, and **75 tools** covering content, medi
 
 Select sections and blocks to adjust their content, grids, backgrounds, spacing, and properties. Move, resize, duplicate, or reorder elements. Use the Outline to find items and navigate nested structures.
 
+In **section Properties → Responsive layout**, inherit the desktop grid or specify columns such as `4fr 1fr` for 80/20. Independently choose how that section behaves on phones: full-width stacking, wrapping at a minimum width, keeping desktop proportions, or horizontal scrolling. Tabs, accordion, and carousel remain available. The same controls apply to internal sections of nested tools, and exports preserve them. [See the responsive-layout guide](responsive-layouts.md).
+
 Choose among six palettes and light/dark appearance, then refine fonts, colors, classes, and custom CSS. Store local images and alt text in Assets and reuse them across blocks. Page and project JSON exports carry those assets. Page properties include title, description, and social metadata for HTML export.
 
 ![Landing page being edited](../final-screenshots/03-desktop.png)

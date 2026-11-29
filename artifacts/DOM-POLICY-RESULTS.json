@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "name": "The base DOM sanitizer checks descendants of unknown wrappers",
+      "ok": true,
+      "detail": "<img><p>Kept</p>"
+    },
+    {
+      "name": "A host HTML hook cannot relax SafeScript hard denials",
+      "ok": true,
+      "detail": "<p>Kept</p>"
+    },
+    {
+      "name": "Escaped CSS URLs fail before a DOM mutation commits",
+      "ok": true,
+      "detail": {
+        "state": "finished",
+        "errors": [
+          "SafeScript: CSS value for \"background\" contains forbidden pattern (url(), expression(), or -moz-binding are not allowed)"
+        ],
+        "background": ""
+      }
+    },
+    {
+      "name": "Standalone DOM sessions have a usable scoped Q stub",
+      "ok": true,
+      "detail": {
+        "state": "finished"
+      }
+    }
+  ],
+  "passed": 4,
+  "failed": 0
+}

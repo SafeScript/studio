@@ -1,0 +1,599 @@
+{
+  "checks": [
+    {
+      "name": "First-run screen avoids duplicate actions and collapsed debugger",
+      "ok": true,
+      "detail": {
+        "empty": true,
+        "canvasAdd": "none",
+        "propsAdd": 0,
+        "dockHeight": 0
+      }
+    },
+    {
+      "name": "Quick-start walkthrough progresses, skips, and works without Q.js",
+      "ok": true,
+      "detail": {
+        "qAbsent": true,
+        "steps": 6,
+        "headerReopen": true,
+        "keyboardNavigation": true
+      }
+    },
+    {
+      "name": "App boot and runtime globals",
+      "ok": true,
+      "detail": {
+        "safeScript": "object",
+        "cm": true,
+        "sections": 0
+      }
+    },
+    {
+      "name": "All 98 page templates have valid layout references and render by category",
+      "ok": true,
+      "detail": {
+        "templates": 98,
+        "categories": 12,
+        "bad": []
+      }
+    },
+    {
+      "name": "All 41 layouts produce valid DOM sections",
+      "ok": true,
+      "detail": {
+        "layouts": 41,
+        "rendered": 41
+      }
+    },
+    {
+      "name": "All 75 palette tools render as blocks",
+      "ok": true,
+      "detail": {
+        "tools": 75,
+        "rendered": 75
+      }
+    },
+    {
+      "name": "Selection and property panel",
+      "ok": true,
+      "detail": {
+        "sectionSelected": true
+      }
+    },
+    {
+      "name": "Page tabs, theme palette, and device preview controls",
+      "ok": true,
+      "detail": {
+        "before": 1,
+        "added": 2,
+        "palette": "rose",
+        "bg": "light",
+        "device": "mobile",
+        "deviceClass": "dev-mobile"
+      }
+    },
+    {
+      "name": "Tool picker changes a block tool through the UI",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "selectedTool": "Streams/html"
+      }
+    },
+    {
+      "name": "Qbix Test mode mounts real root and nested tool instances and cleans them up",
+      "ok": true,
+      "detail": {
+        "active": {
+          "setup": [
+            {
+              "name": "Q/rating",
+              "options": {
+                "value": 4,
+                "max": 5
+              }
+            },
+            {
+              "name": "Streams/html",
+              "options": {
+                "publisherId": "demo",
+                "streamName": "nested"
+              }
+            }
+          ],
+          "activate": [
+            "Q/rating",
+            "Streams/html"
+          ],
+          "status": "Qbix runtime connected. 2 live tool(s) active with this app session.\nRuntime details",
+          "root": 1,
+          "nested": "Streams/html"
+        },
+        "cleanup": {
+          "removed": 2,
+          "previewMode": false,
+          "restored": true
+        },
+        "standaloneFallback": true
+      }
+    },
+    {
+      "name": "Qbix runtime help explains host setup and current availability",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "mentionsHostSetup": true,
+        "mentionsSession": true
+      }
+    },
+    {
+      "name": "Class manager, font manager, and clone dialog open/close",
+      "ok": true,
+      "detail": {
+        "classOpen": true,
+        "fontOpen": true,
+        "cloneOpen": true
+      }
+    },
+    {
+      "name": "Custom tool create/edit workflow",
+      "ok": true,
+      "detail": {
+        "tool": {
+          "id": "_custom/review-card",
+          "name": "Review Card",
+          "icon": "🔧",
+          "desc": "Automated test tool",
+          "cat": "custom",
+          "kind": "custom",
+          "template": "<div style=\"min-height:40px;padding-top:16px;padding-right:16px;padding-bottom:16px;padding-left:16px;\">Tool content — add blocks here</div>",
+          "structure": {
+            "sections": [
+              {
+                "layoutKey": "text-full",
+                "blocks": [
+                  {
+                    "role": "heading",
+                    "highlighted": false,
+                    "tool": "Streams/html",
+                    "content": null
+                  },
+                  {
+                    "role": "text",
+                    "highlighted": false,
+                    "tool": "Streams/html",
+                    "content": null
+                  }
+                ],
+                "customId": "Root"
+              }
+            ],
+            "handlers": {},
+            "classStyles": {}
+          }
+        },
+        "editing": "_custom/review-card"
+      }
+    },
+    {
+      "name": "Create and edit nested section layouts inside page blocks and sections",
+      "ok": true,
+      "detail": {
+        "created": {
+          "editing": true,
+          "layout": "hero-split",
+          "blocks": 2
+        },
+        "layouts": [
+          "hero-split",
+          "text-3col"
+        ],
+        "mobileColumns": "212px",
+        "sectionAppend": {
+          "blocks": 3,
+          "tool": "_custom/nested-layout-3",
+          "nested": 1
+        }
+      }
+    },
+    {
+      "name": "Mobile device preview stacks page and nested section grids",
+      "ok": true,
+      "detail": {
+        "section": "1070px",
+        "nested": "990px",
+        "device": "dev-mobile"
+      }
+    },
+    {
+      "name": "Nested custom layouts can be edited recursively and return through the editor stack",
+      "ok": true,
+      "detail": {
+        "innerId": "_custom/nested-layout-4",
+        "innerBackLabel": true,
+        "crumbText": "📄 Untitled Page\n›\n▦ Nested Layout 2\n›\n▦ Nested Layout 4",
+        "parent": {
+          "editing": "_custom/nested-layout-2",
+          "stack": 0,
+          "backLabel": false,
+          "innerRoots": 1,
+          "children": 2
+        },
+        "pageResult": {
+          "editing": null,
+          "roots": 2,
+          "layouts": [
+            "hero-split",
+            "text-full",
+            "text-3col"
+          ],
+          "text": true,
+          "childCount": 5
+        }
+      }
+    },
+    {
+      "name": "Recursive layout references stop safely on cycles",
+      "ok": true,
+      "detail": {
+        "guarded": true,
+        "length": 1178
+      }
+    },
+    {
+      "name": "SafeScript editor compiles and debugger steps",
+      "ok": true,
+      "detail": {
+        "session": true,
+        "debugState": "paused",
+        "steps": 3
+      }
+    },
+    {
+      "name": "Debugger starts at first statement without explicit breakpoint",
+      "ok": true,
+      "detail": {
+        "before": {
+          "started": true,
+          "state": "paused",
+          "steps": 1
+        },
+        "after": {
+          "state": "paused",
+          "steps": 3
+        }
+      }
+    },
+    {
+      "name": "Debugger continue/discard controls",
+      "ok": true,
+      "detail": {
+        "session": false,
+        "state": "idle"
+      }
+    },
+    {
+      "name": "Timeline captures edits and supports undo/redo",
+      "ok": true,
+      "detail": {
+        "nodes": 66,
+        "afterUndo": "Timeline Check A",
+        "title": "Timeline Check B"
+      }
+    },
+    {
+      "name": "Timeline branch creation and jump restore snapshots",
+      "ok": true,
+      "detail": {
+        "siblings": [
+          68,
+          69
+        ],
+        "a": 68,
+        "b": 69,
+        "titleA": "Branch A",
+        "titleB": "Branch B"
+      }
+    },
+    {
+      "name": "JSON export creates downloadable project file",
+      "ok": true,
+      "detail": {
+        "file": "branch-b.json",
+        "pages": 1
+      }
+    },
+    {
+      "name": "Project export/import round trip",
+      "ok": true,
+      "detail": {
+        "name": "My Project",
+        "pages": 2,
+        "title": "Branch B"
+      }
+    },
+    {
+      "name": "JSON import round trip via file chooser",
+      "ok": true,
+      "detail": {
+        "title": "Imported Review Page (imported)",
+        "sections": 2
+      }
+    },
+    {
+      "name": "JSON tool export and import",
+      "ok": true,
+      "detail": {
+        "id": "_custom/review-card",
+        "imported": true
+      }
+    },
+    {
+      "name": "HTML export creates standalone file and renders independently",
+      "ok": true,
+      "detail": {
+        "file": "export-verification.html",
+        "bytes": 923190,
+        "styleColor": "rgb(185, 35, 42)",
+        "renderedText": "Export Verification Works\n\nRich text content. Double-click to edit.\n\nRich text content. Double-click to edit.\n\nColumn 1\nColumn 2\nColumn 3"
+      }
+    },
+    {
+      "name": "Phone-width properties and handler panels open and close",
+      "ok": true,
+      "detail": {
+        "props": true,
+        "code": true,
+        "closed": true
+      }
+    },
+    {
+      "name": "Long mobile titles ellipsize and toolbar wraps without horizontal scrolling",
+      "ok": true,
+      "detail": [
+        {
+          "width": 320,
+          "doc": 320,
+          "header": 320,
+          "toolClient": 304,
+          "toolScroll": 304,
+          "titleWhiteSpace": "nowrap",
+          "titleOverflow": "ellipsis",
+          "titleHeight": 40,
+          "actionsInside": true
+        },
+        {
+          "width": 360,
+          "doc": 360,
+          "header": 360,
+          "toolClient": 344,
+          "toolScroll": 344,
+          "titleWhiteSpace": "nowrap",
+          "titleOverflow": "ellipsis",
+          "titleHeight": 40,
+          "actionsInside": true
+        },
+        {
+          "width": 390,
+          "doc": 390,
+          "header": 390,
+          "toolClient": 374,
+          "toolScroll": 374,
+          "titleWhiteSpace": "nowrap",
+          "titleOverflow": "ellipsis",
+          "titleHeight": 40,
+          "actionsInside": true
+        },
+        {
+          "width": 430,
+          "doc": 430,
+          "header": 430,
+          "toolClient": 414,
+          "toolScroll": 414,
+          "titleWhiteSpace": "nowrap",
+          "titleOverflow": "ellipsis",
+          "titleHeight": 40,
+          "actionsInside": true
+        }
+      ]
+    },
+    {
+      "name": "Responsive viewport renders without overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "sections": 2
+      }
+    },
+    {
+      "name": "Mobile header keeps primary actions large and exports in a reachable menu",
+      "ok": true,
+      "detail": {
+        "headerTargets": [
+          40,
+          40,
+          40
+        ],
+        "doc": 320,
+        "summaryHeight": 40,
+        "modeHeights": [
+          40,
+          40
+        ],
+        "menuHeights": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "sectionHeights": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "desktopActions": "none",
+        "menuInside": true,
+        "widths": [
+          320,
+          360,
+          375,
+          390,
+          414,
+          430
+        ],
+        "mobileTour": true
+      }
+    },
+    {
+      "name": "Project navigation unwinds nested tool editors before changing pages",
+      "ok": true,
+      "detail": {
+        "setup": {
+          "oldIdx": 2,
+          "depth": 1,
+          "tool": "_custom/nav-stack-child"
+        },
+        "after": {
+          "editing": null,
+          "active": 3,
+          "pages": 4,
+          "savedTool": "_custom/nav-stack-parent",
+          "savedCustomTools": 2,
+          "title": "Page 4"
+        }
+      }
+    },
+    {
+      "name": "Nested layout hierarchy survives save and browser reload",
+      "ok": true,
+      "detail": {
+        "title": "Nested Persistence",
+        "tools": 2,
+        "roots": 2,
+        "layouts": [
+          "text-full",
+          "text-image-left"
+        ],
+        "text": true
+      }
+    },
+    {
+      "name": "Outline finds, edits, and reuses nested layouts",
+      "ok": true,
+      "detail": {
+        "listed": true,
+        "edited": "_custom/nested-layout-ux",
+        "inserted": 2
+      }
+    },
+    {
+      "name": "Asset manager uploads, applies alt text, and exports assets",
+      "ok": true,
+      "detail": {
+        "assetCount": 1,
+        "assetId": "asset-1795793465713-jruf2",
+        "tool": "Q/image",
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/K7cAAAAASUVORK5CYII=",
+        "alt": "A sample pixel",
+        "exportedAssets": 1
+      }
+    },
+    {
+      "name": "Save checkpoints restore the chosen page",
+      "ok": true,
+      "detail": {
+        "title": "Nested Persistence",
+        "checkpoint": true,
+        "status": "Saved 10:31 AM"
+      }
+    },
+    {
+      "name": "Template gallery filters by category and shows previews",
+      "ok": true,
+      "detail": {
+        "portfolio": 10,
+        "expected": 10,
+        "searchMatches": 1
+      }
+    },
+    {
+      "name": "Inline editing and debugger errors give a direct recovery path",
+      "ok": true,
+      "detail": {
+        "inline": true,
+        "debugCard": "What went wrong · line 3",
+        "cursorLine": 3
+      }
+    },
+    {
+      "name": "Import review repairs old layouts and rejects malformed projects",
+      "ok": true,
+      "detail": {
+        "warnings": 4,
+        "rejectedErrors": 1,
+        "title": "Migrated Page (imported)"
+      }
+    },
+    {
+      "name": "Mobile Add tab opens a compact editor sheet without overflow",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "tab": "add",
+        "width": 390,
+        "client": 390,
+        "panelHeight": 590.796875,
+        "addHeight": 55,
+        "outline": true,
+        "closed": true,
+        "galleryHeader": {
+          "width": 372,
+          "scroll": 372,
+          "box": 372,
+          "search": 348
+        }
+      }
+    },
+    {
+      "name": "Guided sample adds a page without replacing work and share link opens Test preview",
+      "ok": true,
+      "detail": {
+        "before": {
+          "pages": 5,
+          "title": "Migrated Page (imported)"
+        },
+        "sample": {
+          "pages": 6,
+          "title": "Safe Studio sample",
+          "sections": 8,
+          "guide": "flex",
+          "originalStillThere": false
+        },
+        "pagePreserved": true,
+        "shareOpened": {
+          "title": "Safe Studio sample",
+          "sections": 8,
+          "readOnlyCopy": true,
+          "hash": true,
+          "testButton": true
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "counts": {
+    "templates": 98,
+    "layouts": 41,
+    "tools": 75
+  },
+  "jsErrors": []
+}

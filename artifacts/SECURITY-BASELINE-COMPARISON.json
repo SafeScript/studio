@@ -1,0 +1,17 @@
+{
+  "baselineCommit": "b287df14daf6e804921eeabe262ea0f2cab5694c",
+  "suites": {
+    "compiler": {
+      "baseline": 7,
+      "current": 7,
+      "sameFailures": true,
+      "introduced": []
+    },
+    "battle": {
+      "baseline": 28,
+      "current": 28,
+      "sameFailures": true,
+      "introduced": []
+    }
+  }
+}

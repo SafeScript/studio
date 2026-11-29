@@ -1,0 +1,249 @@
+{
+  "phpVersion": "8.3.36",
+  "checks": [
+    {
+      "name": "inline image handler",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "mixed-case event",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "script element",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "encoded javascript URL",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "control in URL",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "embedded HTML document",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "SVG foreignObject",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "SVG load event",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "unknown wrapper descendants",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "CSS URL",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "CSS escaped URL",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "CSS editor injection",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "DOM clobber",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "tool activation injection",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "base URL injection",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "meta refresh",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "html": ""
+      }
+    },
+    {
+      "name": "safe text and style",
+      "ok": true,
+      "detail": {
+        "rejected": false,
+        "html": "<p style=\"color:red;font-weight:700\">Hello <strong>World</strong></p>"
+      }
+    },
+    {
+      "name": "safe SVG diagram",
+      "ok": true,
+      "detail": {
+        "rejected": false,
+        "html": "<svg viewbox=\"0 0 100 50\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"50\" fill=\"blue\"></rect><text x=\"10\" y=\"25\">Safe</text></svg>"
+      }
+    },
+    {
+      "name": "safe input",
+      "ok": true,
+      "detail": {
+        "rejected": false,
+        "html": "<label for=\"quantity\">Quantity</label><input id=\"quantity\" type=\"number\" value=\"4\" min=\"1\">"
+      }
+    },
+    {
+      "name": "safe fragment link",
+      "ok": true,
+      "detail": {
+        "rejected": false,
+        "html": "<a href=\"#details\">Details</a>"
+      }
+    },
+    {
+      "name": "Valid project uses real Qbix sanitizer and validated SafeScript",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Publication authorization fails before save",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "SafeScript validator is mandatory for nonempty handlers",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Invalid SafeScript is rejected by validation callback",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Unsafe HTML cannot reach save callback",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Permission is checked again immediately before save",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Valid project is the only value passed to save",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Unknown native tools are rejected",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Prototype-shaped JSON keys are rejected",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Tool declarations cannot replace native catalog entries",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Wrong-type HTML cannot reach publication",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Responsive layout settings survive server validation",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Invalid mobile arrangement",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "CSS injection in desktop columns",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Negative minimum column width",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Unbounded scrolling width",
+      "ok": true,
+      "detail": true
+    }
+  ],
+  "passed": 36,
+  "failed": 0,
+  "referenceCommit": "f782c0ef12031e27e2283001188d50f1ebba1079",
+  "runtime": "PHP-WASM 8.3.36"
+}

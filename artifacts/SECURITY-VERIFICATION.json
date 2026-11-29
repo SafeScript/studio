@@ -1,0 +1,291 @@
+{
+  "baseCommit": "b287df14daf6e804921eeabe262ea0f2cab5694c",
+  "date": "2026-11-27",
+  "targeted": [
+    {
+      "command": "npm run test:build",
+      "report": "artifacts/BUNDLE-VERIFICATION.json",
+      "passed": 3,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:security",
+      "report": "artifacts/SECURITY-BOUNDARY-RESULTS.json",
+      "passed": 45,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:interactions",
+      "report": "artifacts/PREVIEW-INTERACTION-RESULTS.json",
+      "passed": 7,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:dom-policy",
+      "report": "artifacts/DOM-POLICY-RESULTS.json",
+      "passed": 4,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:hardening",
+      "report": "artifacts/FINAL-HARDENING-RESULTS.json",
+      "passed": 32,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:quick-start",
+      "report": "artifacts/QUICK-START-RESULTS.json",
+      "passed": 8,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:layouts",
+      "report": "artifacts/SECTION-LAYOUT-RESULTS.json",
+      "passed": 20,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:editor",
+      "report": "EXHAUSTIVE-TEST-RESULTS.json",
+      "passed": 41,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:explorer",
+      "report": "artifacts/EXECUTION-EXPLORER-RESULTS.json",
+      "passed": 11,
+      "failed": 0,
+      "browserErrors": []
+    },
+    {
+      "command": "npm run test:qbix",
+      "report": "artifacts/QBIX-GUARD-RESULTS.json",
+      "passed": 36,
+      "failed": 0,
+      "browserErrors": []
+    }
+  ],
+  "targetedPassed": 207,
+  "targetedFailed": 0,
+  "engine": {
+    "suites": [
+      {
+        "name": "test-compiler.js",
+        "ok": false,
+        "exitCode": 1,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-battle.js",
+        "ok": false,
+        "exitCode": 1,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-advanced-debug.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 39
+      },
+      {
+        "name": "test-dom-journal.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 15
+      },
+      {
+        "name": "test-dom-snapshots.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 21
+      },
+      {
+        "name": "test-debug-security.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 36
+      },
+      {
+        "name": "test-dom.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-continuations.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 61
+      },
+      {
+        "name": "test-header.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-debug.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 24
+      },
+      {
+        "name": "test-memory.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 11
+      },
+      {
+        "name": "test-type-header.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-guards-hooks.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-type-registry.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-edit-continue.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 14
+      },
+      {
+        "name": "test-journal.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 23
+      },
+      {
+        "name": "test-uses.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-v1.4.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 30
+      },
+      {
+        "name": "test.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 0
+      },
+      {
+        "name": "test-v2.1-security.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 36
+      },
+      {
+        "name": "test-v1.3-facades.js",
+        "ok": true,
+        "exitCode": 0,
+        "signal": null,
+        "checks": 29
+      }
+    ],
+    "passed": 19,
+    "failed": 2
+  },
+  "baselineComparison": {
+    "baselineCommit": "b287df14daf6e804921eeabe262ea0f2cab5694c",
+    "suites": {
+      "compiler": {
+        "baseline": 7,
+        "current": 7,
+        "sameFailures": true,
+        "introduced": []
+      },
+      "battle": {
+        "baseline": 28,
+        "current": 28,
+        "sameFailures": true,
+        "introduced": []
+      }
+    }
+  },
+  "artifactVerification": {
+    "entryPointsIdentical": true,
+    "indexSHA256": "db74f9fa21ff3fa787ce0bec8ce64844044d3aa7bd668feff9fac232f6794c9b",
+    "browserMirrorsRefreshed": true,
+    "reproducibleBuild": true,
+    "patchBase": "b287df14daf6e804921eeabe262ea0f2cab5694c"
+  },
+  "limits": {
+    "nativeAllocationMiB": 64,
+    "nativeOperationMiB": 16,
+    "workerOperationTimeoutMs": 250,
+    "liveAuthenticatedQbixTested": false,
+    "physicalMobileDevicesTested": false,
+    "otherBrowserEnginesTested": false
+  },
+  "engineUnchangedSincePriorVerification": true,
+  "responsiveLayouts": {
+    "modes": [
+      "stack",
+      "wrap",
+      "desktop",
+      "scroll",
+      "accordion",
+      "tabs",
+      "carousel"
+    ],
+    "phoneWidths": [
+      320,
+      360,
+      390,
+      430
+    ],
+    "tabletAndDesktopWidths": [
+      768,
+      1024,
+      1440
+    ],
+    "phoneBreakpointExclusive": 768,
+    "nestedEditingTested": true,
+    "projectPersistenceTested": true,
+    "htmlExportTested": true,
+    "physicalDeviceTested": false
+  }
+}

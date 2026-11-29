@@ -6,12 +6,21 @@
     "build": "node build-editor.cjs",
     "test:editor": "node run-exhaustive.cjs",
     "test:explorer": "node tests/test-execution-explorer.cjs",
-    "test:engine": "node tests/run-engine-regressions.cjs"
+    "test:engine": "node tests/run-engine-regressions.cjs",
+    "test:security": "node tests/test-security-boundary.cjs",
+    "test:interactions": "node tests/test-preview-interactions.cjs",
+    "test:qbix": "node tests/test-qbix-guard.cjs",
+    "test:dom-policy": "node tests/test-dom-policy.cjs",
+    "test:build": "node tests/test-build.cjs",
+    "test:hardening": "node tests/test-final-hardening.cjs",
+    "test:quick-start": "node tests/test-quick-start.cjs",
+    "test:layouts": "node tests/test-section-layouts.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright": "1.62.1",
     "@sparticuz/chromium": "158.0.0",
-    "jsdom": "29.1.1"
+    "jsdom": "29.1.1",
+    "dompurify": "3.5.0"
   }
 }

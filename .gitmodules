@@ -1,0 +1,3 @@
+[submodule "safescript"]
+	path = safescript
+	url = https://github.com/SafeScript/safescript.git

@@ -30,9 +30,9 @@
 
 ── Blocked identifier attacks ──
   FAIL: this — should have thrown
+  FAIL: new — should have thrown
 
 ── Blocked keyword attacks ──
-  FAIL: new — should have thrown
 
 ── Template literal blocking ──
 

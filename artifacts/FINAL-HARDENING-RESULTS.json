@@ -1,0 +1,276 @@
+{
+  "checks": [
+    {
+      "name": "Normal execution: array allocation is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: extracted Array.from is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: string repeat is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: call alias is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: apply alias is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: bound alias is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: array length is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: compound array length is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: Object.assign length is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: nested flatten expansion is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: serialized shared references is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Normal execution: extracted JSON.stringify is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: array allocation is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: extracted Array.from is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: string repeat is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: call alias is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: apply alias is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: bound alias is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: array length is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: compound array length is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: Object.assign length is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: nested flatten expansion is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: serialized shared references is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Debugger: extracted JSON.stringify is bounded before allocation",
+      "ok": true,
+      "detail": {
+        "rejected": true,
+        "maxMemory": 65536
+      }
+    },
+    {
+      "name": "Guarded length writes preserve evaluation order, values, and short circuiting",
+      "ok": true,
+      "detail": {
+        "modes": 2,
+        "cases": 7
+      }
+    },
+    {
+      "name": "Ordinary native calls preserve values and array identity",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Protected string, JSON and regex calls return correct results",
+      "ok": true,
+      "detail": {
+        "values": [
+          "HELLO",
+          7,
+          true,
+          "a:2",
+          "a:2"
+        ],
+        "worker": {
+          "completed": 5,
+          "terminated": 0
+        }
+      }
+    },
+    {
+      "name": "A real backtracking regex cannot block the editor",
+      "ok": true,
+      "detail": {
+        "error": "SafeScript: native operation timed out; worker terminated",
+        "pulses": 29,
+        "elapsed": 313.69999999925494,
+        "stats": {
+          "completed": 0,
+          "terminated": 1
+        }
+      }
+    },
+    {
+      "name": "Protected operations reject callbacks instead of falling back to the editor thread",
+      "ok": true,
+      "detail": {
+        "error": "Passing a resumable callback to an opaque host method requires an explicit callback adapter"
+      }
+    },
+    {
+      "name": "Missing worker support fails closed",
+      "ok": true,
+      "detail": {
+        "error": "Protected computation requires browser worker support"
+      }
+    },
+    {
+      "name": "A stuck native worker is terminated while the editor stays responsive",
+      "ok": true,
+      "detail": {
+        "error": "SafeScript: native operation timed out; worker terminated",
+        "pulses": 28,
+        "stats": {
+          "completed": 0,
+          "terminated": 1
+        }
+      }
+    },
+    {
+      "name": "Shared previews cannot send authenticated GETs, even with saved grants",
+      "ok": true,
+      "detail": {
+        "requests": [],
+        "policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline' ; img-src data: blob: ; media-src data: blob: ; font-src data: ; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+      }
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "pageErrors": []
+}

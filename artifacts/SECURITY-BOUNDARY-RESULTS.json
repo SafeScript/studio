@@ -1,0 +1,379 @@
+{
+  "checks": [
+    {
+      "name": "Canvas is a script-disabled frame with restrictive resource policy",
+      "ok": true,
+      "detail": {
+        "sandbox": "allow-same-origin",
+        "policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline' ; img-src data: blob: ; media-src data: blob: ; font-src data: ; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'",
+        "documentSeparate": true
+      }
+    },
+    {
+      "name": "Unknown external resources are blocked until an explicit editor grant",
+      "ok": true,
+      "detail": {
+        "requestsAfterGrant": 1,
+        "allowed": true,
+        "sandbox": "allow-same-origin"
+      }
+    },
+    {
+      "name": "Project fields cannot grant external-resource access",
+      "ok": true,
+      "detail": {
+        "allowed": false
+      }
+    },
+    {
+      "name": "Shared policy: inline image handler",
+      "ok": true,
+      "detail": {
+        "clean": "<img>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: mixed-case event",
+      "ok": true,
+      "detail": {
+        "clean": "<p>Click</p>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: script element",
+      "ok": true,
+      "detail": {
+        "clean": "<p>Keep</p>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: encoded javascript URL",
+      "ok": true,
+      "detail": {
+        "clean": "<a rel=\"noopener noreferrer\" target=\"_blank\">Go</a>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: control in URL",
+      "ok": true,
+      "detail": {
+        "clean": "<a rel=\"noopener noreferrer\" target=\"_blank\">Go</a>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: embedded HTML document",
+      "ok": true,
+      "detail": {
+        "clean": "",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: SVG foreignObject",
+      "ok": true,
+      "detail": {
+        "clean": "<svg></svg>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: SVG load event",
+      "ok": true,
+      "detail": {
+        "clean": "<svg><rect width=\"10\" height=\"10\"></rect></svg>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: unknown wrapper descendants",
+      "ok": true,
+      "detail": {
+        "clean": "<img>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: CSS URL",
+      "ok": true,
+      "detail": {
+        "clean": "<div style=\"\">Hello</div>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: CSS escaped URL",
+      "ok": true,
+      "detail": {
+        "clean": "<div style=\"\">Hello</div>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: CSS editor injection",
+      "ok": true,
+      "detail": {
+        "clean": "<p>Keep</p>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: DOM clobber",
+      "ok": true,
+      "detail": {
+        "clean": "<form><input></form>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: tool activation injection",
+      "ok": true,
+      "detail": {
+        "clean": "<div class=\"\">Fake</div>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: base URL injection",
+      "ok": true,
+      "detail": {
+        "clean": "<p>Keep</p>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: meta refresh",
+      "ok": true,
+      "detail": {
+        "clean": "<p>Keep</p>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: safe text and style",
+      "ok": true,
+      "detail": {
+        "clean": "<p style=\"color:red;font-weight:700;\">Hello <strong>World</strong></p>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: safe SVG diagram",
+      "ok": true,
+      "detail": {
+        "clean": "<svg viewBox=\"0 0 100 50\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"50\" fill=\"blue\"></rect><text x=\"10\" y=\"25\">Safe</text></svg>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: safe input",
+      "ok": true,
+      "detail": {
+        "clean": "<label for=\"quantity\">Quantity</label><input id=\"quantity\" type=\"number\" value=\"4\" min=\"1\">",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared policy: safe fragment link",
+      "ok": true,
+      "detail": {
+        "clean": "<a href=\"#details\" rel=\"noopener noreferrer\" target=\"_blank\">Details</a>",
+        "bad": []
+      }
+    },
+    {
+      "name": "Shared preview reproduction cannot execute native HTML handlers",
+      "ok": true,
+      "detail": {
+        "parentProbe": 0,
+        "childProbe": 0,
+        "shared": true
+      }
+    },
+    {
+      "name": "Browser sandbox blocks an unsanitized HTML insertion too",
+      "ok": true,
+      "detail": {
+        "parentProbe": 0,
+        "childProbe": 0
+      }
+    },
+    {
+      "name": "Imported metadata cannot inject editor controls or script attributes",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "title": "img src=x onerror=window.__probe=1",
+        "probe": 0,
+        "parentImages": 0
+      }
+    },
+    {
+      "name": "Poisoned project keys are rejected before import",
+      "ok": true,
+      "detail": [
+        "Blocked project key: __proto__"
+      ]
+    },
+    {
+      "name": "Custom CSS stays inside the canvas document",
+      "ok": true,
+      "detail": {
+        "parentHasStyle": false,
+        "childHasStyle": true,
+        "editorVisible": true
+      }
+    },
+    {
+      "name": "Quoted CSS values cannot forge trusted editor click actions",
+      "ok": true,
+      "detail": {
+        "sections": 1,
+        "blocks": 2,
+        "forged": false
+      }
+    },
+    {
+      "name": "Debugger object keys are escaped before displaying values in editor HTML",
+      "ok": true,
+      "detail": {
+        "html": "{&lt;img src=x onerror=\"window.__probe=1\"&gt;}",
+        "images": 0,
+        "text": "{<img src=x onerror=\"window.__probe=1\">}"
+      }
+    },
+    {
+      "name": "Script-free frame still supports actual selection and editing",
+      "ok": true,
+      "detail": {
+        "kind": "block",
+        "si": 0,
+        "bi": 0
+      }
+    },
+    {
+      "name": "Non-recording handlers use the same SafeScript DOM policy",
+      "ok": true,
+      "detail": {
+        "html": "<img><p>Done</p>",
+        "probe": 0
+      }
+    },
+    {
+      "name": "SafeScript cannot obtain the iframe document or parent window",
+      "ok": true,
+      "detail": {
+        "probe": 0,
+        "rejected": true,
+        "error": "SafeScript: Blocked identifier: parent at line 1:41"
+      }
+    },
+    {
+      "name": "Escaped CSS URL values are rejected by SafeScript style writes",
+      "ok": true,
+      "detail": "SafeScript: CSS value for \"background\" contains forbidden pattern (url(), expression(), or -moz-binding are not allowed)"
+    },
+    {
+      "name": "DOM mutation injection is sanitized in recorded debugger sessions",
+      "ok": true,
+      "detail": {
+        "state": "finished",
+        "html": "<img>",
+        "probe": 0
+      }
+    },
+    {
+      "name": "A malicious tool declaration does not activate an unknown Qbix tool",
+      "ok": true,
+      "detail": {
+        "calls": 0,
+        "errors": [
+          "Tool is outside the trusted host catalog: Admin/Danger"
+        ]
+      }
+    },
+    {
+      "name": "Publication fails closed without a trusted validation-and-save bridge",
+      "ok": true,
+      "detail": "Connected publication requires a trusted server validation-and-save endpoint"
+    },
+    {
+      "name": "Trusted host receives normalized JSON and explicitly supplies capabilities",
+      "ok": true,
+      "detail": {
+        "saved": true,
+        "pages": 1,
+        "users": "demo",
+        "hasWindow": false
+      }
+    },
+    {
+      "name": "Mobile drawer controls remain outside the rendered content",
+      "ok": true,
+      "detail": {
+        "sheet": true,
+        "frameContainsProps": false,
+        "width": 390,
+        "client": 390
+      }
+    },
+    {
+      "name": "Sanitized imports explain removed native behavior",
+      "ok": true,
+      "detail": [
+        "Unsafe markup or unsupported values were removed. Native HTML scripts and event attributes are not imported; use SafeScript handlers for behavior.",
+        "Page had invalid handlers; cleared them."
+      ]
+    },
+    {
+      "name": "Content cannot forge canvas command classes or reserved attributes",
+      "ok": true,
+      "detail": "<p class=\"Article\" data-si=\"0\">Text</p>"
+    },
+    {
+      "name": "A global Q framework does not implicitly enter SafeScript scope",
+      "ok": true,
+      "detail": {
+        "calls": 0,
+        "error": "set is not a function"
+      }
+    },
+    {
+      "name": "Native tool grants require option validation and cannot widen the host catalog",
+      "ok": true,
+      "detail": {
+        "missing": "Native tools require host option validation",
+        "ungranted": false,
+        "rejected": "rating exceeds limit",
+        "accepted": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "name": "Shared previews receive no native tools or account capabilities",
+      "ok": true,
+      "detail": {
+        "tool": false,
+        "capabilities": []
+      }
+    },
+    {
+      "name": "Host resource restrictions replace the policy of every rendered-content frame",
+      "ok": true,
+      "detail": {
+        "policies": [
+          "default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://host-assets.test; img-src data: blob: https://host-assets.test; media-src data: blob: https://host-assets.test; font-src data: https://host-assets.test; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'",
+          "default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://host-assets.test; img-src data: blob: https://host-assets.test; media-src data: blob: https://host-assets.test; font-src data: https://host-assets.test; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+        ],
+        "allowed": false
+      }
+    }
+  ],
+  "failures": [],
+  "pageErrors": []
+}

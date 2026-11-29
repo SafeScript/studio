@@ -594,9 +594,6 @@ body.preview-mode .ss-runtime-status{display:flex}
   white-space:nowrap;transition:all .15s}
 .ss-tab-btn.active{background:var(--theme-brand);color:#fff}
 /* Mobile carousel */
-.ss-mobile-carousel .ss-sec-body{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;gap:12px!important;padding-bottom:8px}
-.ss-mobile-carousel .ss-block{flex:0 0 85%;scroll-snap-align:start}
 .ss-carousel-dots{display:flex;justify-content:center;gap:6px;padding:8px 0}
 .ss-carousel-dot{width:8px;height:8px;border-radius:50%;background:var(--theme-fg-3);opacity:.3;
   border:none;cursor:pointer;padding:0;transition:opacity .2s}
@@ -1379,7 +1376,7 @@ body.preview-mode #tab-bar{display:none!important}
    MOBILE RESPONSIVE
 ═══════════════════════════════════════════════════════ */
 @media (max-width:768px) {
-  :root{--safe-top:env(safe-area-inset-top,0px);--hd:calc(104px + var(--safe-top));--pal:100%;--props:100%;--code:260px;--tab-h:56px;--tab-safe:env(safe-area-inset-bottom,0px)}
+  :root{--safe-top:env(safe-area-inset-top,0px);--hd:calc(140px + var(--safe-top));--pal:100%;--props:100%;--code:260px;--tab-h:56px;--tab-safe:env(safe-area-inset-bottom,0px)}
   .ss-block:hover{background:transparent}
   .ss-block:hover::before{opacity:0}
   .ss-block.selected:hover::before{opacity:1}
@@ -1470,6 +1467,7 @@ body.preview-mode #tab-bar{display:none!important}
     color:var(--theme-fg-2);align-items:center;justify-content:center;cursor:pointer;margin-inline-start:auto}
   #palette.mob-active{transform:translateY(0)}
   #props.mob-active{transform:translateY(0)}
+  #props:not(.mob-active),#palette:not(.mob-active),#code-panel:not(.mob-active),#timeline-pane:not(.mob-active),#console-pane:not(.mob-active){pointer-events:none}
   #props-content{min-height:0;flex:1;overflow-y:auto}
   .inspector-tabs{padding:5px 6px;gap:2px}
   .inspector-tab{min-height:42px;padding:6px 2px;font-size:10px}
@@ -1546,9 +1544,9 @@ body.preview-mode #tab-bar{display:none!important}
   .tb[data-tab="add"] .tb-icon{width:28px;height:28px;font-size:24px!important}
   #hd{
     display:grid;
-    grid-template-columns:40px minmax(80px,100px) minmax(0,1fr);
-    grid-template-rows:40px auto;
-    grid-template-areas:"logo project title" "tools tools tools";
+    grid-template-columns:40px minmax(0,1fr);
+    grid-template-rows:40px 40px auto;
+    grid-template-areas:"logo project" "title title" "tools tools";
     align-content:center;gap:4px 6px;padding:calc(4px + var(--safe-top)) 8px 4px;
     min-width:0;overflow:hidden;
   }
@@ -1582,7 +1580,7 @@ body.preview-mode #tab-bar{display:none!important}
     flex-wrap:wrap;
   }
   .ss-section-hd .btn-icon{
-    width:40px;height:40px;font-size:16px;
+    width:40px;height:40px;min-width:40px;min-height:40px;font-size:16px;
     border-radius:var(--radius-sm);
   }
   .sec-label{font-size:16px;font-weight:500}
@@ -1602,8 +1600,8 @@ body.preview-mode #tab-bar{display:none!important}
   .sec-move .btn-icon:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
   .sec-move .btn-icon:active{background:var(--theme-brand-bg)}
   .drag-handle{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
-  .ss-tool-layout{grid-template-columns:minmax(0,1fr)!important}
-  .ss-sec-body{grid-template-columns:minmax(0,1fr)!important;overflow-x:hidden}
+  .ss-tool-layout{min-width:0}
+  .ss-sec-body{min-width:0}
 
   /* ─── Touch-drag ghost ─── */
   /* Section touch drag */
@@ -1611,8 +1609,8 @@ body.preview-mode #tab-bar{display:none!important}
   .touch-ghost{position:fixed;z-index:100;pointer-events:none;opacity:0.85;box-shadow:0 8px 32px rgba(0,0,0,0.6);border:2px solid var(--theme-brand);border-radius:var(--radius);background:var(--theme-bg-2);overflow:hidden}
   .touch-drop-indicator{position:absolute;left:8px;right:8px;height:3px;background:var(--theme-brand);border-radius:2px;z-index:50;pointer-events:none;box-shadow:0 0 8px var(--theme-brand)}
 }
-#cv-wrap.dev-mobile .ss-sec-body{grid-template-columns:minmax(0,1fr)!important;overflow-x:hidden}
-#cv-wrap.dev-mobile .ss-tool-layout{grid-template-columns:minmax(0,1fr)!important}
+#cv-wrap.dev-mobile .ss-sec-body{min-width:0}
+#cv-wrap.dev-mobile .ss-tool-layout{min-width:0}
 /* Block sortable (works on both mobile and desktop) */
 .blk-sort-dragged{position:fixed!important;z-index:999999;pointer-events:none;opacity:0.85;box-shadow:0 12px 40px rgba(0,0,0,0.5);border:2px solid var(--theme-brand)!important;border-radius:var(--radius);background:var(--theme-bg-2);overflow:hidden}
 .blk-sort-placeholder{opacity:0.12}
@@ -1634,6 +1632,7 @@ body.preview-mode #tab-bar{display:none!important}
 /* Code syntax highlighting handled by CodeMirror */
 </style>
 <!-- DEBUGGER_STYLES -->
+<!-- SECTION_LAYOUT_STYLES -->
 </head>
 <body>
 
@@ -1682,6 +1681,7 @@ body.preview-mode #tab-bar{display:none!important}
         <summary class="hd-actions-trigger"><span aria-hidden="true">☰</span> More</summary>
         <div class="hd-actions-menu">
           <button id="ss-save-state-mobile" class="hd-menu-action" disabled>Saved</button>
+          <button class="hd-menu-action primary" onclick="this.closest('details').open=false;SS.openQuickStart()">＋ Quick start</button>
           <button class="hd-menu-action" onclick="var d=this.closest('details');d.open=false;SS.startWalkthrough(d.querySelector('summary'))">? Quick tour</button>
           <button class="hd-menu-action" onclick="this.closest('details').open=false;SS.sharePreview()">↗ Share preview</button>
           <button class="hd-menu-action" onclick="this.closest('details').open=false;SS.createRecoveryCheckpoint()">Save point</button>
@@ -1982,6 +1982,8 @@ body.preview-mode #tab-bar{display:none!important}
 </div>
 
 <!-- SAFESCRIPT_RUNTIME -->
+<!-- STUDIO_SECURITY -->
+<!-- CANVAS_BOUNDARY -->
 <script>
 /* ═══════════════════════════════════════════════════════════
    SAFE STUDIO — Main Application
@@ -3786,8 +3788,8 @@ function enterToolEditor(toolId) {
     state._toolEditorStack = [];
   }
   // Swap in the tool's structure
-  state.page.sections = ct.structure.sections;
-  state.handlers = ct.structure.handlers;
+  state.page.sections = Array.isArray(ct.structure.sections) ? ct.structure.sections : [];
+  state.handlers = ct.structure.handlers && typeof ct.structure.handlers === 'object' && !Array.isArray(ct.structure.handlers) ? ct.structure.handlers : {};
   state.page.classStyles = ct.structure.classStyles || {};
   state.sel = null;
   state.editing = null;
@@ -3853,10 +3855,10 @@ function renderAll() {
 
 function setInspectorTab(tab) {
   state.inspectorTab = ['properties', 'outline', 'assets', 'add'].indexOf(tab) >= 0 ? tab : 'properties';
-  document.querySelectorAll('.inspector-tab').forEach(function(button) {
+  StudioDocument.querySelectorAll('.inspector-tab').forEach(function(button) {
     button.classList.toggle('active', button.getAttribute('data-inspector') === state.inspectorTab);
   });
-  var heading = document.getElementById('inspector-heading');
+  var heading = StudioDocument.getElementById('inspector-heading');
   if (heading) heading.textContent = ({ properties: 'Properties', outline: 'Page outline', assets: 'Assets', add: 'Add to page' })[state.inspectorTab];
   renderProps();
 }
@@ -3896,10 +3898,10 @@ function renderAssetsPanel(pc) {
   pc.innerHTML = '<div class="prop-group"><div class="prop-group-name">Page assets</div>' +
     '<p style="font-size:11px;color:var(--theme-fg-3);line-height:1.5">Upload a small image or add a public image URL. Uploaded images are included in this page’s JSON export.</p>' +
     '<label class="btn-primary" style="display:flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer">＋ Upload image<input type="file" accept="image/*" hidden onchange="SS.addAssetFile(this.files[0]);this.value=String()"></label>' +
-    '<div class="prop-row" style="margin-top:8px"><input id="ss-asset-url" class="prop-input" type="url" placeholder="https://… image URL"><button class="btn-sm" onclick="SS.addAssetURL(document.getElementById(\'ss-asset-url\').value)">Add URL</button></div>' +
+    '<div class="prop-row" style="margin-top:8px"><input id="ss-asset-url" class="prop-input" type="url" placeholder="https://… image URL"><button class="btn-sm" onclick="SS.addAssetURL(StudioDocument.getElementById(\'ss-asset-url\').value)">Add URL</button></div>' +
     '<div style="font-size:10px;color:var(--theme-fg-3);margin-top:6px">Uploads up to 750 KB each · 1.5 MB total</div></div>' +
     (assets.length ? '<div class="prop-group"><div class="prop-group-name">' + assets.length + ' image' + (assets.length === 1 ? '' : 's') + '</div>' + assets.map(function(asset) {
-      return '<div class="asset-card"><img src="' + escHtml(asset.src) + '" alt=""><div style="min-width:0"><div class="asset-name" title="' + escHtml(asset.name) + '">' + escHtml(asset.name) + '</div><input class="prop-input" style="font-size:10px;padding:5px;margin-top:4px" value="' + escHtml(asset.alt || '') + '" placeholder="Alt text" aria-label="Alt text for ' + escHtml(asset.name) + '" onchange="SS.setAssetAlt(\'' + asset.id + '\',this.value)"></div><div class="asset-actions"><button class="btn-sm" onclick="SS.applyAssetToSelectedBlock(\'' + asset.id + '\')" title="Insert into selected block">Use</button><button class="btn-icon" style="width:34px;height:34px" onclick="SS.removeAsset(\'' + asset.id + '\')" aria-label="Remove ' + escHtml(asset.name) + '">×</button></div></div>';
+      return '<div class="asset-card"><img src="' + escHtml(StudioSecurity.previewResourceURL(asset.src)) + '" alt=""><div style="min-width:0"><div class="asset-name" title="' + escHtml(asset.name) + '">' + escHtml(asset.name) + '</div><input class="prop-input" style="font-size:10px;padding:5px;margin-top:4px" value="' + escHtml(asset.alt || '') + '" placeholder="Alt text" aria-label="Alt text for ' + escHtml(asset.name) + '" onchange="SS.setAssetAlt(\'' + asset.id + '\',this.value)"></div><div class="asset-actions"><button class="btn-sm" onclick="SS.applyAssetToSelectedBlock(\'' + asset.id + '\')" title="Insert into selected block">Use</button><button class="btn-icon" style="width:34px;height:34px" onclick="SS.removeAsset(\'' + asset.id + '\')" aria-label="Remove ' + escHtml(asset.name) + '">×</button></div></div>';
     }).join('') + '</div>' : '<div class="props-empty" style="height:auto;padding:24px 12px"><span>Upload an image to reuse it in your page.</span></div>');
 }
 
@@ -3966,7 +3968,7 @@ function renderAddPanel(pc) {
   var sectionSelected = state.sel && state.sel.kind === 'section';
   pc.innerHTML = '<div class="prop-group"><div class="prop-group-name">Build the page</div>' +
     '<button class="btn-primary" style="width:100%;min-height:44px" onclick="SS.openLayoutModal()">＋ Choose a section layout</button>' +
-    (sectionSelected ? '<p style="font-size:11px;color:var(--theme-fg-3);margin:8px 0 4px">Adding to Section ' + (state.sel.si + 1) + '</p><div class="prop-row"><select id="ss-add-tool" class="prop-select">' + BLOCK_TOOLS.filter(function(t) { return !String(t.id).startsWith('_custom/'); }).map(function(t) { return '<option value="' + escHtml(t.id) + '">' + escHtml(t.icon + ' ' + t.name) + '</option>'; }).join('') + '</select><button class="btn-sm" onclick="SS.addBlockTool(document.getElementById(\'ss-add-tool\').value)">Add block</button></div>' : '<p style="font-size:11px;color:var(--theme-fg-3);line-height:1.5">Select a section on the canvas or in Outline to add a content block.</p>') +
+    (sectionSelected ? '<p style="font-size:11px;color:var(--theme-fg-3);margin:8px 0 4px">Adding to Section ' + (state.sel.si + 1) + '</p><div class="prop-row"><select id="ss-add-tool" class="prop-select">' + BLOCK_TOOLS.filter(function(t) { return !String(t.id).startsWith('_custom/'); }).map(function(t) { return '<option value="' + escHtml(t.id) + '">' + escHtml(t.icon + ' ' + t.name) + '</option>'; }).join('') + '</select><button class="btn-sm" onclick="SS.addBlockTool(StudioDocument.getElementById(\'ss-add-tool\').value)">Add block</button></div>' : '<p style="font-size:11px;color:var(--theme-fg-3);line-height:1.5">Select a section on the canvas or in Outline to add a content block.</p>') +
     '</div>' + (customLayouts.length ? '<div class="prop-group"><div class="prop-group-name">Reusable layouts</div><p style="font-size:11px;color:var(--theme-fg-3)">Reuse a saved composition inside the selected section.</p>' +
       customLayouts.map(function(t) { return '<div class="outline-row"><span>' + escHtml(t.icon || '▦') + '</span><button class="outline-row-main" title="' + escHtml(t.desc || t.name) + '">' + escHtml(t.name) + '</button>' +
         (sectionSelected ? '<button class="btn-sm" onclick="SS.addBlockTool(\'' + String(t.id).replace(/'/g, "\\'") + '\')">Insert</button>' : '') +
@@ -3974,7 +3976,7 @@ function renderAddPanel(pc) {
 }
 
 function updatePageTitleUI() {
-  var el = document.getElementById('page-title');
+  var el = StudioDocument.getElementById('page-title');
   if (el) el.textContent = state.page.title || 'Untitled';
   document.title = (state.page.title || 'Untitled') + ' — Safe Studio';
 }
@@ -4012,25 +4014,26 @@ function buildToolTemplate(structure, ancestry) {
           ? '<div class="ss-nested-cycle">Circular nested layout skipped.</div>'
           : buildToolTemplate(childTool.structure, toolPath.concat(childTool.id));
       } else {
-        html = b.content || toolDefaultContent(b.tool, b.role, b);
+        html = StudioSecurity.html(b.content || toolDefaultContent(b.tool, b.role, b));
       }
       var blkId = b.customId || defaultBlockId(bi);
       var childId = secId + '_' + blkId;
       var classes = (b.classes || []).filter(Boolean).join(' ');
-      var style = (b.fontFamily ? 'font-family:' + b.fontFamily + ';' : '') + (b.customCSS || '');
+      var style = StudioSecurity.sectionLayouts.childStyle(sec, layout, bi) + (b.fontFamily ? 'font-family:' + b.fontFamily + ';' : '') + (b.customCSS || '');
       var qbixAttrs = !childTool && b.tool && String(b.tool).charAt(0) !== '_'
         ? ' data-ss-qbix-tool="' + escHtml(b.tool) + '" data-ss-qbix-options="' + escHtml(JSON.stringify(b.toolOptions || {})) + '"'
         : '';
       return '<div class="ss-tool-child' + (classes ? ' ' + classes : '') + '" data-child-id="' + childId + '" data-ss-id="' + childId + '"' +
-        qbixAttrs + (style ? ' style="' + style + '"' : '') + '>' + html + '</div>';
+        qbixAttrs + ' data-mobile-tab="' + (bi===0?'active':'inactive') + '"' + (style ? ' style="' + escHtml(style) + '"' : '') + '>' + html + '</div>';
     }).join('\n');
+    var nestedTabs = sec.mobileLayout === 'tabs' ? '<div class="ss-mobile-tabs">' + (sec.blocks||[]).map(function(b,bi){ return '<button class="ss-tab-btn' + (bi===0?' active':'') + '" data-ss-section-tab="' + bi + '">' + escHtml(b.mobileTriggerLabel||b.customId||b.role||('Tab '+(bi+1))) + '</button>'; }).join('') + '</div>' : '';
     var secClasses = (sec.classes || []).filter(Boolean).join(' ');
-    var mobileAttr = sec.mobileLayout ? ' data-mobile-layout="' + sec.mobileLayout + '"' : '';
-    return '<div class="ss-tool-layout' + (secClasses ? ' ' + secClasses : '') + '" data-layout="' + (sec.layoutKey || '') + '" data-ss-id="' + secId + '"' + mobileAttr +
-      ' style="display:grid;grid-template-columns:' + (layout.grid || '1fr') + ';gap:' + (sec.gap || layout.gap || '0') + ';padding:' + pad + ';min-width:0;' + align + bgStyle + (sec.customCSS || '') + '">' + blocks + '</div>';
+    var mobileAttr = (sec.mobileLayout ? ' data-mobile-layout="' + sec.mobileLayout + '"' : '') + StudioSecurity.sectionLayouts.attributes(sec, layout);
+    return '<div class="ss-responsive-section ss-tool-layout' + (secClasses ? ' ' + secClasses : '') + '" data-layout="' + (sec.layoutKey || '') + '" data-ss-id="' + secId + '"' + mobileAttr +
+      ' style="' + escHtml('display:grid;grid-template-columns:' + StudioSecurity.sectionLayouts.settings(sec,layout).grid + ';gap:' + (sec.gap || layout.gap || '0') + ';padding:' + pad + ';min-width:0;' + StudioSecurity.sectionLayouts.style(sec, layout) + align + bgStyle + (sec.customCSS || '')) + '">' + nestedTabs + blocks + '</div>';
   }).join('\n');
   // Wrap in a tool-instance container
-  return '<div data-tool-instance class="ss-tool-instance ' + scopeClass + '">' + (scopedClassStyles ? '<style>' + scopedClassStyles + '</style>' : '') + inner + '</div>';
+  return '<div data-tool-instance data-studio-tool-id="' + escHtml(toolPath[toolPath.length-1]) + '" class="ss-tool-instance ' + scopeClass + '">' + (scopedClassStyles ? '<style>' + scopedClassStyles + '</style>' : '') + inner + '</div>';
 }
 
 /**
@@ -4118,7 +4121,7 @@ function makeThumb(layout) {
 /* ─── RENDER CANVAS ─────────────────────────────────────── */
 function refreshCodeDropdowns() {
   // Keep the code editor's object dropdown in sync with current sections/blocks
-  const objSel = document.getElementById('code-object');
+  const objSel = StudioDocument.getElementById('code-object');
   if (!objSel || !state.codeOpen) return;
   const oldVal = objSel.value;
   const opts = getObjectOptions(null, null);
@@ -4133,10 +4136,12 @@ function refreshCodeDropdowns() {
 }
 
 function renderCanvas() {
-  const frame = document.getElementById('cv-frame');
-  const empty = document.getElementById('cv-empty');
+  StudioCanvas.ensure();
+  StudioSecurity.cleanPage(state.page);
+  const frame = StudioDocument.getElementById('cv-frame');
+  const empty = StudioDocument.getElementById('cv-empty');
   if (!frame) return;
-  var sampleGuide = document.getElementById('ss-sample-guide');
+  var sampleGuide = StudioDocument.getElementById('ss-sample-guide');
   if (sampleGuide) sampleGuide.style.display = state._sampleGuide ? 'flex' : 'none';
 
   // Qbix tools own resources and event listeners. Dispose them before replacing
@@ -4150,21 +4155,22 @@ function renderCanvas() {
     var toolName = ct ? ct.icon + ' ' + ct.name : state.editingToolId;
     var isNestedLayout = isNestedLayoutTool(ct);
     var toolReturnLabel = state._toolEditorStack && state._toolEditorStack.length ? '← Back to parent' : '← Back to page';
-    toolBanner = '<div style="background:var(--theme-brand-bg2);border:1px solid var(--theme-brand);border-radius:var(--radius);padding:8px 14px;margin:4px 8px 8px;display:flex;align-items:center;gap:8px;font-size:12px"><span style="font-weight:600;color:var(--theme-brand)">' + (isNestedLayout ? 'Editing layout:' : 'Editing component:') + '</span><span style="color:var(--theme-fg)">' + escHtml(toolName) + '</span><span style="flex:1"></span><button class="btn-sm" onclick="SS.exitToolEditor()" style="font-size:11px;padding:4px 12px">' + toolReturnLabel + '</button></div>';
+    toolBanner = '<div class="ss-tool-editor-banner" style="background:var(--theme-brand-bg2);border:1px solid var(--theme-brand);border-radius:var(--radius);padding:8px 14px;margin:4px 8px 8px;display:flex;align-items:center;gap:8px;font-size:12px"><span style="font-weight:600;color:var(--theme-brand)">' + (isNestedLayout ? 'Editing layout:' : 'Editing component:') + '</span><span style="color:var(--theme-fg)">' + escHtml(toolName) + '</span><span style="flex:1"></span><button class="btn-sm" onclick="SS.exitToolEditor()" style="font-size:11px;padding:4px 12px">' + toolReturnLabel + '</button></div>';
   }
 
   if (state.page.sections.length === 0) {
-    frame.innerHTML = toolBanner + '<div class="cv-empty" id="cv-empty"><div class="cv-empty-icon">' + (state.editingToolId ? '🔧' : '📐') + '</div><p>' + (state.editingToolId ? 'Add layout sections to build your tool template' : 'Choose a starting point for your page') + '</p>' + (state.editingToolId ? '<button class="btn-primary" onclick="SS.openLayoutModal()">Browse Layouts</button>' : '<button class="btn-primary" onclick="SS.openTemplateModal()">Start from a Template</button><button class="btn-secondary" onclick="SS.openLayoutModal()">Browse Layouts</button><button class="btn-secondary" onclick="SS.importJSON()">Import a Project</button><button class="btn-secondary" onclick="SS.openCloneModal()">🌐 Clone a Website</button><button class="cv-tour-start" onclick="SS.startWalkthrough()">Take a quick tour</button>') + '</div>';
-    var addButton = document.getElementById('cv-add-btn');
+    StudioCanvas.render(toolBanner + '<div class="cv-empty" id="cv-empty"><div class="cv-empty-icon">' + (state.editingToolId ? '🔧' : '📐') + '</div><p>' + (state.editingToolId ? 'Add layout sections to build your tool template' : 'Choose a starting point for your page') + '</p>' + (state.editingToolId ? '<button class="btn-primary" onclick="SS.openLayoutModal()">Browse Layouts</button>' : '<button class="btn-primary" onclick="SS.openQuickStart()">Create in a minute →</button><button class="btn-secondary" onclick="SS.openTemplateModal()">Start from a Template</button><button class="btn-secondary" onclick="SS.openLayoutModal()">Browse Layouts</button><button class="btn-secondary" onclick="SS.importJSON()">Import a Project</button><button class="btn-secondary" onclick="SS.openCloneModal()">🌐 Clone a Website</button><button class="cv-tour-start" onclick="SS.startWalkthrough()">Take a quick tour</button>') + '</div>');
+    var addButton = StudioDocument.getElementById('cv-add-btn');
     if (addButton) addButton.style.display = 'none';
     refreshCodeDropdowns();
     if (state.previewMode) startTestRuntime();
     return;
   }
 
-  var addButton = document.getElementById('cv-add-btn');
+  var addButton = StudioDocument.getElementById('cv-add-btn');
   if (addButton) addButton.style.display = 'flex';
-  frame.innerHTML = toolBanner + state.page.sections.map((sec, si) => renderSection(sec, si)).join('');
+  StudioCanvas.render(toolBanner + state.page.sections.map((sec, si) => renderSection(sec, si)).join(''));
+  if (window.StudioSecurityUI) StudioSecurityUI.refresh();
   attachDragHandlers();
   attachBlockSortable();
   refreshCodeDropdowns();
@@ -4191,7 +4197,7 @@ function renderSection(sec, si) {
   const mobileBpAttr = sec.mobileBreakpoint ? ` data-mobile-bp="${sec.mobileBreakpoint}"` : '';
   const mobileCarousel = sec.mobileLayout === 'carousel' ? ' ss-mobile-carousel' : '';
   const mobileTabsHTML = sec.mobileLayout === 'tabs' ? `<div class="ss-mobile-tabs">
-    ${blocks.map((b,bi) => `<button class="ss-tab-btn${bi===0?' active':''}" onclick="SS.switchMobileTab(${si},${bi})">${b.mobileTriggerLabel || b.customId || b.role || 'Tab '+(bi+1)}</button>`).join('')}
+    ${blocks.map((b,bi) => `<button class="ss-tab-btn${bi===0?' active':''}" onclick="event.stopPropagation();SS.switchMobileTab(${si},${bi})">${b.mobileTriggerLabel || b.customId || b.role || 'Tab '+(bi+1)}</button>`).join('')}
   </div>` : '';
   const carouselDotsHTML = sec.mobileLayout === 'carousel' ? `<div class="ss-carousel-dots">
     ${blocks.map((b,bi) => `<button class="ss-carousel-dot${bi===0?' active':''}" onclick="SS.scrollCarousel(${si},${bi})"></button>`).join('')}
@@ -4219,7 +4225,7 @@ function renderSection(sec, si) {
     </span>
   </div>
   ${mobileTabsHTML}
-  <div class="ss-sec-body" style="display:grid;grid-template-columns:${layout.grid||'1fr'};gap:${sec.gap||layout.gap||'0'};padding:${pad};${align}${bgStyle}${layout.minHeight?'min-height:'+layout.minHeight+';':''}${sec.customCSS||''}">
+  <div class="ss-sec-body ss-responsive-section"${StudioSecurity.sectionLayouts.attributes(sec,layout)} style="${StudioSecurity.sectionLayouts.style(sec,layout)}display:grid;grid-template-columns:${StudioSecurity.sectionLayouts.settings(sec,layout).grid};gap:${sec.gap||layout.gap||'0'};padding:${pad};${align}${bgStyle}${layout.minHeight?'min-height:'+layout.minHeight+';':''}${escHtml(sec.customCSS||'')}">
     ${blocks.map((b,bi) => renderBlock(b, bi, si)).join('')}
   </div>
   ${carouselDotsHTML}
@@ -4247,12 +4253,13 @@ function renderBlock(block, bi, si) {
   // Check if section has mobileLayout=tabs and this block is hidden (not first tab)
   const secMobile = state.page.sections[si] && state.page.sections[si].mobileLayout;
   const tabHidden = secMobile === 'tabs' && bi > 0;
+  const blockStyle = StudioSecurity.sectionLayouts.childStyle(sec,LAYOUTS[sec.layoutKey]||{},bi)+(block.fontFamily?'font-family:'+block.fontFamily+';':'')+(block.customCSS||'');
 
   return `<div class="ss-block${isSel?' selected':''}${isEdit?' editing':''}${extraClasses?' '+extraClasses:''}"
     id="block-${si}-${bi}"
     data-ss-id="${fullId}"
-    data-si="${si}" data-bi="${bi}" data-role="${block.role}"${mobileAttr}
-    ${(block.customCSS||block.fontFamily||tabHidden) ? 'style="'+(block.fontFamily?'font-family:'+block.fontFamily+';':'')+(block.customCSS||'')+(tabHidden?'display:none;':'')+'"' : ''}
+    data-si="${si}" data-bi="${bi}" data-role="${block.role}" data-mobile-tab="${tabHidden?'inactive':'active'}"${mobileAttr}
+    ${blockStyle ? 'style="'+escHtml(blockStyle)+'"' : ''}
     onclick="SS.onBlockClick(event,${si},${bi})"
     ondblclick="SS.onBlockDblClick(event,${si},${bi})"
     ondragover="SS.onToolDragOver(event)" ondragleave="SS.onToolDragLeave(event)"
@@ -4266,13 +4273,13 @@ function renderBlock(block, bi, si) {
 function blockInnerHTML(block, si, bi) {
   var customTool = getCustomTools().find(function(t) { return t.id === block.tool && t.structure; });
   if (customTool) return buildToolTemplate(customTool.structure, [customTool.id]);
-  return blockHTML(block, si, bi);
+  return StudioSecurity.html(blockHTML(block, si, bi));
 }
 
 /* ─── RENDER PALETTE ────────────────────────────────────── */
 function renderPalette() {
-  const pc = document.getElementById('pal-content');
-  const tabs = document.querySelectorAll('.pt');
+  const pc = StudioDocument.getElementById('pal-content');
+  const tabs = StudioDocument.querySelectorAll('.pt');
   tabs.forEach((t,i)=>t.classList.toggle('active', ['layouts','blocks','theme'][i]===state.tab));
 
   if (state.tab === 'layouts') {
@@ -4366,17 +4373,17 @@ function renderPalette() {
 
 /* ─── RENDER PROPERTIES ─────────────────────────────────── */
 function renderProps() {
-  const pc = document.getElementById('props-content');
-  const bc = document.getElementById('props-breadcrumb');
+  const pc = StudioDocument.getElementById('props-content');
+  const bc = StudioDocument.getElementById('props-breadcrumb');
   if (!pc) return;
-  document.querySelectorAll('.inspector-tab').forEach(function(button) {
+  StudioDocument.querySelectorAll('.inspector-tab').forEach(function(button) {
     button.classList.toggle('active', button.getAttribute('data-inspector') === state.inspectorTab);
   });
-  var inspectorHeading = document.getElementById('inspector-heading');
+  var inspectorHeading = StudioDocument.getElementById('inspector-heading');
   if (inspectorHeading) inspectorHeading.textContent = ({ properties: 'Properties', outline: 'Page outline', assets: 'Assets', add: 'Add to page' })[state.inspectorTab] || 'Properties';
-  var saveStatus = document.getElementById('ss-save-state');
+  var saveStatus = StudioDocument.getElementById('ss-save-state');
   if (saveStatus && state._lastSaveError) saveStatus.textContent = 'Save failed';
-  var recoverButton = document.getElementById('ss-recover-btn');
+  var recoverButton = StudioDocument.getElementById('ss-recover-btn');
   try { if (recoverButton) recoverButton.style.display = localStorage.getItem('ss-recovery') ? '' : 'none'; } catch (e) {}
   if (state.inspectorTab === 'outline') { renderOutlinePanel(pc); return; }
   if (state.inspectorTab === 'assets') { renderAssetsPanel(pc); return; }
@@ -4534,15 +4541,7 @@ function renderProps() {
           <input class="prop-input" value="${sec.gap||layout.gap||'0'}"
             onchange="SS.updateSecProp(${si},'gap',this.value)" placeholder="e.g. 24px">
         </div>
-        <div class="prop-row">
-          <label class="prop-label">📱 Mobile Layout</label>
-          <select class="prop-select" onchange="SS.updateSecProp(${si},'mobileLayout',this.value)">
-            <option value="" ${!sec.mobileLayout?'selected':''}>Stack (default)</option>
-            <option value="accordion" ${sec.mobileLayout==='accordion'?'selected':''}>Accordion</option>
-            <option value="tabs" ${sec.mobileLayout==='tabs'?'selected':''}>Tabs</option>
-            <option value="carousel" ${sec.mobileLayout==='carousel'?'selected':''}>Carousel</option>
-          </select>
-        </div>
+        ${renderSectionLayoutControls(sec,si,layout)}
         <div class="prop-row" style="flex-direction:column;align-items:stretch">
           <label class="prop-label">Custom CSS</label>
           <textarea class="prop-input" rows="2" style="font-family:var(--theme-font-mono);font-size:11px;resize:vertical"
@@ -4683,7 +4682,7 @@ function renderProps() {
             }
             if (p.type === 'url') {
               return '<div class="prop-row" style="flex-direction:column;align-items:stretch"><label class="prop-label">' + p.label + '</label>' +
-                '<input type="url" class="prop-input" value="' + (val||'') + '"' +
+                '<input type="url" class="prop-input" value="' + escHtml(val||'') + '"' +
                 ' placeholder="' + (p.placeholder||'') + '" style="font-size:11px"' +
                 ' onchange="SS.updateToolOption(' + si + ',' + bi + ',\'' + p.key + '\',this.value)"></div>';
             }
@@ -4696,7 +4695,7 @@ function renderProps() {
             }
             if (p.type === 'datetime') {
               return '<div class="prop-row"><label class="prop-label">' + p.label + '</label>' +
-                '<input type="datetime-local" class="prop-input" value="' + (val||'') + '"' +
+                '<input type="datetime-local" class="prop-input" value="' + escHtml(val||'') + '"' +
                 ' onchange="SS.updateToolOption(' + si + ',' + bi + ',\'' + p.key + '\',this.value)"></div>';
             }
             // Check if this is a metatype (publisherId, streamName, userId, etc.)
@@ -4720,13 +4719,13 @@ function renderProps() {
             if (p.type === 'binding') {
               return '<div class="prop-row" style="flex-direction:column;align-items:stretch"><label class="prop-label">' + p.label +
                 ' <span style="font-size:9px;color:var(--theme-fg-3)">$query.xxx or fixed</span></label>' +
-                '<input class="prop-input" value="' + (val||'') + '"' +
+                '<input class="prop-input" value="' + escHtml(val||'') + '"' +
                 ' placeholder="' + (p.placeholder||'') + '" style="font-family:var(--theme-font-mono);font-size:11px"' +
                 ' onchange="SS.updateToolOption(' + si + ',' + bi + ',\'' + p.key + '\',this.value)"></div>';
             }
             // Default: string
             return '<div class="prop-row"><label class="prop-label">' + p.label + '</label>' +
-              '<input class="prop-input" value="' + (val||'') + '"' +
+              '<input class="prop-input" value="' + escHtml(val||'') + '"' +
               ' placeholder="' + (p.placeholder||'') + '"' +
               ' onchange="SS.updateToolOption(' + si + ',' + bi + ',\'' + p.key + '\',this.value)"></div>';
           }).join('') + '</div>';
@@ -4796,7 +4795,7 @@ function deselect() {
 }
 
 function updateBreadcrumb() {
-  var bc = document.getElementById('hd-breadcrumb');
+  var bc = StudioDocument.getElementById('hd-breadcrumb');
   if (!bc) return;
   var html = '';
 
@@ -4827,7 +4826,7 @@ function updateBreadcrumb() {
       bc.appendChild(node);
     });
     // Also update the page-title to show tool name
-    var pt = document.getElementById('page-title');
+    var pt = StudioDocument.getElementById('page-title');
     if (pt) pt.textContent = toolName;
     return; // Don't do the sel-based breadcrumb for tools
   }
@@ -4879,7 +4878,7 @@ function startEdit(event, si, bi) {
   state.editing = { si, bi };
 
   // Allow direct editing of contenteditable children
-  const blockEl = document.getElementById(`block-${si}-${bi}`);
+  const blockEl = StudioDocument.getElementById(`block-${si}-${bi}`);
   if (!blockEl) return;
   const editable = blockEl.querySelectorAll('[contenteditable="false"]');
   editable.forEach(el => el.setAttribute('contenteditable', 'true'));
@@ -4893,14 +4892,14 @@ function startEdit(event, si, bi) {
     // Use caretPositionFromPoint/caretRangeFromPoint to place cursor at click location
     requestAnimationFrame(() => {
       let range;
-      if (document.caretPositionFromPoint) {
-        const pos = document.caretPositionFromPoint(event.clientX, event.clientY);
-        if (pos && pos.offsetNode) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); range.collapse(true); }
-      } else if (document.caretRangeFromPoint) {
-        range = document.caretRangeFromPoint(event.clientX, event.clientY);
+      if (StudioDocument.caretPositionFromPoint) {
+        const pos = StudioDocument.caretPositionFromPoint(event.clientX, event.clientY);
+        if (pos && pos.offsetNode) { range = StudioDocument.createRange(); range.setStart(pos.offsetNode, pos.offset); range.collapse(true); }
+      } else if (StudioDocument.caretRangeFromPoint) {
+        range = StudioDocument.caretRangeFromPoint(event.clientX, event.clientY);
       }
       if (range) {
-        const sel = window.getSelection();
+        const sel = StudioCanvas.selection();
         sel.removeAllRanges();
         sel.addRange(range);
       } else if (editable.length) {
@@ -4922,12 +4921,12 @@ function startEdit(event, si, bi) {
 }
 
 function showFmtBar(blockEl) {
-  const bar = document.getElementById('fmt-bar');
+  const bar = StudioDocument.getElementById('fmt-bar');
   if (!bar || !blockEl) return;
   state._fmtBarBlock = blockEl;
   positionFmtBar();
   bar.classList.add('open');
-  document.addEventListener('selectionchange', updateFmtBarState);
+  StudioDocument.addEventListener('selectionchange', updateFmtBarState);
   // Reposition when viewport changes (keyboard open/close)
   if (!state._fmtBarViewportListener) {
     state._fmtBarViewportListener = positionFmtBar;
@@ -4939,10 +4938,10 @@ function showFmtBar(blockEl) {
 }
 
 function positionFmtBar() {
-  const bar = document.getElementById('fmt-bar');
+  const bar = StudioDocument.getElementById('fmt-bar');
   const blockEl = state._fmtBarBlock;
   if (!bar || !blockEl) return;
-  const rect = blockEl.getBoundingClientRect();
+  const rect = StudioCanvas.rect(blockEl);
   const barH = 38;
   // Place above the block, clamped to visible area
   var top = rect.top - barH - 4;
@@ -4959,41 +4958,41 @@ function positionFmtBar() {
 }
 
 function hideFmtBar() {
-  const bar = document.getElementById('fmt-bar');
+  const bar = StudioDocument.getElementById('fmt-bar');
   if (bar) bar.classList.remove('open');
-  document.removeEventListener('selectionchange', updateFmtBarState);
+  StudioDocument.removeEventListener('selectionchange', updateFmtBarState);
   if (state._fmtBarViewportListener) {
     if (window.visualViewport) window.visualViewport.removeEventListener('resize', state._fmtBarViewportListener);
     window.removeEventListener('scroll', state._fmtBarViewportListener, true);
     state._fmtBarViewportListener = null;
   }
   state._fmtBarBlock = null;
-  document.querySelectorAll('.fmt-grp-menu.open').forEach(m => m.classList.remove('open'));
+  StudioDocument.querySelectorAll('.fmt-grp-menu.open').forEach(m => m.classList.remove('open'));
 }
 
 function updateFmtBarState() {
-  const bar = document.getElementById('fmt-bar');
+  const bar = StudioDocument.getElementById('fmt-bar');
   if (!bar) return;
   bar.querySelectorAll('[data-cmd]').forEach(btn => {
-    try { btn.classList.toggle('active', document.queryCommandState(btn.dataset.cmd)); } catch(e) {}
+    try { btn.classList.toggle('active', StudioCanvas.document.queryCommandState(btn.dataset.cmd)); } catch(e) {}
   });
 }
 
 // Place cursor at a screen coordinate (for iOS contentEditable taps)
 function _placeCursorAtPoint(x, y) {
   var range;
-  if (document.caretPositionFromPoint) {
-    var pos = document.caretPositionFromPoint(x, y);
+  if (StudioDocument.caretPositionFromPoint) {
+    var pos = StudioDocument.caretPositionFromPoint(x, y);
     if (pos && pos.offsetNode) {
-      range = document.createRange();
+      range = StudioDocument.createRange();
       range.setStart(pos.offsetNode, pos.offset);
       range.collapse(true);
     }
-  } else if (document.caretRangeFromPoint) {
-    range = document.caretRangeFromPoint(x, y);
+  } else if (StudioDocument.caretRangeFromPoint) {
+    range = StudioDocument.caretRangeFromPoint(x, y);
   }
   if (range) {
-    var sel = window.getSelection();
+    var sel = StudioCanvas.selection();
     sel.removeAllRanges();
     sel.addRange(range);
   }
@@ -5002,12 +5001,12 @@ function _placeCursorAtPoint(x, y) {
 // Save/restore selection for format commands (prevents iOS focus loss)
 var _savedRange = null;
 function _fmtSaveSelection() {
-  var sel = window.getSelection();
+  var sel = StudioCanvas.selection();
   if (sel && sel.rangeCount > 0) _savedRange = sel.getRangeAt(0).cloneRange();
 }
 function _fmtRestoreSelection() {
   if (!_savedRange) return;
-  var sel = window.getSelection();
+  var sel = StudioCanvas.selection();
   sel.removeAllRanges();
   sel.addRange(_savedRange);
 }
@@ -5018,7 +5017,7 @@ function _fmtRestoreSelection() {
 // subsequent click event. So we only preventDefault on real mouse
 // (non-touch) mousedown. For touch, we rely on save/restore.
 (function() {
-  var bar = document.getElementById('fmt-bar');
+  var bar = StudioDocument.getElementById('fmt-bar');
   if (!bar) return;
   var _lastTouchTime = 0;
   bar.addEventListener('touchstart', function() {
@@ -5026,10 +5025,12 @@ function _fmtRestoreSelection() {
     _fmtSaveSelection();
   }, { passive: true });
   bar.addEventListener('touchend', function(e) {
+    e=StudioCanvas.event(e);
     if (e.target.closest('select')) return;
     _fmtRestoreSelection();
   }, { passive: true });
   bar.addEventListener('mousedown', function(e) {
+    e=StudioCanvas.event(e);
     if (e.target.closest('select')) return;
     _fmtSaveSelection();
     // Only preventDefault for real mouse events (desktop).
@@ -5042,45 +5043,47 @@ function _fmtRestoreSelection() {
 
 function fmt(cmd) {
   _fmtRestoreSelection();
-  document.execCommand(cmd, false, null);
+  StudioCanvas.document.execCommand(cmd, false, null);
   updateFmtBarState();
 }
 
 function fmtBlock(tag) {
   _fmtRestoreSelection();
-  document.execCommand('formatBlock', false, '<' + tag + '>');
+  StudioCanvas.document.execCommand('formatBlock', false, '<' + tag + '>');
 }
 
 function fmtFont(family) {
   if (!family) return;
   _fmtRestoreSelection();
-  document.execCommand('fontName', false, family);
+  StudioCanvas.document.execCommand('fontName', false, family);
 }
 
 function fmtSize(size) {
   if (!size) return;
   _fmtRestoreSelection();
-  document.execCommand('fontSize', false, size);
+  StudioCanvas.document.execCommand('fontSize', false, size);
 }
 
 function fmtLink() {
   _fmtRestoreSelection();
-  const sel = window.getSelection();
+  const sel = StudioCanvas.selection();
   if (!sel || sel.isCollapsed) { showToast('Select text first', 'err'); return; }
   const url = prompt('URL:');
-  if (url) document.execCommand('createLink', false, url);
+  const cleanURL = StudioSecurity.url(url, 'navigation');
+  if (cleanURL) StudioCanvas.document.execCommand('createLink', false, cleanURL);
+  else if (url) showToast('Use an HTTP(S), mail, phone, or page-fragment link.', 'err');
 }
 
 /* ── Format toolbar dropdown groups ── */
 function fmtGrpToggle(menuId, trigger) {
-  var menu = document.getElementById(menuId);
+  var menu = StudioDocument.getElementById(menuId);
   if (!menu) return;
   var wasOpen = menu.classList.contains('open');
-  document.querySelectorAll('.fmt-grp-menu.open').forEach(function(m) { m.classList.remove('open'); });
+  StudioDocument.querySelectorAll('.fmt-grp-menu.open').forEach(function(m) { m.classList.remove('open'); });
   if (!wasOpen) {
     menu.classList.add('open');
     if (trigger) {
-      var rect = trigger.getBoundingClientRect();
+      var rect = StudioCanvas.rect(trigger);
       menu.style.left = Math.max(4, rect.left) + 'px';
       menu.style.bottom = (window.innerHeight - rect.top + 4) + 'px';
       menu.style.top = '';
@@ -5100,23 +5103,25 @@ function fmtGrpPick(item) {
 }
 
 // Close open menus when tapping outside
-document.addEventListener('click', function(e) {
+StudioDocument.addEventListener('click', function(e) {
+    e=StudioCanvas.event(e);
   if (!e.target.closest('.fmt-grp-menu') && !e.target.closest('.fmt-grp-trigger')) {
-    document.querySelectorAll('.fmt-grp-menu.open').forEach(function(m) { m.classList.remove('open'); });
+    StudioDocument.querySelectorAll('.fmt-grp-menu.open').forEach(function(m) { m.classList.remove('open'); });
   }
 });
 
 // Save/restore selection for menu items (they're outside #fmt-bar now)
-document.querySelectorAll('.fmt-grp-menu').forEach(function(menu) {
+StudioDocument.querySelectorAll('.fmt-grp-menu').forEach(function(menu) {
   menu.addEventListener('touchstart', function() { _fmtSaveSelection(); }, { passive: true });
   menu.addEventListener('touchend', function() { _fmtRestoreSelection(); }, { passive: true });
-  menu.addEventListener('mousedown', function(e) { _fmtSaveSelection(); e.preventDefault(); });
+  menu.addEventListener('mousedown', function(e) {
+    e=StudioCanvas.event(e); _fmtSaveSelection(); e.preventDefault(); });
 });
 
 /* ── Markdown Editor ── */
 function openMarkdownEditor(si, bi) {
   const block = state.page.sections[si].blocks[bi];
-  const blockEl = document.getElementById(`block-${si}-${bi}`);
+  const blockEl = StudioDocument.getElementById(`block-${si}-${bi}`);
   if (!blockEl) return;
 
   // Extract existing markdown source or convert from placeholder
@@ -5222,7 +5227,7 @@ function stopEdit() {
   if (!state.editing) return;
   const { si, bi } = state.editing;
   const block = state.page.sections[si]?.blocks[bi];
-  const blockEl = document.getElementById(`block-${si}-${bi}`);
+  const blockEl = StudioDocument.getElementById(`block-${si}-${bi}`);
 
   hideFmtBar();
 
@@ -5301,7 +5306,7 @@ function addSection(layoutKey) {
   save();
   pushUndo('Add ' + layout.label, 'edit');
   showToast(`Added "${layout.label}" section`, 'ok');
-  document.getElementById('cv-frame').lastElementChild?.scrollIntoView({behavior:'smooth', block:'center'});
+  StudioDocument.getElementById('cv-frame').lastElementChild?.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
 function removeSection(si) {
@@ -5337,7 +5342,7 @@ function duplicateSection(si) {
   save();
   // Scroll to and flash the new section
   setTimeout(() => {
-    const el = document.getElementById('sec-' + (si+1));
+    const el = StudioDocument.getElementById('sec-' + (si+1));
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       el.classList.add('flash-new');
@@ -5380,7 +5385,7 @@ function moveSection(si, dir) {
   pushUndo('Move section', 'edit');
   // Highlight moved section and scroll into view
   setTimeout(() => {
-    const el = document.getElementById('sec-' + target);
+    const el = StudioDocument.getElementById('sec-' + target);
     if (el) {
       el.classList.add('sec-flash');
       el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -5391,7 +5396,7 @@ function moveSection(si, dir) {
 
 /* ─── SECTION DRAG & DROP ───────────────────────────────── */
 function attachDragHandlers() {
-  const sections = document.querySelectorAll('.ss-section');
+  const sections = StudioDocument.querySelectorAll('.ss-section');
   let dragSrc = null;
   const isMobile = window.innerWidth <= 768;
 
@@ -5399,41 +5404,46 @@ function attachDragHandlers() {
     // ── Desktop: HTML5 drag/drop ──
     if (!isMobile) {
       sec.addEventListener('dragstart', e => {
+    e=StudioCanvas.event(e);
         dragSrc = parseInt(sec.dataset.si);
         e.dataTransfer.effectAllowed = 'move';
         e.dataTransfer.setData('text/plain', dragSrc);
         setTimeout(() => sec.style.opacity = '0.4', 0);
       });
       sec.addEventListener('dragend', e => {
+    e=StudioCanvas.event(e);
         sec.style.opacity = '';
-        document.querySelectorAll('.drag-over-top,.drag-over-bottom').forEach(el => {
+        StudioDocument.querySelectorAll('.drag-over-top,.drag-over-bottom').forEach(el => {
           el.classList.remove('drag-over-top','drag-over-bottom');
         });
       });
       sec.addEventListener('dragover', e => {
+    e=StudioCanvas.event(e);
         e.preventDefault();
         e.dataTransfer.dropEffect = 'move';
         const target = parseInt(sec.dataset.si);
         if (dragSrc === target) return;
-        const rect = sec.getBoundingClientRect();
+        const rect = StudioCanvas.rect(sec);
         const isTop = e.clientY < rect.top + rect.height/2;
-        document.querySelectorAll('.drag-over-top,.drag-over-bottom').forEach(el => {
+        StudioDocument.querySelectorAll('.drag-over-top,.drag-over-bottom').forEach(el => {
           if (el !== sec) { el.classList.remove('drag-over-top','drag-over-bottom'); }
         });
         sec.classList.toggle('drag-over-top', isTop);
         sec.classList.toggle('drag-over-bottom', !isTop);
       });
       sec.addEventListener('dragleave', e => {
+    e=StudioCanvas.event(e);
         if (!sec.contains(e.relatedTarget)) {
           sec.classList.remove('drag-over-top','drag-over-bottom');
         }
       });
       sec.addEventListener('drop', e => {
+    e=StudioCanvas.event(e);
         e.preventDefault();
         const from = dragSrc;
         const to = parseInt(sec.dataset.si);
         if (from === to) return;
-        const rect = sec.getBoundingClientRect();
+        const rect = StudioCanvas.rect(sec);
         const insertBefore = e.clientY < rect.top + rect.height/2;
         const insertAt = insertBefore ? to : to+1;
         var perm = {};
@@ -5459,20 +5469,20 @@ function attachDragHandlers() {
     let touchState = null;
 
     handle.addEventListener('touchstart', e => {
+    e=StudioCanvas.event(e);
       e.preventDefault();
       const touch = e.touches[0];
       const si = parseInt(sec.dataset.si);
-      const rect = sec.getBoundingClientRect();
-      const canvas = document.getElementById('canvas');
+      const rect = StudioCanvas.rect(sec);
+      const canvas = StudioDocument.getElementById('canvas');
 
-      const ghost = sec.cloneNode(true);
+      const ghost = StudioCanvas.fragmentFrame(sec.outerHTML);
       ghost.className = 'ss-section touch-ghost';
       ghost.style.width = rect.width + 'px';
       ghost.style.height = Math.min(rect.height, 120) + 'px';
       ghost.style.left = rect.left + 'px';
       ghost.style.top = (touch.clientY - 30) + 'px';
       ghost.style.overflow = 'hidden';
-      document.body.appendChild(ghost);
 
       sec.classList.add('touch-dragging');
       handle.classList.add('touch-active');
@@ -5491,6 +5501,7 @@ function attachDragHandlers() {
     }, { passive: false });
 
     handle.addEventListener('touchmove', e => {
+    e=StudioCanvas.event(e);
       if (!touchState) return;
       e.preventDefault();
       const touch = e.touches[0];
@@ -5499,7 +5510,7 @@ function attachDragHandlers() {
       ghost.style.top = (touch.clientY - 30) + 'px';
 
       // Auto-scroll
-      const canvasRect = canvas.getBoundingClientRect();
+      const canvasRect = StudioCanvas.rect(canvas);
       const edgeZone = 70;
       if (touch.clientY < canvasRect.top + edgeZone) {
         canvas.scrollTop -= 10;
@@ -5507,13 +5518,13 @@ function attachDragHandlers() {
         canvas.scrollTop += 10;
       }
 
-      const allSections = document.querySelectorAll('.ss-section');
+      const allSections = StudioDocument.querySelectorAll('.ss-section');
       let dropTarget = si;
       let indicatorY = null;
 
       allSections.forEach(s => {
         const ssi = parseInt(s.dataset.si);
-        const r = s.getBoundingClientRect();
+        const r = StudioCanvas.rect(s);
         const midY = r.top + r.height / 2;
         if (touch.clientY >= r.top && touch.clientY < midY && ssi !== si) {
           dropTarget = ssi;
@@ -5534,11 +5545,12 @@ function attachDragHandlers() {
     }, { passive: false });
 
     handle.addEventListener('touchend', e => {
+    e=StudioCanvas.event(e);
       if (!touchState) return;
       const { si, ghost, indicator, dropTarget, canvas } = touchState;
       var scrollTop = canvas.scrollTop;
 
-      ghost.remove();
+      StudioCanvas.releaseFragment(ghost);
       indicator.remove();
       sec.classList.remove('touch-dragging');
       handle.classList.remove('touch-active');
@@ -5557,7 +5569,7 @@ function attachDragHandlers() {
         save();
         canvas.scrollTop = scrollTop;
         setTimeout(function() {
-          var el = document.getElementById('sec-' + adj);
+          var el = StudioDocument.getElementById('sec-' + adj);
           if (el) {
             el.classList.add('sec-flash');
             el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -5571,8 +5583,9 @@ function attachDragHandlers() {
     });
 
     handle.addEventListener('touchcancel', e => {
+    e=StudioCanvas.event(e);
       if (!touchState) return;
-      touchState.ghost.remove();
+      StudioCanvas.releaseFragment(touchState.ghost);
       touchState.indicator.remove();
       sec.classList.remove('touch-dragging');
       handle.classList.remove('touch-active');
@@ -5585,7 +5598,7 @@ function attachDragHandlers() {
 var _bsState = null;
 
 function attachBlockSortable() {
-  document.querySelectorAll('.ss-sec-body').forEach(function(container) {
+  StudioDocument.querySelectorAll('.ss-sec-body').forEach(function(container) {
     var si = parseInt(container.closest('.ss-section').dataset.si);
     container._bsSi = si;
     container.removeEventListener('touchstart', _blkTouchStart);
@@ -5596,6 +5609,7 @@ function attachBlockSortable() {
 }
 
 function _blkTouchStart(e) {
+  e=StudioCanvas.event(e);
   if (state.editing || state.previewMode || _bsState) return;
   var block = e.target.closest('.ss-block');
   if (!block || e.target.closest('button')) return;
@@ -5610,9 +5624,11 @@ function _blkTouchStart(e) {
     }
     el = el.parentElement;
   }
+  var outerCanvas = StudioDocument.getElementById('canvas');
+  scrollSnap.push({el:outerCanvas,st:outerCanvas.scrollTop,sl:outerCanvas.scrollLeft});
   function cleanupEarly() {
-    document.removeEventListener('touchmove', earlyMove);
-    document.removeEventListener('touchend', earlyEnd);
+    StudioDocument.removeEventListener('touchmove', earlyMove);
+    StudioDocument.removeEventListener('touchend', earlyEnd);
   }
   var timer = setTimeout(function() {
     timer = null;
@@ -5643,19 +5659,22 @@ function _blkTouchStart(e) {
     cleanupEarly();
     if (_bsState && !_bsState.lifted) _bsState = null;
   }
-  document.addEventListener('touchmove', earlyMove, { passive: true });
-  document.addEventListener('touchend', earlyEnd);
+  StudioDocument.addEventListener('touchmove', earlyMove, { passive: true });
+  StudioDocument.addEventListener('touchend', earlyEnd);
 }
 
 function _blkMouseStart(e) {
+  e=StudioCanvas.event(e);
   if (state.editing || state.previewMode || _bsState || e.button !== 0) return;
   var block = e.target.closest('.ss-block');
   if (!block || e.target.closest('button')) return;
+  // Block sorting owns this pointer; suppress the enclosing section's native drag.
+  e.preventDefault();
   var container = this;
   var sx = e.clientX, sy = e.clientY;
   function cleanupEarlyM() {
-    document.removeEventListener('mousemove', earlyMove);
-    document.removeEventListener('mouseup', earlyUp);
+    StudioDocument.removeEventListener('mousemove', earlyMove);
+    StudioDocument.removeEventListener('mouseup', earlyUp);
   }
   var timer = setTimeout(function() {
     cleanupEarlyM();
@@ -5675,14 +5694,14 @@ function _blkMouseStart(e) {
     cleanupEarlyM();
     if (_bsState && !_bsState.lifted) _bsState = null;
   }
-  document.addEventListener('mousemove', earlyMove);
-  document.addEventListener('mouseup', earlyUp);
+  StudioDocument.addEventListener('mousemove', earlyMove);
+  StudioDocument.addEventListener('mouseup', earlyUp);
 }
 
 function _bsLift(block, container, si, x, y) {
   _touchDidScroll = true;
   if (navigator.vibrate) navigator.vibrate(30);
-  var rect = block.getBoundingClientRect();
+  var rect = StudioCanvas.rect(block);
   var gx = x - rect.left, gy = y - rect.top;
 
   var placeholder = block.cloneNode(true);
@@ -5691,23 +5710,26 @@ function _bsLift(block, container, si, x, y) {
   placeholder.style.cssText = '';
   container.insertBefore(placeholder, block);
 
-  var dragged = block.cloneNode(true);
+  var dragged = StudioCanvas.fragmentFrame(block.outerHTML);
   dragged.className = 'ss-block blk-sort-dragged';
   dragged.removeAttribute('id');
   dragged.style.width = rect.width + 'px';
   dragged.style.height = rect.height + 'px';
   dragged.style.left = rect.left + 'px';
   dragged.style.top = rect.top + 'px';
-  document.body.appendChild(dragged);
 
   block.classList.add('blk-sort-src');
-  var canvas = document.getElementById('canvas');
+  var canvas = StudioDocument.getElementById('canvas');
+  // Keep a held pointer in the editor document when it crosses the iframe.
+  var shield = document.createElement('div');
+  shield.style.cssText = 'position:fixed;inset:0;z-index:100000;cursor:grabbing;background:transparent';
+  document.body.appendChild(shield);
 
   _bsState = {
     lifted: true, block: block, placeholder: placeholder, dragged: dragged,
     container: container, canvas: canvas,
     si: si, bi: parseInt(block.dataset.bi), gx: gx, gy: gy,
-    scrollFrame: null, scrollDy: 0
+    scrollFrame: null, scrollDy: 0, shield: shield
   };
 }
 
@@ -5723,19 +5745,19 @@ function _bsBindMove(isTouch) {
   function onEnd() { _bsDrop(); cleanup(); }
   function onCancel() { _bsRevert(); cleanup(); }
   function cleanup() {
-    document.removeEventListener('touchmove', onMove);
-    document.removeEventListener('touchend', onEnd);
-    document.removeEventListener('touchcancel', onCancel);
-    document.removeEventListener('mousemove', onMove);
-    document.removeEventListener('mouseup', onEnd);
+    StudioDocument.removeEventListener('touchmove', onMove);
+    StudioDocument.removeEventListener('touchend', onEnd);
+    StudioDocument.removeEventListener('touchcancel', onCancel);
+    StudioDocument.removeEventListener('mousemove', onMove);
+    StudioDocument.removeEventListener('mouseup', onEnd);
   }
   if (isTouch) {
-    document.addEventListener('touchmove', onMove, { passive: false });
-    document.addEventListener('touchend', onEnd);
-    document.addEventListener('touchcancel', onCancel);
+    StudioDocument.addEventListener('touchmove', onMove, { passive: false });
+    StudioDocument.addEventListener('touchend', onEnd);
+    StudioDocument.addEventListener('touchcancel', onCancel);
   } else {
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onEnd);
+    StudioDocument.addEventListener('mousemove', onMove);
+    StudioDocument.addEventListener('mouseup', onEnd);
   }
 }
 
@@ -5746,7 +5768,7 @@ function _bsMove(x, y) {
   s.dragged.style.top = (y - s.gy) + 'px';
 
   // Auto-scroll canvas vertically
-  var cr = s.canvas.getBoundingClientRect();
+  var cr = StudioCanvas.rect(s.canvas);
   var edge = 70, maxSpd = 14;
   s.scrollDy = 0;
   if (y < cr.top + edge && s.canvas.scrollTop > 0) s.scrollDy = -maxSpd * Math.pow(1 - Math.max(0, y - cr.top) / edge, 2);
@@ -5762,15 +5784,17 @@ function _bsMove(x, y) {
   }
 
   // Indicate
-  s.dragged.style.display = 'none';
-  var elemUnder = document.elementFromPoint(x, y);
-  s.dragged.style.display = '';
+  // The ghost already ignores pointer input. Hiding a live iframe here can
+  // invalidate the browser's input target while it is dispatching this move.
+  s.shield.style.pointerEvents = 'none';
+  var elemUnder = StudioCanvas.elementFromPoint(x, y);
+  s.shield.style.pointerEvents = '';
   var target = elemUnder ? elemUnder.closest('.ss-block:not(.blk-sort-src):not(.blk-sort-dragged)') : null;
   if (!target || target === s.placeholder || !s.container.contains(target)) return;
 
   var isBefore = target.compareDocumentPosition(s.placeholder) & Node.DOCUMENT_POSITION_FOLLOWING;
-  var tr = target.getBoundingClientRect();
-  var pr = s.placeholder.getBoundingClientRect();
+  var tr = StudioCanvas.rect(target);
+  var pr = StudioCanvas.rect(s.placeholder);
   var intersectV = (tr.bottom > pr.top && pr.bottom > tr.top);
   var condition = intersectV
     ? (isBefore ? (x < tr.left + Math.min(pr.width, tr.width)) : (x > tr.right - Math.min(pr.width, tr.width)))
@@ -5945,6 +5969,8 @@ function _reindexSectionHandlers(perm, sections) {
 function _bsDrop() {
   var s = _bsState;
   if (!s || !s.lifted) { _bsState = null; return; }
+  // Suppress the release click, then allow subsequent desktop selections.
+  setTimeout(function() { _touchDidScroll = false; }, 0);
   if (s.scrollFrame) cancelAnimationFrame(s.scrollFrame);
   var scrollTop = s.canvas.scrollTop;
 
@@ -5954,7 +5980,8 @@ function _bsDrop() {
   var fromBi = s.bi;
   var si = s.si;
 
-  s.dragged.remove();
+  StudioCanvas.releaseFragment(s.dragged);
+  s.shield.remove();
   s.placeholder.remove();
   s.block.classList.remove('blk-sort-src');
   var canvasRef = s.canvas;
@@ -5973,7 +6000,7 @@ function _bsDrop() {
     save();
     canvasRef.scrollTop = scrollTop;
     setTimeout(function() {
-      var el = document.getElementById('block-' + si + '-' + newBi);
+      var el = StudioDocument.getElementById('block-' + si + '-' + newBi);
       if (el) {
         el.classList.add('sec-flash');
         el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -5987,8 +6014,10 @@ function _bsDrop() {
 function _bsRevert() {
   var s = _bsState;
   if (!s) return;
+  setTimeout(function() { _touchDidScroll = false; }, 0);
   if (s.scrollFrame) cancelAnimationFrame(s.scrollFrame);
-  if (s.dragged) s.dragged.remove();
+  if (s.dragged) StudioCanvas.releaseFragment(s.dragged);
+  if (s.shield) s.shield.remove();
   if (s.placeholder) s.placeholder.remove();
   if (s.block) s.block.classList.remove('blk-sort-src');
   _bsState = null;
@@ -6022,9 +6051,9 @@ function onBlockDblClick(event, si, bi) {
 }
 
 function onCanvasClick(event) {
-  if (event.target === document.getElementById('canvas') ||
-      event.target === document.getElementById('cv-wrap') ||
-      event.target === document.getElementById('cv-frame')) {
+  if (event.target === StudioDocument.getElementById('canvas') ||
+      event.target === StudioDocument.getElementById('cv-wrap') ||
+      event.target === StudioDocument.getElementById('cv-frame')) {
     deselect();
   }
 }
@@ -6186,13 +6215,13 @@ function openCodeEditor(si, bi, eventName) {
   const ev = eventName || events[0] || 'onClick';
 
   // Populate object dropdown
-  const objSel = document.getElementById('code-object');
+  const objSel = StudioDocument.getElementById('code-object');
   const opts = getObjectOptions(si, bi);
   objSel.innerHTML = opts.map(o => objectOption(o, si)).join('');
   objSel.value = objVal;
 
   // Populate event dropdown
-  const evSel = document.getElementById('code-event');
+  const evSel = StudioDocument.getElementById('code-event');
   evSel.innerHTML = events.map(e => eventOption(e, si, bi, e === ev)).join('');
   evSel.value = ev;
 
@@ -6207,8 +6236,8 @@ function openCodeEditor(si, bi, eventName) {
       placeCursorAtBody(state.cmEditor);
     }, 20);
   }
-  document.getElementById('code-status').textContent = '';
-  document.getElementById('code-status').className = '';
+  StudioDocument.getElementById('code-status').textContent = '';
+  StudioDocument.getElementById('code-status').className = '';
 
   state.codeTarget = { si, bi, event: ev };
   selectBlock(si, bi);
@@ -6219,13 +6248,13 @@ function openCodeEditor(si, bi, eventName) {
 
 function openCodeEditorSection(si, eventName) {
   if (!state.codeOpen) toggleCode();
-  const objSel = document.getElementById('code-object');
+  const objSel = StudioDocument.getElementById('code-object');
   const opts = getObjectOptions(si, null);
   objSel.innerHTML = opts.map(o => objectOption(o, si)).join('');
   objSel.value = `section_${si}`;
 
   const evName = eventName || BLOCK_EVENTS.section[0];
-  const evSel = document.getElementById('code-event');
+  const evSel = StudioDocument.getElementById('code-event');
   evSel.innerHTML = BLOCK_EVENTS.section.map(e => eventOption(e, si, 'section', e === evName)).join('');
   evSel.value = evName;
 
@@ -6239,15 +6268,15 @@ function openCodeEditorSection(si, eventName) {
       placeCursorAtBody(state.cmEditor);
     }, 20);
   }
-  document.getElementById('code-status').textContent = '';
+  StudioDocument.getElementById('code-status').textContent = '';
 
   state.codeTarget = { si, bi:null, event: eventName, isSection: true };
 }
 
 function onCodeObjectChange() {
-  const objVal = document.getElementById('code-object').value;
+  const objVal = StudioDocument.getElementById('code-object').value;
   const events = getEventOptions(objVal);
-  const evSel = document.getElementById('code-event');
+  const evSel = StudioDocument.getElementById('code-event');
   // Determine si and bi from objVal for bold check
   var oSi = 0, oBi = null;
   var m;
@@ -6258,8 +6287,8 @@ function onCodeObjectChange() {
 }
 
 function onCodeEventChange() {
-  const objVal = document.getElementById('code-object').value;
-  const ev = document.getElementById('code-event').value;
+  const objVal = StudioDocument.getElementById('code-object').value;
+  const ev = StudioDocument.getElementById('code-event').value;
   if (!objVal || !ev) return;
 
   let key, label;
@@ -6279,15 +6308,15 @@ function onCodeEventChange() {
 
   const code = state.handlers[key] || codeStub(label, ev);
   if (state.cmEditor) state.cmEditor.setValue(code);
-  document.getElementById('code-status').textContent = '';
-  document.getElementById('code-status').className = '';
+  StudioDocument.getElementById('code-status').textContent = '';
+  StudioDocument.getElementById('code-status').className = '';
 }
 
 let _lintTimer = null;
 function onCodeInput() {
   if (!state.codeTarget || !state.cmEditor) return;
-  const ev = document.getElementById('code-event').value;
-  const objVal = document.getElementById('code-object').value;
+  const ev = StudioDocument.getElementById('code-event').value;
+  const objVal = StudioDocument.getElementById('code-object').value;
   let key;
   if (objVal.startsWith('section_')) {
     key = `${objVal.split('_')[1]}:section:${ev}`;
@@ -6325,7 +6354,7 @@ function showErrorTooltip(msg, x, y, isWarning) {
   tip.style.top = (y - 36) + 'px';
   document.body.appendChild(tip);
   // Keep within viewport
-  var rect = tip.getBoundingClientRect();
+  var rect = StudioCanvas.rect(tip);
   if (rect.left < 4) tip.style.left = '4px';
   if (rect.right > window.innerWidth) tip.style.left = (window.innerWidth - rect.width - 4) + 'px';
   if (rect.top < 4) tip.style.top = (y + 20) + 'px';
@@ -6340,7 +6369,7 @@ function hideErrorTooltip() {
 var _currentErrors = [];
 
 function liveValidate(code) {
-  const status = document.getElementById('code-status');
+  const status = StudioDocument.getElementById('code-status');
   clearErrorMarks();
   _currentErrors = [];
 
@@ -6439,7 +6468,7 @@ function scrollToFirstError() {
 function compileCode() {
   if (!state.cmEditor) return;
   const code = state.cmEditor.getValue();
-  const status = document.getElementById('code-status');
+  const status = StudioDocument.getElementById('code-status');
   if (!code.trim()) { status.textContent = ''; return; }
 
   if (typeof SafeScript === 'undefined') {
@@ -6479,12 +6508,12 @@ function compileCode() {
  * Both tabs can be active simultaneously (side by side).
  */
 function ideTab(name) {
-  var panels = document.getElementById('ide-panels');
-  var tabs = document.querySelectorAll('.ide-tab');
-  var handlerPanel = document.getElementById('handlers-panel');
-  var timelinePanel = document.getElementById('timeline-panel-wrap');
+  var panels = StudioDocument.getElementById('ide-panels');
+  var tabs = StudioDocument.querySelectorAll('.ide-tab');
+  var handlerPanel = StudioDocument.getElementById('handlers-panel');
+  var timelinePanel = StudioDocument.getElementById('timeline-panel-wrap');
 
-  var tab = document.querySelector('.ide-tab[data-panel="' + name + '"]');
+  var tab = StudioDocument.querySelector('.ide-tab[data-panel="' + name + '"]');
   var isOpen = panels.classList.contains('open');
   var wasActive = tab && tab.classList.contains('active');
 
@@ -6494,7 +6523,7 @@ function ideTab(name) {
     if (name === 'handlers') { handlerPanel.classList.remove('active'); state.codeOpen = false; }
     if (name === 'timeline') timelinePanel.classList.remove('active');
     // If no tabs active, collapse
-    if (!document.querySelector('.ide-tab.active')) {
+    if (!StudioDocument.querySelector('.ide-tab.active')) {
       panels.classList.remove('open');
     }
   } else {
@@ -6516,18 +6545,18 @@ function toggleCode() {
 
   // Populate object list when opening
   if (state.codeOpen) {
-    const objSel = document.getElementById('code-object');
+    const objSel = StudioDocument.getElementById('code-object');
     const opts = getObjectOptions(null, null);
     objSel.innerHTML = opts.map(o => objectOption(o, 0)).join('');
-    const evSel = document.getElementById('code-event');
+    const evSel = StudioDocument.getElementById('code-event');
     evSel.innerHTML = BLOCK_EVENTS.section.map(e => eventOption(e, 0, 'section', false)).join('');
   }
 }
 
 /* ─── LAYOUT MODAL ──────────────────────────────────────── */
 function openLayoutModal() {
-  const modal = document.getElementById('layout-modal');
-  const body = document.getElementById('modal-body');
+  const modal = StudioDocument.getElementById('layout-modal');
+  const body = StudioDocument.getElementById('modal-body');
 
   const groups = {};
   Object.values(LAYOUTS).forEach(l => {
@@ -6583,8 +6612,8 @@ function onModalLayoutPick(layoutKey) {
       // Store dropped blocks for potential recovery
       state._droppedBlocks = { si, blocks: droppedBlocks, oldKey: state._changingLayoutOldKey };
       const names = droppedBlocks.map(b => b.role + (b.content ? ' (has content)' : '')).join(', ');
-      document.getElementById('code-status').textContent = `⚠ ${droppedBlocks.length} block(s) dropped: ${names}. Undo with ⌘Z.`;
-      document.getElementById('code-status').className = 'err';
+      StudioDocument.getElementById('code-status').textContent = `⚠ ${droppedBlocks.length} block(s) dropped: ${names}. Undo with ⌘Z.`;
+      StudioDocument.getElementById('code-status').className = 'err';
     }
 
     state._changingLayoutFor = null;
@@ -6599,7 +6628,7 @@ function onModalLayoutPick(layoutKey) {
 }
 
 function closeLayoutModal() {
-  document.getElementById('layout-modal').classList.remove('open');
+  StudioDocument.getElementById('layout-modal').classList.remove('open');
   state._changingLayoutFor = null;
 }
 
@@ -6609,10 +6638,10 @@ function onModalClick(e) {
 
 /* ─── PAGE TEMPLATE PICKER ─────────────────────────────── */
 function openTemplateModal() {
-  const modal = document.getElementById('template-modal');
-  const body = document.getElementById('tmpl-body');
-  const search = document.getElementById('tmpl-search');
-  const category = document.getElementById('tmpl-category');
+  const modal = StudioDocument.getElementById('template-modal');
+  const body = StudioDocument.getElementById('tmpl-body');
+  const search = StudioDocument.getElementById('tmpl-search');
+  const category = StudioDocument.getElementById('tmpl-category');
   search.value = '';
   if (category) category.innerHTML = '<option value="">All categories (' + PAGE_TEMPLATES.length + ')</option>' + Object.entries(PAGE_TEMPLATE_CATEGORIES).map(function(pair) {
     var count = PAGE_TEMPLATES.filter(function(t) { return t.cat === pair[0]; }).length;
@@ -6625,7 +6654,7 @@ function openTemplateModal() {
 
 function renderTemplateList(body, filter) {
   const lc = filter.toLowerCase();
-  const selectedCategory = (document.getElementById('tmpl-category') || {}).value || '';
+  const selectedCategory = (StudioDocument.getElementById('tmpl-category') || {}).value || '';
   const groups = {};
   PAGE_TEMPLATES.forEach(t => {
     if (selectedCategory && t.cat !== selectedCategory) return;
@@ -6653,11 +6682,11 @@ function renderTemplateList(body, filter) {
 }
 
 function filterTemplates(q) {
-  renderTemplateList(document.getElementById('tmpl-body'), q);
+  renderTemplateList(StudioDocument.getElementById('tmpl-body'), q);
 }
 
 function closeTemplateModal() {
-  document.getElementById('template-modal').classList.remove('open');
+  StudioDocument.getElementById('template-modal').classList.remove('open');
 }
 
 function applyPageTemplate(templateId) {
@@ -6711,8 +6740,8 @@ function applyPageTemplate(templateId) {
 
   // Log to timeline
   logTimelineEvent('edit', 'Applied template: ' + tmpl.name);
-  document.getElementById('code-status').textContent = '✓ Applied template: ' + tmpl.name;
-  document.getElementById('code-status').className = '';
+  StudioDocument.getElementById('code-status').textContent = '✓ Applied template: ' + tmpl.name;
+  StudioDocument.getElementById('code-status').className = '';
 }
 
 /* ─── SECTION / BLOCK PROPERTY UPDATES ─────────────────── */
@@ -6901,6 +6930,33 @@ function onSectionLabelBlur(si, el) {
   }
 }
 
+function renderSectionLayoutControls(sec, si, layout) {
+  const s = StudioSecurity.sectionLayouts.settings(sec, layout);
+  const choices = [['stack','Stack — full-width columns'],['wrap','Wrap when needed'],['desktop','Keep desktop proportions'],['scroll','Scroll horizontally'],['accordion','Accordion'],['tabs','Tabs'],['carousel','Carousel']];
+  return `<fieldset class="ss-layout-controls"><legend>Responsive layout</legend>
+    <label for="ss-desktop-columns">Desktop columns</label>
+    <input id="ss-desktop-columns" class="prop-input" value="${escHtml(sec.desktopColumns||'')}" placeholder="${escHtml(layout.grid||'1fr')}" onchange="SS.updateSecProp(${si},'desktopColumns',this.value)" aria-describedby="ss-columns-help">
+    <p id="ss-columns-help">Inherit the selected layout, or enter widths such as 4fr 1fr for an 80/20 split.</p>
+    <label for="ss-mobile-arrangement">Mobile arrangement</label>
+    <select id="ss-mobile-arrangement" class="prop-select" onchange="SS.updateSecProp(${si},'mobileLayout',this.value)">${choices.map(([value,label])=>`<option value="${value}" ${s.mode===value?'selected':''}>${label}</option>`).join('')}</select>
+    ${s.mode==='wrap'?`<label for="ss-mobile-min">Minimum column width (px)</label><input id="ss-mobile-min" class="prop-input" type="number" min="120" max="1200" step="10" value="${s.min}" onchange="SS.updateSecProp(${si},'mobileMinColumnWidth',this.value)"><p>Wrap below this width; columns share available space using the desktop widths where possible.</p>`:''}
+    ${s.mode==='scroll'?`<label for="ss-mobile-scroll">Minimum layout width (px)</label><input id="ss-mobile-scroll" class="prop-input" type="number" min="320" max="2400" step="20" value="${s.width}" onchange="SS.updateSecProp(${si},'mobileScrollWidth',this.value)"><p>Keep the columns together and swipe sideways. Tables keep their rows and columns automatically.</p>`:''}
+    <p>Phone rules apply below 768px. Tablet keeps the desktop columns. Nested sections can use their own settings.</p>
+    <div class="ss-layout-actions"><button class="btn-primary" onclick="SS.previewSectionLayout()">Preview phone layout</button><button class="btn-sm" onclick="SS.resetSectionResponsive(${si})">Use layout defaults</button></div>
+  </fieldset>`;
+}
+
+function previewSectionLayout() {
+  setDevice('mobile');
+  if (innerWidth <= 768) mobTab('canvas');
+}
+
+function resetSectionResponsive(si) {
+  pushUndo('Reset responsive layout', 'edit');
+  ['desktopColumns','mobileLayout','mobileMinColumnWidth','mobileScrollWidth'].forEach(key => delete state.page.sections[si][key]);
+  renderCanvas(); renderProps(); save();
+}
+
 function updateSecProp(si, key, val) {
   pushUndo('Section ' + key, 'edit');
   // Sanitize IDs to alphanumeric PascalCase
@@ -6913,6 +6969,10 @@ function updateSecProp(si, key, val) {
       renderProps();
       return;
     }
+  }
+  if (key === 'desktopColumns' && val.trim() && !StudioSecurity.sectionLayouts.columns(val)) {
+    showToast('Use column widths such as 4fr 1fr, 80% 20%, or 280px 1fr.', 'err');
+    renderProps(); return;
   }
   state.page.sections[si][key] = val;
   renderCanvas();
@@ -7443,14 +7503,14 @@ function onToolDragStart(event, toolId) {
   event.dataTransfer.setData('text/plain', toolId);
   event.dataTransfer.effectAllowed = 'copy';
   // Add visual indicator to all blocks
-  document.querySelectorAll('.ss-block').forEach(el => {
+  StudioDocument.querySelectorAll('.ss-block').forEach(el => {
     el.style.transition = 'box-shadow .15s, background .15s';
   });
 }
 
 function onToolDragEnd(event) {
   state._draggingTool = null;
-  document.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
+  StudioDocument.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
 }
 
 function onToolDragOver(event) {
@@ -7459,7 +7519,7 @@ function onToolDragOver(event) {
   event.dataTransfer.dropEffect = 'copy';
   const block = event.target.closest('.ss-block');
   if (block && !block.classList.contains('drop-target')) {
-    document.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
+    StudioDocument.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
     block.classList.add('drop-target');
   }
 }
@@ -7476,7 +7536,7 @@ function onToolDrop(event, si, bi) {
   event.preventDefault();
   const toolId = state._draggingTool || event.dataTransfer.getData('text/plain');
   state._draggingTool = null;
-  document.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
+  StudioDocument.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
   if (!toolId) return;
 
   const block = state.page.sections[si]?.blocks[bi];
@@ -7552,7 +7612,7 @@ function promptToolBasics(si, bi, toolId) {
 function openToolPicker(si, bi) {
   state._toolPickerTarget = { si, bi };
   const currentTool = state.page.sections[si].blocks[bi].tool;
-  const body = document.getElementById('tool-picker-body');
+  const body = StudioDocument.getElementById('tool-picker-body');
 
   const groups = {};
   BLOCK_TOOLS.forEach(t => {
@@ -7580,7 +7640,7 @@ function openToolPicker(si, bi) {
         </div>`;
     }).join('');
 
-  document.getElementById('tool-picker').classList.add('open');
+  StudioDocument.getElementById('tool-picker').classList.add('open');
 }
 
 function pickTool(toolId) {
@@ -7592,7 +7652,7 @@ function pickTool(toolId) {
 }
 
 function closeToolPicker() {
-  document.getElementById('tool-picker').classList.remove('open');
+  StudioDocument.getElementById('tool-picker').classList.remove('open');
   state._toolPickerTarget = null;
 }
 
@@ -7600,33 +7660,33 @@ function closeToolPicker() {
 var _walkthroughIndex = 0;
 var _walkthroughTrigger = null;
 var _walkthroughSteps = [
-  { title: 'Start with a template or a blank page', text: 'Choose a template for a complete starting page, Browse Layouts to build from sections, or import an existing project. You can change any part afterward.', target: function() { return document.querySelector('#cv-empty') || document.querySelector('#cv-frame'); } },
-  { title: 'Build the page with sections', text: 'A page is made of sections. Each section controls its layout, spacing, and background. Add sections with the + Add Section button, then move or duplicate them as you refine the page.', target: function() { return document.querySelector('#btn-add-section') || document.querySelector('#cv-empty'); } },
-  { title: 'Select content to edit it', text: 'Click a section or block on the canvas. Use the Properties panel to change its content, style, layout, and mobile behavior. Double-click text to edit it directly.', target: function() { return window.innerWidth <= 768 ? document.querySelector('.tb[data-tab="props"]') : document.querySelector('#props'); } },
-  { title: 'Put layouts inside layouts', text: 'Select a section or block and choose “Add a reusable layout” or “Build layout inside.” Pick a starting arrangement, then add and edit its inner sections. You can reuse the same component elsewhere.', target: function() { return window.innerWidth <= 768 ? document.querySelector('.tb[data-tab="props"]') : document.querySelector('#props'); } },
-  { title: 'Add behavior and debug it', text: 'Use Handlers to attach SafeScript to page events. Switch to Test to try the page. The debugger, console, and timeline help you inspect and rewind what happened.', target: function() { return window.innerWidth <= 768 ? document.querySelector('.tb[data-tab="code"]') : document.querySelector('#mode-test'); } },
-  { title: 'Preview and export your work', text: 'Use the device preview controls to check desktop and mobile. Open the actions menu to import or export a project, JSON page, or standalone HTML. Reopen this tour from “? Tour” any time.', target: function() { return window.innerWidth <= 768 ? document.querySelector('#hd-actions-mobile summary') : document.querySelector('.hd-actions-desktop'); } }
+  { title: 'Start with a template or a blank page', text: 'Choose a template for a complete starting page, Browse Layouts to build from sections, or import an existing project. You can change any part afterward.', target: function() { return StudioDocument.querySelector('#cv-empty') || StudioDocument.querySelector('#cv-frame'); } },
+  { title: 'Build the page with sections', text: 'A page is made of sections. Each section controls its layout, spacing, and background. Add sections with the + Add Section button, then move or duplicate them as you refine the page.', target: function() { return StudioDocument.querySelector('#btn-add-section') || StudioDocument.querySelector('#cv-empty'); } },
+  { title: 'Select content to edit it', text: 'Click a section or block on the canvas. Use the Properties panel to change its content, style, layout, and mobile behavior. Double-click text to edit it directly.', target: function() { return window.innerWidth <= 768 ? StudioDocument.querySelector('.tb[data-tab="props"]') : StudioDocument.querySelector('#props'); } },
+  { title: 'Put layouts inside layouts', text: 'Select a section or block and choose “Add a reusable layout” or “Build layout inside.” Pick a starting arrangement, then add and edit its inner sections. You can reuse the same component elsewhere.', target: function() { return window.innerWidth <= 768 ? StudioDocument.querySelector('.tb[data-tab="props"]') : StudioDocument.querySelector('#props'); } },
+  { title: 'Add behavior and debug it', text: 'Use Handlers to attach SafeScript to page events. Switch to Test to try the page. The debugger, console, and timeline help you inspect and rewind what happened.', target: function() { return window.innerWidth <= 768 ? StudioDocument.querySelector('.tb[data-tab="code"]') : StudioDocument.querySelector('#mode-test'); } },
+  { title: 'Preview and export your work', text: 'Use the device preview controls to check desktop and mobile. Open the actions menu to import or export a project, JSON page, or standalone HTML. Reopen this tour from “? Tour” any time.', target: function() { return window.innerWidth <= 768 ? StudioDocument.querySelector('#hd-actions-mobile summary') : StudioDocument.querySelector('.hd-actions-desktop'); } }
 ];
 
 function renderWalkthroughStep() {
-  var overlay = document.getElementById('ss-tour-overlay');
-  var card = document.getElementById('ss-tour-card');
-  var spot = document.getElementById('ss-tour-spotlight');
+  var overlay = StudioDocument.getElementById('ss-tour-overlay');
+  var card = StudioDocument.getElementById('ss-tour-card');
+  var spot = StudioDocument.getElementById('ss-tour-spotlight');
   var step = _walkthroughSteps[_walkthroughIndex];
   if (!overlay || !card || !step) return;
-  document.getElementById('ss-tour-count').textContent = 'Quick start · ' + (_walkthroughIndex + 1) + ' of ' + _walkthroughSteps.length;
-  document.getElementById('ss-tour-title').textContent = step.title;
-  document.getElementById('ss-tour-copy').textContent = step.text;
-  document.getElementById('ss-tour-progress').innerHTML = _walkthroughSteps.map(function(_, i) { return '<span class="ss-tour-dot' + (i <= _walkthroughIndex ? ' active' : '') + '"></span>'; }).join('');
-  var back = document.getElementById('ss-tour-back');
-  var next = document.getElementById('ss-tour-next');
+  StudioDocument.getElementById('ss-tour-count').textContent = 'Quick start · ' + (_walkthroughIndex + 1) + ' of ' + _walkthroughSteps.length;
+  StudioDocument.getElementById('ss-tour-title').textContent = step.title;
+  StudioDocument.getElementById('ss-tour-copy').textContent = step.text;
+  StudioDocument.getElementById('ss-tour-progress').innerHTML = _walkthroughSteps.map(function(_, i) { return '<span class="ss-tour-dot' + (i <= _walkthroughIndex ? ' active' : '') + '"></span>'; }).join('');
+  var back = StudioDocument.getElementById('ss-tour-back');
+  var next = StudioDocument.getElementById('ss-tour-next');
   back.disabled = _walkthroughIndex === 0;
   next.textContent = _walkthroughIndex === _walkthroughSteps.length - 1 ? 'Start building' : 'Next';
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
 
-  var target = typeof step.target === 'function' ? step.target() : document.querySelector(step.target);
-  var rect = target && target.getClientRects().length ? target.getBoundingClientRect() : null;
+  var target = typeof step.target === 'function' ? step.target() : StudioDocument.querySelector(step.target);
+  var rect = target && target.getClientRects().length ? StudioCanvas.rect(target) : null;
   if (rect && rect.width > 0 && rect.height > 0) {
     var pad = 5;
     spot.style.display = 'block';
@@ -7636,7 +7696,7 @@ function renderWalkthroughStep() {
     spot.style.height = Math.min(innerHeight - Math.max(2, rect.top - pad), rect.height + pad * 2) + 'px';
     spot.style.boxShadow = '0 0 0 ' + Math.max(innerWidth, innerHeight) * 2 + 'px rgba(5,8,18,.70)';
     card.style.transform = 'translateX(-50%)';
-    var cardHeight = card.getBoundingClientRect().height;
+    var cardHeight = StudioCanvas.rect(card).height;
     var below = rect.bottom + 18;
     var above = rect.top - cardHeight - 18;
     card.style.top = (below + cardHeight <= innerHeight - 8 ? below : above >= 8 ? above : Math.max(8, (innerHeight - cardHeight) / 2)) + 'px';
@@ -7651,7 +7711,7 @@ function startWalkthrough(trigger) {
   _walkthroughTrigger = trigger || document.activeElement;
   _walkthroughIndex = 0;
   renderWalkthroughStep();
-  setTimeout(function() { var b = document.getElementById('ss-tour-next'); if (b) b.focus(); }, 0);
+  setTimeout(function() { var b = StudioDocument.getElementById('ss-tour-next'); if (b) b.focus(); }, 0);
 }
 
 function stepWalkthrough(delta) {
@@ -7660,11 +7720,11 @@ function stepWalkthrough(delta) {
   if (next >= _walkthroughSteps.length) { closeWalkthrough(); return; }
   _walkthroughIndex = next;
   renderWalkthroughStep();
-  document.getElementById('ss-tour-next').focus();
+  StudioDocument.getElementById('ss-tour-next').focus();
 }
 
 function closeWalkthrough() {
-  var overlay = document.getElementById('ss-tour-overlay');
+  var overlay = StudioDocument.getElementById('ss-tour-overlay');
   if (!overlay) return;
   overlay.classList.remove('open');
   overlay.setAttribute('aria-hidden', 'true');
@@ -7701,7 +7761,7 @@ function startSampleProject() {
 
 function finishSampleGuide() {
   state._sampleGuide = false;
-  var guide = document.getElementById('ss-sample-guide');
+  var guide = StudioDocument.getElementById('ss-sample-guide');
   if (guide) guide.style.display = 'none';
 }
 
@@ -7710,14 +7770,15 @@ function showSampleOutline() {
   setInspectorTab('outline');
 }
 
-document.addEventListener('keydown', function(e) {
-  var overlay = document.getElementById('ss-tour-overlay');
+StudioDocument.addEventListener('keydown', function(e) {
+    e=StudioCanvas.event(e);
+  var overlay = StudioDocument.getElementById('ss-tour-overlay');
   if (!overlay || !overlay.classList.contains('open')) return;
   if (e.key === 'Escape') { e.preventDefault(); closeWalkthrough(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); stepWalkthrough(1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); stepWalkthrough(-1); }
   else if (e.key === 'Tab') {
-    var controls = Array.prototype.slice.call(document.querySelectorAll('#ss-tour-card button:not(:disabled)'));
+    var controls = Array.prototype.slice.call(StudioDocument.querySelectorAll('#ss-tour-card button:not(:disabled)'));
     var first = controls[0], last = controls[controls.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -7756,7 +7817,7 @@ function openToolEditor(toolId) {
       cat: 'custom'
     };
     renderNewToolDialog();
-    document.getElementById('tool-editor').classList.add('open');
+    StudioDocument.getElementById('tool-editor').classList.add('open');
   }
 }
 
@@ -7794,7 +7855,7 @@ function addNestedLayoutToSection(si) {
 
 function renderNewToolDialog() {
   var ct = state._newToolDraft;
-  var body = document.getElementById('tool-editor-body');
+  var body = StudioDocument.getElementById('tool-editor-body');
   if (state._nestedToolTarget) {
     body.innerHTML =
       '<div class="te-title">Build a mini-layout inside this section or block</div>' +
@@ -7831,13 +7892,13 @@ function renderNewToolDialog() {
 }
 
 function createAndEditTool() {
-  var name = document.getElementById('te-name').value.trim();
-  var icon = document.getElementById('te-icon').value.trim() || '🔧';
-  var id = document.getElementById('te-id').value.trim();
-  var desc = document.getElementById('te-desc').value.trim();
-  var cat = document.getElementById('te-cat').value;
+  var name = StudioDocument.getElementById('te-name').value.trim();
+  var icon = StudioDocument.getElementById('te-icon').value.trim() || '🔧';
+  var id = StudioDocument.getElementById('te-id').value.trim();
+  var desc = StudioDocument.getElementById('te-desc').value.trim();
+  var cat = StudioDocument.getElementById('te-cat').value;
   var nestedTarget = state._nestedToolTarget;
-  var startLayoutKey = nestedTarget && document.getElementById('te-layout') ? document.getElementById('te-layout').value : 'text-full';
+  var startLayoutKey = nestedTarget && StudioDocument.getElementById('te-layout') ? StudioDocument.getElementById('te-layout').value : 'text-full';
   var startLayout = LAYOUTS[startLayoutKey] || LAYOUTS['text-full'];
 
   if (!name) { showToast('Name is required', 'err'); return; }
@@ -7883,7 +7944,7 @@ function createAndEditTool() {
     }
   }
 
-  document.getElementById('tool-editor').classList.remove('open');
+  StudioDocument.getElementById('tool-editor').classList.remove('open');
   state._newToolDraft = null;
   enterToolEditor(id);
 }
@@ -7910,7 +7971,7 @@ function deleteCustomTool(toolId) {
 }
 
 function closeToolEditor() {
-  document.getElementById('tool-editor').classList.remove('open');
+  StudioDocument.getElementById('tool-editor').classList.remove('open');
   state._newToolDraft = null;
   state._nestedToolTarget = null;
 }
@@ -7939,19 +8000,19 @@ function initBlockResize(event, si, bi, axis) {
   event.preventDefault();
   event.stopPropagation();
   var block = state.page.sections[si].blocks[bi];
-  var el = document.querySelector('.ss-block[data-si="' + si + '"][data-bi="' + bi + '"]');
+  var el = StudioDocument.querySelector('.ss-block[data-si="' + si + '"][data-bi="' + bi + '"]');
   if (!el) return;
-  var rect = el.getBoundingClientRect();
+  var rect = StudioCanvas.rect(el);
   _resizeState = {
     si: si, bi: bi, el: el, block: block, axis: axis,
     startX: event.clientX || (event.touches && event.touches[0].clientX),
     startY: event.clientY || (event.touches && event.touches[0].clientY),
     startW: rect.width, startH: rect.height
   };
-  document.addEventListener('mousemove', onBlockResizeMove);
-  document.addEventListener('mouseup', onBlockResizeEnd);
-  document.addEventListener('touchmove', onBlockResizeMove, {passive:false});
-  document.addEventListener('touchend', onBlockResizeEnd);
+  StudioDocument.addEventListener('mousemove', onBlockResizeMove);
+  StudioDocument.addEventListener('mouseup', onBlockResizeEnd);
+  StudioDocument.addEventListener('touchmove', onBlockResizeMove, {passive:false});
+  StudioDocument.addEventListener('touchend', onBlockResizeEnd);
 }
 
 function onBlockResizeMove(e) {
@@ -7980,10 +8041,10 @@ function onBlockResizeEnd() {
   // Strip old width/min-height
   oldCSS = oldCSS.replace(/width:[^;]+;?/g, '').replace(/min-height:[^;]+;?/g, '').trim();
   r.block.customCSS = (oldCSS ? oldCSS + ';' : '') + widthStr + heightStr;
-  document.removeEventListener('mousemove', onBlockResizeMove);
-  document.removeEventListener('mouseup', onBlockResizeEnd);
-  document.removeEventListener('touchmove', onBlockResizeMove);
-  document.removeEventListener('touchend', onBlockResizeEnd);
+  StudioDocument.removeEventListener('mousemove', onBlockResizeMove);
+  StudioDocument.removeEventListener('mouseup', onBlockResizeEnd);
+  StudioDocument.removeEventListener('touchmove', onBlockResizeMove);
+  StudioDocument.removeEventListener('touchend', onBlockResizeEnd);
   _resizeState = null;
   renderProps();
   save();
@@ -7993,14 +8054,14 @@ function onBlockResizeEnd() {
 
 function toggleMobileBlock(event, si, bi) {
   event.stopPropagation();
-  var el = document.getElementById('block-' + si + '-' + bi);
+  var el = StudioDocument.getElementById('block-' + si + '-' + bi);
   if (!el) return;
   var mode = el.getAttribute('data-mobile');
 
   if (mode === 'drawer') {
     // Create/show drawer overlay
     var overlayId = 'ss-drawer-' + si + '-' + bi;
-    var overlay = document.getElementById(overlayId);
+    var overlay = StudioDocument.getElementById(overlayId);
     if (!overlay) {
       overlay = document.createElement('div');
       overlay.id = overlayId;
@@ -8011,9 +8072,14 @@ function toggleMobileBlock(event, si, bi) {
         (body ? body.innerHTML : '') +
         '</div>';
       overlay.addEventListener('click', function(e) {
+    e=StudioCanvas.event(e);
         if (e.target === overlay) SS.closeMobileDrawer(si, bi);
       });
-      document.body.appendChild(overlay);
+      StudioCanvas.document.body.appendChild(overlay);
+      overlay.querySelector('.ss-drawer-handle').removeAttribute('onclick');
+      overlay.querySelector('.ss-drawer-handle').addEventListener('click',function(){SS.closeMobileDrawer(si,bi);});
+      var fr=StudioCanvas.rect(StudioCanvas.frame);
+      overlay.style.position='absolute'; overlay.style.top=Math.max(0,-fr.top)+'px'; overlay.style.bottom='auto'; overlay.style.height=(Math.min(innerHeight,fr.bottom)-Math.max(0,fr.top))+'px';
     }
     requestAnimationFrame(function() { overlay.classList.add('open'); });
     document.body.style.overflow = 'hidden';
@@ -8033,7 +8099,7 @@ function toggleMobileBlock(event, si, bi) {
 }
 
 function closeMobileDrawer(si, bi) {
-  var overlay = document.getElementById('ss-drawer-' + si + '-' + bi);
+  var overlay = StudioDocument.getElementById('ss-drawer-' + si + '-' + bi);
   if (overlay) {
     overlay.classList.remove('open');
     document.body.style.overflow = '';
@@ -8042,18 +8108,18 @@ function closeMobileDrawer(si, bi) {
 }
 
 function switchMobileTab(si, tabIdx) {
-  var sec = document.getElementById('sec-' + si);
+  var sec = StudioDocument.getElementById('sec-' + si);
   if (!sec) return;
   sec.querySelectorAll('.ss-tab-btn').forEach(function(btn, i) {
     btn.classList.toggle('active', i === tabIdx);
   });
   sec.querySelectorAll('.ss-block').forEach(function(blk, i) {
-    blk.style.display = i === tabIdx ? '' : 'none';
+    blk.dataset.mobileTab = i === tabIdx ? 'active' : 'inactive';
   });
 }
 
 function scrollCarousel(si, dotIdx) {
-  var sec = document.getElementById('sec-' + si);
+  var sec = StudioDocument.getElementById('sec-' + si);
   if (!sec) return;
   var blocks = sec.querySelectorAll('.ss-block');
   if (blocks[dotIdx]) {
@@ -8106,8 +8172,8 @@ function buildCssStr(propsObj) {
 
 function openManageClasses() {
   collectAllClasses();
-  var dlg = document.getElementById('manage-dlg');
-  var body = document.getElementById('manage-dlg-body');
+  var dlg = StudioDocument.getElementById('manage-dlg');
+  var body = StudioDocument.getElementById('manage-dlg-body');
 
   // Count usage of each class
   var classCounts = {};
@@ -8181,8 +8247,8 @@ function openManageClasses() {
         (classList || '<div style="color:var(--theme-fg-3);padding:12px;font-size:11px">No classes yet</div>') +
         '<div class="mg-add-row">' +
           '<input class="mg-add-input" placeholder="ClassName" id="mg-new-class-input" ' +
-            'onkeydown="if(event.key===\'Enter\'){SS.addGlobalClass(document.getElementById(\'mg-new-class-input\').value);}">' +
-          '<button class="mg-add-btn" onclick="SS.addGlobalClass(document.getElementById(\'mg-new-class-input\').value)">+</button>' +
+            'onkeydown="if(event.key===\'Enter\'){SS.addGlobalClass(StudioDocument.getElementById(\'mg-new-class-input\').value);}">' +
+          '<button class="mg-add-btn" onclick="SS.addGlobalClass(StudioDocument.getElementById(\'mg-new-class-input\').value)">+</button>' +
         '</div>' +
       '</div>' +
       '<div class="mg-classes-editor">' +
@@ -8241,18 +8307,18 @@ function addGlobalClass(name) {
   save();
   openManageClasses(); // Refresh
   setTimeout(function() {
-    var input = document.getElementById('mg-new-class-input');
+    var input = StudioDocument.getElementById('mg-new-class-input');
     if (input) { input.value = ''; input.focus(); }
   }, 50);
 }
 
 /** Apply class styles as a <style> block in the canvas */
 function applyClassStyles() {
-  var styleEl = document.getElementById('ss-class-styles');
+  var styleEl = StudioDocument.getElementById('ss-class-styles');
   if (!styleEl) {
     styleEl = document.createElement('style');
     styleEl.id = 'ss-class-styles';
-    document.head.appendChild(styleEl);
+    StudioCanvas.head().appendChild(styleEl);
   }
   var classStyles = state.page.classStyles || {};
   styleEl.textContent = Object.entries(classStyles).map(function(pair) {
@@ -8262,8 +8328,8 @@ function applyClassStyles() {
 
 /* ─── MANAGE FONTS DIALOG ────────────────────────────── */
 function openManageFonts() {
-  var dlg = document.getElementById('manage-dlg');
-  var body = document.getElementById('manage-dlg-body');
+  var dlg = StudioDocument.getElementById('manage-dlg');
+  var body = StudioDocument.getElementById('manage-dlg-body');
   var fonts = state.page.fonts || [];
 
   var rows = fonts.map(function(f, i) {
@@ -8284,7 +8350,7 @@ function openManageFonts() {
       '<div class="mg-add-row">' +
         '<input class="mg-add-input" placeholder="Font name, e.g. Poppins" id="mg-font-input" ' +
           'onkeydown="if(event.key===\'Enter\'){SS.importGoogleFont(this.value);}">' +
-        '<button class="mg-add-btn" onclick="SS.importGoogleFont(document.getElementById(\'mg-font-input\').value)">Import</button>' +
+        '<button class="mg-add-btn" onclick="SS.importGoogleFont(StudioDocument.getElementById(\'mg-font-input\').value)">Import</button>' +
       '</div>' +
       '<div style="font-size:10px;color:var(--theme-fg-3);margin-top:6px">Browse fonts at <a href="https://fonts.google.com" target="_blank" style="color:var(--theme-brand)">fonts.google.com</a></div>' +
     '</div>';
@@ -8299,11 +8365,15 @@ function importGoogleFont(name) {
   var urlName = name.replace(/\s+/g, '+');
   var url = 'https://fonts.googleapis.com/css2?family=' + urlName + ':wght@400;500;600;700&display=swap';
 
+  // A direct author action grants the two Google Fonts resource origins.
+  StudioSecurity.allowResourceOrigin('https://fonts.googleapis.com');
+  StudioSecurity.allowResourceOrigin('https://fonts.gstatic.com');
+  StudioCanvas.reset(); renderCanvas();
   // Load the font
   var link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = url;
-  document.head.appendChild(link);
+  StudioCanvas.head().appendChild(link);
 
   if (!state.page.fonts) state.page.fonts = [];
   // Don't duplicate
@@ -8317,7 +8387,7 @@ function importGoogleFont(name) {
   openManageFonts(); // Refresh
   showToast(name + ' imported', 'ok');
   setTimeout(function() {
-    var input = document.getElementById('mg-font-input');
+    var input = StudioDocument.getElementById('mg-font-input');
     if (input) { input.value = ''; input.focus(); }
   }, 50);
 }
@@ -8333,7 +8403,7 @@ function removeFont(index) {
 }
 
 function closeManageDlg() {
-  document.getElementById('manage-dlg').classList.remove('open');
+  StudioDocument.getElementById('manage-dlg').classList.remove('open');
 }
 
 /** Load imported fonts on page init */
@@ -8343,7 +8413,7 @@ function loadImportedFonts() {
       var link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = f.url;
-      document.head.appendChild(link);
+      StudioCanvas.head().appendChild(link);
     }
   });
 }
@@ -8398,7 +8468,7 @@ function startSwap(si, bi) {
     state._swapSource = { si, bi };
     showToast('Now click the block to swap with (or same block to cancel)', 'info');
     // Highlight the source block
-    const el = document.getElementById(`block-${si}-${bi}`);
+    const el = StudioDocument.getElementById(`block-${si}-${bi}`);
     if (el) el.style.outline = '2px dashed var(--yellow)';
   }
 }
@@ -8409,8 +8479,8 @@ function setMode(mode) {
   const isTest = mode === 'testing';
   if (!!state.previewMode === isTest) return;
 
-  document.getElementById('mode-edit').classList.toggle('active', !isTest);
-  document.getElementById('mode-test').classList.toggle('active', isTest);
+  StudioDocument.getElementById('mode-edit').classList.toggle('active', !isTest);
+  StudioDocument.getElementById('mode-test').classList.toggle('active', isTest);
 
   // Update URL hash without scrolling
   const hash = state._sharedPreview ? location.hash : (isTest ? '#mode=test' : '');
@@ -8466,23 +8536,21 @@ function findClassRefs(code) {
  */
 function buildElementScope(code, toolRootEl) {
   var scope = {};
-  var rootEl = toolRootEl || document.getElementById('cv-frame');
+  var rootEl = toolRootEl || StudioDocument.getElementById('cv-frame');
 
   // $() general selector, scoped to root
-  scope.$ = function(sel) {
-    return Array.from((rootEl || document).querySelectorAll(sel));
-  };
+  // General host DOM functions are not exposed to submitted code.
 
   // Inject section and block elements as named variables
   state.page.sections.forEach(function(sec, si) {
     var secId = sec.customId || defaultSectionId(si);
-    var secEl = document.getElementById('sec-' + si);
+    var secEl = StudioDocument.getElementById('sec-' + si);
     if (secEl) scope[secId] = secEl;
 
     sec.blocks.forEach(function(block, bi) {
       var blkId = block.customId || defaultBlockId(bi);
       var fullId = secId + '_' + blkId;
-      var blkEl = document.getElementById('block-' + si + '-' + bi);
+      var blkEl = StudioDocument.getElementById('block-' + si + '-' + bi);
       if (blkEl) scope[fullId] = blkEl;
     });
   });
@@ -8518,7 +8586,7 @@ function buildElementScope(code, toolRootEl) {
           // ID segment — look up by data-ss-id or id
           var el = rootEl ? rootEl.querySelector('[data-ss-id="' + seg + '"]') ||
                            rootEl.querySelector('#' + seg) ||
-                           document.getElementById(seg) : document.getElementById(seg);
+                           rootEl.querySelector('[data-ss-id="' + seg + '"]') : null;
           if (el && !hasClass && i === segments.length - 1) {
             // Terminal ID — single element
             scope[ref] = el;
@@ -8531,7 +8599,7 @@ function buildElementScope(code, toolRootEl) {
             // Reconstruct underscore-joined ID: Section1_Block1
             var joined = segments.slice(0, i + 1).join('_');
             var joinedEl = rootEl ? rootEl.querySelector('[data-ss-id="' + joined + '"]') ||
-                                   document.getElementById('block-' + joined) : document.getElementById('block-' + joined);
+                                   StudioDocument.getElementById('block-' + joined) : StudioDocument.getElementById('block-' + joined);
             if (joinedEl && i === segments.length - 1) {
               scope[ref] = joinedEl;
               return;
@@ -8566,6 +8634,7 @@ function buildElementScope(code, toolRootEl) {
     }
   }
 
+  Object.assign(scope, StudioSecurity.capabilities());
   return scope;
 }
 
@@ -8582,7 +8651,7 @@ function _runHandler(code, eventObj, el) {
       scope.context = {
         block: el,
         section: el.closest('.ss-section'),
-        page: document.getElementById('cv-frame'),
+        page: StudioDocument.getElementById('cv-frame'),
         tool: toolRoot || null,
         children: toolRoot ? _getToolChildren(toolRoot) : null
       };
@@ -8643,7 +8712,7 @@ function attachPreviewHandlers() {
   // Wire blocks
   state.page.sections.forEach((sec, si) => {
     // Section-level handlers
-    const secEl = document.getElementById(`sec-${si}`);
+    const secEl = StudioDocument.getElementById(`sec-${si}`);
     if (secEl) {
       const secPrefix = `${si}:section:`;
       const secHandlers = {};
@@ -8654,7 +8723,7 @@ function attachPreviewHandlers() {
     }
 
     sec.blocks.forEach((block, bi) => {
-      const blockEl = document.getElementById(`block-${si}-${bi}`);
+      const blockEl = StudioDocument.getElementById(`block-${si}-${bi}`);
       if (!blockEl) return;
 
       const prefix = `${si}:${bi}:`;
@@ -8699,7 +8768,7 @@ function attachPreviewHandlers() {
   }
 
   // Window resize for sections with onWindowResize
-  const windowResizeSections = document.querySelectorAll('.ss-section[id]');
+  const windowResizeSections = StudioDocument.querySelectorAll('.ss-section[id]');
   let hasWindowResize = false;
   windowResizeSections.forEach(el => { if (el._windowResizeHandler) hasWindowResize = true; });
   if (hasWindowResize) {
@@ -8717,7 +8786,7 @@ function attachPreviewHandlers() {
 
 function detachPreviewHandlers() {
   // DOM event listeners
-  document.querySelectorAll('.ss-block, .ss-section').forEach(el => {
+  StudioDocument.querySelectorAll('.ss-block, .ss-section').forEach(el => {
     if (el._previewHandlers) {
       el._previewHandlers.forEach(h => el.removeEventListener(h.event, h.listener));
       delete el._previewHandlers;
@@ -8743,7 +8812,7 @@ function getQbixRuntimeCapabilities() {
 }
 
 function updateQbixRuntimeStatus() {
-  var el = document.getElementById('ss-runtime-status');
+  var el = StudioDocument.getElementById('ss-runtime-status');
   if (!el) return;
   if (!state.previewMode) {
     el.innerHTML = '';
@@ -8779,8 +8848,8 @@ function updateQbixRuntimeStatus() {
 
 function openQbixRuntimeHelp() {
   var caps = getQbixRuntimeCapabilities();
-  var body = document.getElementById('manage-dlg-body');
-  var dlg = document.getElementById('manage-dlg');
+  var body = StudioDocument.getElementById('manage-dlg-body');
+  var dlg = StudioDocument.getElementById('manage-dlg');
   var status = !caps.q
     ? 'Q is not present in this page. This is normal for the standalone HTML file.'
     : caps.available
@@ -8790,7 +8859,7 @@ function openQbixRuntimeHelp() {
     '<div class="mg-title">Qbix-connected Test mode</div>' +
     '<div class="mg-subtitle">' + status + '</div>' +
     '<div style="font-size:12px;line-height:1.65;color:var(--theme-fg-2);max-width:560px">' +
-      '<p>To test real Qbix tools, serve Safe Studio inside your Qbix application after its normal client bootstrap has loaded. Test mode detects that app runtime and activates each Qbix tool using the block’s configured options.</p>' +
+      '<p>To test real Qbix tools, serve Safe Studio inside your Qbix application after its normal client bootstrap has loaded. Test mode detects that app runtime. The host must explicitly allow each native tool and validate its options through StudioSecurity.configureHost before activation.</p>' +
       '<p>Opening this standalone file directly does not provide the app’s Q configuration, module paths, or signed-in session. Loading Q.js alone is not enough to connect application tools.</p>' +
       '<p><strong>Use a test page and test data:</strong> connected tools can read or change data according to the current Qbix session and each tool’s behavior.</p>' +
     '</div>' +
@@ -8814,10 +8883,11 @@ function isQbixToolId(toolId) {
 function mountQbixTool(host, toolId, options) {
   var caps = getQbixRuntimeCapabilities();
   if (!host || !caps.available || !isQbixToolId(toolId)) return false;
+  if (!StudioSecurity.isAllowedTool(toolId)) { _ssQbixRuntimeStats.failed++; _ssQbixRuntimeStats.errors.push('Tool is outside the trusted host catalog: '+toolId); updateQbixRuntimeStatus(); return false; }
   var originalHTML = host.innerHTML;
   var mount;
   try {
-    var safeOptions = options && typeof options === 'object' ? JSON.parse(JSON.stringify(options)) : {};
+    var safeOptions = StudioSecurity.toolOptions(toolId, options);
     mount = caps.q.Tool.setUpElement('div', toolId, safeOptions);
     if (!mount || mount.nodeType !== 1) throw new Error('Q.Tool.setUpElement did not return an element');
     mount.classList.add('ss-qbix-runtime-tool');
@@ -8862,7 +8932,7 @@ function mountQbixTools() {
   var caps = getQbixRuntimeCapabilities();
   if (!caps.available) return;
   // Top-level page blocks use the editor's block data directly.
-  document.querySelectorAll('#cv-frame .ss-block').forEach(function(el) {
+  StudioDocument.querySelectorAll('#cv-frame .ss-block').forEach(function(el) {
     var si = Number(el.getAttribute('data-si'));
     var bi = Number(el.getAttribute('data-bi'));
     var block = state.page.sections[si] && state.page.sections[si].blocks[bi];
@@ -8873,7 +8943,7 @@ function mountQbixTools() {
     if (host) mountQbixTool(host, block.tool, block.toolOptions || {});
   });
   // Nested layout children carry their tool name and options in the generated template.
-  document.querySelectorAll('#cv-frame .ss-tool-child[data-ss-qbix-tool]').forEach(function(host) {
+  StudioDocument.querySelectorAll('#cv-frame .ss-tool-child[data-ss-qbix-tool]').forEach(function(host) {
     var toolId = host.getAttribute('data-ss-qbix-tool');
     var options = {};
     try { options = JSON.parse(host.getAttribute('data-ss-qbix-options') || '{}'); }
@@ -8919,16 +8989,18 @@ function teardownTestRuntime() {
 function setDevice(mode) {
   state.device = mode;
   ['desktop','tablet','mobile'].forEach(d => {
-    document.getElementById(`dev-${d}`)?.classList.toggle('active', d===mode);
+    StudioDocument.getElementById(`dev-${d}`)?.classList.toggle('active', d===mode);
   });
-  const wrap = document.getElementById('cv-wrap');
+  const wrap = StudioDocument.getElementById('cv-wrap');
   wrap.className = `dev-${mode}`;
+  StudioCanvas.sync();
 }
 
 function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
   html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  StudioCanvas.sync();
   state.page.theme.bg = isDark ? 'light' : 'dark';
   save();
 }
@@ -8942,6 +9014,7 @@ function setThemePalette(palName) {
     document.documentElement.style.setProperty('--theme-accent-2', pal.accent2);
     document.documentElement.style.setProperty('--theme-brand-hover', pal.accent2);
   }
+  StudioCanvas.sync();
   renderPalette();
   save();
   showToast(`Theme: ${palName}`, 'info');
@@ -8951,6 +9024,7 @@ function setThemeBg(mode) {
   pushUndo('Theme ' + mode + ' mode', 'edit');
   state.page.theme.bg = mode;
   document.documentElement.setAttribute('data-theme', mode);
+  StudioCanvas.sync();
   renderPalette();
   save();
 }
@@ -8968,7 +9042,7 @@ function setTab(tab) {
 
 function updatePageTitle(title) {
   state.page.title = title.trim() || 'Untitled Page';
-  document.title = `${state.page.title} — Safe Studio`;
+  document.title = `${StudioSecurity.text(state.page.title)} — Safe Studio`;
 }
 
 /* ─── EXPORT ────────────────────────────────────────────── */
@@ -9002,18 +9076,20 @@ function sharePreview() {
 function loadSharedPreview() {
   var match = location.hash.match(/^#ss-preview=([A-Za-z0-9_-]+)$/);
   if (!match) return false;
+  if (match[1].length > 90000) { showToast('Preview snapshot exceeds the link limit.', 'err'); return false; }
   try {
     var encoded = match[1].replace(/-/g, '+').replace(/_/g, '/');
     while (encoded.length % 4) encoded += '=';
     var data = JSON.parse(decodeURIComponent(escape(atob(encoded))));
     if (!data || data.type !== 'preview' || !data.page || !Array.isArray(data.page.sections)) throw new Error('Invalid preview snapshot');
-    Object.assign(state.page, data.page);
+    Object.assign(state.page, StudioSecurity.model(data.page));
     state.page.assets = Array.isArray(data.page.assets) ? data.page.assets : [];
-    state.handlers = data.handlers && typeof data.handlers === 'object' ? data.handlers : {};
-    state.page.customTools = Array.isArray(data.tools) ? data.tools : (state.page.customTools || []);
+    state.handlers = data.handlers && typeof data.handlers === 'object' ? StudioSecurity.model(data.handlers) : {};
+    state.page.customTools = Array.isArray(data.tools) ? StudioSecurity.model(data.tools) : (state.page.customTools || []);
     state.project = null;
     _syncCustomToolsToBT();
     state._sharedPreview = true;
+    StudioCanvas.reset();
     state.previewMode = false;
     return true;
   } catch (err) {
@@ -9024,6 +9100,7 @@ function loadSharedPreview() {
 }
 
 function exportHTML() {
+  StudioSecurity.cleanPage(state.page);
   const sections = state.page.sections.map((sec,si) => {
     const layout = LAYOUTS[sec.layoutKey]||{};
     const bgStyle = sec.bg==='gradient'
@@ -9032,18 +9109,18 @@ function exportHTML() {
     const mobileLayoutAttr = sec.mobileLayout ? ' data-mobile-layout="'+sec.mobileLayout+'"' : '';
     const carouselClass = sec.mobileLayout === 'carousel' ? ' ss-mobile-carousel' : '';
     const tabsBar = sec.mobileLayout === 'tabs' ? '\n  <div class="ss-mobile-tabs">' +
-      sec.blocks.map((b,bi) => '<button class="ss-tab-btn'+(bi===0?' active':'')+'" onclick="switchMobileTab('+si+','+bi+')">'+(b.mobileTriggerLabel||b.role||'Tab '+(bi+1))+'</button>').join('') +
+      sec.blocks.map((b,bi) => '<button class="ss-tab-btn'+(bi===0?' active':'')+'" data-export-tab="'+bi+'">'+(b.mobileTriggerLabel||b.role||'Tab '+(bi+1))+'</button>').join('') +
       '</div>' : '';
-    return `<section class="ss-page-section ${carouselClass.trim()}" style="display:grid;grid-template-columns:${layout.grid||'1fr'};gap:${sec.gap||'0'};padding:${sec.padding||layout.padding||'40px 24px'};${layout.align==='center'?'text-align:center;':''}${bgStyle}"${mobileLayoutAttr}>${tabsBar}
+    return `<section id="sec-${si}" data-ss-id="${sec.customId || defaultSectionId(si)}" class="ss-page-section ss-responsive-section ${carouselClass.trim()}"${StudioSecurity.sectionLayouts.attributes(sec,layout)} style="${StudioSecurity.sectionLayouts.style(sec,layout)}display:grid;grid-template-columns:${StudioSecurity.sectionLayouts.settings(sec,layout).grid};gap:${sec.gap||'0'};padding:${sec.padding||layout.padding||'40px 24px'};${layout.align==='center'?'text-align:center;':''}${bgStyle}"${mobileLayoutAttr}>${tabsBar}
   ${sec.blocks.map((b,bi) => {
     const html = blockInnerHTML(b,si,bi);
     const mobileMode = b.mobileDisplay || '';
     const mobileAttr = mobileMode && mobileMode !== 'inline' ? ' data-mobile="'+mobileMode+'"' : '';
     const triggerLabel = b.mobileTriggerLabel || b.role || 'Block';
     const needsTrigger = mobileMode && mobileMode !== 'inline' && mobileMode !== 'hidden';
-    const triggerHTML = needsTrigger ? '<div class="ss-accordion-trigger" onclick="toggleMobileBlock(event,this)"><span class="ss-trigger-label">'+triggerLabel+'</span><span class="ss-trigger-chevron">▾</span></div>' : '';
+    const triggerHTML = needsTrigger ? '<div class="ss-accordion-trigger" data-export-toggle><span class="ss-trigger-label">'+triggerLabel+'</span><span class="ss-trigger-chevron">▾</span></div>' : '';
     const tabHidden = sec.mobileLayout === 'tabs' && bi > 0;
-    return `  <div class="block block-${b.role}"${mobileAttr}${tabHidden?' style="display:none"':''}>${triggerHTML}<div class="ss-block-body">${html}</div></div>`;
+    return `  <div id="block-${si}-${bi}" data-ss-id="${(sec.customId || defaultSectionId(si)) + '_' + (b.customId || defaultBlockId(bi))}" class="block block-${b.role}"${mobileAttr} data-mobile-tab="${tabHidden?'inactive':'active'}" style="${StudioSecurity.sectionLayouts.childStyle(sec,layout,bi)}">${triggerHTML}<div class="ss-block-body">${html}</div></div>`;
   }).join('\n  ')}
 </section>`;
   }).join('\n\n');
@@ -9051,24 +9128,24 @@ function exportHTML() {
   const pal = THEME_PALETTES[state.page.theme.palette] || THEME_PALETTES.indigo;
   const seo = state.page.seo || {};
   const seoMeta = [
-    seo.description ? `<meta name="description" content="${seo.description}">` : '',
-    seo.keywords ? `<meta name="keywords" content="${seo.keywords}">` : '',
-    seo.author ? `<meta name="author" content="${seo.author}">` : '',
+    seo.description ? `<meta name="description" content="${StudioSecurity.text(seo.description)}">` : '',
+    seo.keywords ? `<meta name="keywords" content="${StudioSecurity.text(seo.keywords)}">` : '',
+    seo.author ? `<meta name="author" content="${StudioSecurity.text(seo.author)}">` : '',
     // Open Graph (auto-duplicated from page fields)
-    `<meta property="og:title" content="${state.page.title}">`,
-    seo.description ? `<meta property="og:description" content="${seo.description}">` : '',
-    seo.ogImage ? `<meta property="og:image" content="${seo.ogImage}">` : '',
+    `<meta property="og:title" content="${StudioSecurity.text(state.page.title)}">`,
+    seo.description ? `<meta property="og:description" content="${StudioSecurity.text(seo.description)}">` : '',
+    seo.ogImage ? `<meta property="og:image" content="${StudioSecurity.text(seo.ogImage)}">` : '',
     `<meta property="og:type" content="website">`,
     // Twitter Card (auto-duplicated)
-    `<meta name="twitter:card" content="${seo.twitterCard || 'summary_large_image'}">`,
-    `<meta name="twitter:title" content="${state.page.title}">`,
-    seo.description ? `<meta name="twitter:description" content="${seo.description}">` : '',
-    seo.ogImage ? `<meta name="twitter:image" content="${seo.ogImage}">` : '',
+    `<meta name="twitter:card" content="${StudioSecurity.text(seo.twitterCard || 'summary_large_image')}">`,
+    `<meta name="twitter:title" content="${StudioSecurity.text(state.page.title)}">`,
+    seo.description ? `<meta name="twitter:description" content="${StudioSecurity.text(seo.description)}">` : '',
+    seo.ogImage ? `<meta name="twitter:image" content="${StudioSecurity.text(seo.ogImage)}">` : '',
   ].filter(Boolean).join('\n');
 
   const hasMobile = state.page.sections.some(s => s.mobileLayout || s.blocks.some(b => b.mobileDisplay));
   const hasNestedLayouts = (state.page.customTools || []).some(t => t.structure && t.structure.sections && t.structure.sections.some(s => (s.layoutKey && (LAYOUTS[s.layoutKey]?.grid || '1fr') !== '1fr')));
-  const nestedMobileCss = '\n@media(max-width:768px){.ss-page-section{grid-template-columns:minmax(0,1fr)!important}' + (hasNestedLayouts ? '.ss-tool-layout{grid-template-columns:minmax(0,1fr)!important}' : '') + '}';
+  const nestedMobileCss = StudioSecurity.sectionLayouts.css;
   const mobileCss = hasMobile ? `
 /* Mobile block display modes */
 .ss-accordion-trigger{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#222;border:1px solid #444;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;color:#eee;user-select:none}
@@ -9083,24 +9160,26 @@ function exportHTML() {
 .ss-drawer-overlay.open{opacity:1;pointer-events:auto}
 .ss-drawer-sheet{background:#1a1a2e;border-radius:16px 16px 0 0;width:100%;max-width:500px;max-height:80vh;overflow:auto;padding:16px 20px 24px;transform:translateY(100%);transition:transform .3s ease}
 .ss-drawer-overlay.open .ss-drawer-sheet{transform:translateY(0)}
+.ss-drawer-sheet [data-mobile="drawer"]>.ss-accordion-trigger{display:none}
 .ss-drawer-handle{width:36px;height:4px;border-radius:2px;background:#666;opacity:.4;margin:0 auto 12px;cursor:pointer}
 .ss-mobile-tabs{display:flex;gap:2px;padding:4px;background:#222;border-radius:8px;margin-bottom:8px;overflow-x:auto}
 .ss-tab-btn{flex:1;padding:8px 12px;border:none;border-radius:6px;background:transparent;color:#999;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ss-tab-btn.active{background:var(--theme-brand,#6366f1);color:#fff}
-.ss-mobile-carousel section{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
-.ss-mobile-carousel .block{flex:0 0 85%;scroll-snap-align:start}
 ` : '';
-  const mobileJs = hasMobile ? '\n<' + 'script>\n' +
-'function toggleMobileBlock(e,el){e.stopPropagation();var b=el.closest("[data-mobile]");if(!b)return;var m=b.getAttribute("data-mobile");if(m==="drawer"){var o=document.createElement("div");o.className="ss-drawer-overlay";o.innerHTML=\'<div class="ss-drawer-sheet"><div class="ss-drawer-handle"></div>\'+b.querySelector(".ss-block-body").innerHTML+"</div>";o.addEventListener("click",function(ev){if(ev.target===o){o.classList.remove("open");document.body.style.overflow="";setTimeout(function(){o.remove()},300)}});document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("open")});document.body.style.overflow="hidden";return}var sec=b.closest("[data-mobile-layout]");if(sec&&sec.getAttribute("data-mobile-layout")==="accordion"&&!b.classList.contains("expanded")){sec.querySelectorAll(".expanded").forEach(function(s){s.classList.remove("expanded")})}b.classList.toggle("expanded")}\n' +
-'function switchMobileTab(si,idx){var sec=document.querySelectorAll("section")[si];if(!sec)return;sec.querySelectorAll(".ss-tab-btn").forEach(function(b,i){b.classList.toggle("active",i===idx)});sec.querySelectorAll(".block").forEach(function(b,i){b.style.display=i===idx?"":"none"})}\n' +
-'</' + 'script>' : '';
-
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(18)), n => n.toString(16).padStart(2, '0')).join('');
+  const scriptTag = '<'+'script nonce="'+nonce+'">';
+  const exportData = JSON.stringify({page:{sections:state.page.sections,handlers:state.handlers},tools:getCustomTools()}).replace(/</g,'\\u003c');
+  const engineSource = document.getElementById('ss-engine-runtime').textContent;
+  const securitySource = document.getElementById('ss-security-runtime').textContent;
+  const exportOrigins = JSON.stringify(StudioSecurity.resourceOrigins()).replace(/</g,'\\u003c');
+  const exportedRuntime = scriptTag+engineSource+'</'+'script>'+scriptTag+securitySource+'</'+'script>'+scriptTag+'StudioSecurity.configureHost({resourceOrigins:'+exportOrigins+'});StudioSecurity.startExport('+exportData+');</'+'script>';
   const full = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="${StudioSecurity.text(StudioSecurity.exportPolicy(nonce))}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${state.page.title}</title>
+<title>${StudioSecurity.text(state.page.title)}</title>
 ${seoMeta}
 <style>
 :root {
@@ -9110,13 +9189,13 @@ ${seoMeta}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Inter', system-ui, sans-serif; }
 /* Safe Studio export — wire with Q Platform streams for interactivity */
-  ${Object.entries(state.page.classStyles||{}).map(function(p){return p[1]?'.'+p[0]+'{'+p[1]+'}':'';}).filter(Boolean).join('\n')}${mobileCss}${nestedMobileCss}
+${Object.entries(state.page.classStyles||{}).map(function(p){return p[1]?'.'+p[0]+'{'+p[1]+'}':'';}).filter(Boolean).join('\n')}${mobileCss}${nestedMobileCss}
 </style>
 ${(state.page.fonts||[]).map(function(f){return f.url?'<link rel="stylesheet" href="'+f.url+'">':'';}).filter(Boolean).join('\n')}
-<!-- DEBUGGER_STYLES -->
+
 </head>
 <body>
-${sections}${mobileJs}
+<main id="ss-export-root">${sections}</main>${exportedRuntime}
 </body>
 </html>`;
 
@@ -9144,7 +9223,7 @@ function save() {
     var oldPage = localStorage.getItem('ss-page');
     if (oldPage && Date.now() - (state._lastCheckpointAt || 0) > 5 * 60 * 1000) {
       try {
-        var oldRecovery = { savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: JSON.parse(oldPage), handlers: JSON.parse(localStorage.getItem('ss-handlers') || '{}') };
+        var oldRecovery = { savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: JSON.parse(oldPage), handlers: StudioSecurity.model(JSON.parse(localStorage.getItem('ss-handlers') || '{}')) };
         localStorage.setItem('ss-recovery', JSON.stringify(oldRecovery));
         state._lastCheckpointAt = Date.now();
       } catch (checkpointError) {}
@@ -9187,7 +9266,7 @@ function save() {
 
 function _setSaveState(text, title) {
   ['ss-save-state', 'ss-save-state-mobile'].forEach(function(id) {
-    var status = document.getElementById(id);
+    var status = StudioDocument.getElementById(id);
     if (status) { status.textContent = text; status.title = title || text; }
   });
 }
@@ -9195,7 +9274,7 @@ function _setSaveState(text, title) {
 function _updateRecoveryButton() {
   try {
     var available = !!localStorage.getItem('ss-recovery');
-    var button = document.getElementById('ss-recover-btn');
+    var button = StudioDocument.getElementById('ss-recover-btn');
     if (button) button.style.display = available ? '' : 'none';
   } catch (e) {}
 }
@@ -9234,19 +9313,19 @@ function load() {
     const pg = localStorage.getItem('ss-page');
     const hd = localStorage.getItem('ss-handlers');
     if (pg) {
-      const data = JSON.parse(pg);
+      const data = StudioSecurity.model(JSON.parse(pg));
       Object.assign(state.page, data);
-      document.getElementById('page-title').textContent = state.page.title;
-      document.title = `${state.page.title} — Safe Studio`;
+      StudioDocument.getElementById('page-title').textContent = state.page.title;
+      document.title = `${StudioSecurity.text(state.page.title)} — Safe Studio`;
     }
-    if (hd) Object.assign(state.handlers, JSON.parse(hd));
+    if (hd) Object.assign(state.handlers, StudioSecurity.model(JSON.parse(hd)));
     if (!Array.isArray(state.page.assets)) state.page.assets = [];
     // Load custom tools into BLOCK_TOOLS
     _syncCustomToolsToBT();
     // Load project
     var proj = localStorage.getItem('ss-project');
     if (proj) {
-      try { state.project = JSON.parse(proj); } catch(e2) {}
+      try { state.project = StudioSecurity.model(JSON.parse(proj)); } catch(e2) {}
     }
   } catch(e) {}
 }
@@ -9286,8 +9365,8 @@ function ensureProject() {
 
 function renderProjectTabs() {
   ensureProject();
-  var tabs = document.getElementById('project-tabs');
-  var select = document.getElementById('proj-tab-select');
+  var tabs = StudioDocument.getElementById('project-tabs');
+  var select = StudioDocument.getElementById('proj-tab-select');
   if (!tabs) return;
 
   var pages = state.project.pages;
@@ -9436,13 +9515,13 @@ function _syncCustomToolsToBT() {
 /* ─── CLONE SITE ───────────────────────────────────────── */
 
 function openCloneModal() {
-  document.getElementById('clone-modal').classList.add('open');
-  document.getElementById('clone-html').value = '';
-  document.getElementById('clone-status').textContent = '';
+  StudioDocument.getElementById('clone-modal').classList.add('open');
+  StudioDocument.getElementById('clone-html').value = '';
+  StudioDocument.getElementById('clone-status').textContent = '';
 }
 
 function closeCloneModal() {
-  document.getElementById('clone-modal').classList.remove('open');
+  StudioDocument.getElementById('clone-modal').classList.remove('open');
 }
 
 /**
@@ -9450,9 +9529,9 @@ function closeCloneModal() {
  * Runs entirely client-side — no server needed.
  */
 function cloneFromHTML() {
-  var html = document.getElementById('clone-html').value.trim();
-  var applyTheme = document.getElementById('clone-theme').checked;
-  var statusEl = document.getElementById('clone-status');
+  var html = StudioDocument.getElementById('clone-html').value.trim();
+  var applyTheme = StudioDocument.getElementById('clone-theme').checked;
+  var statusEl = StudioDocument.getElementById('clone-status');
   if (!html) { showToast('Paste HTML source first', 'err'); return; }
 
   statusEl.textContent = 'Analyzing…';
@@ -9494,6 +9573,7 @@ function cloneFromHTML() {
         var mode = bgLum > 0.5 ? 'light' : 'dark';
         state.page.theme.bg = mode;
         document.documentElement.setAttribute('data-theme', mode);
+  StudioCanvas.sync();
       }
       // Import fonts if detected
       if (theme.bodyFont) {
@@ -9918,6 +9998,7 @@ function importThemeFromHTML() {
       var mode = _hexLuminance(theme.bg) > 0.5 ? 'light' : 'dark';
       state.page.theme.bg = mode;
       document.documentElement.setAttribute('data-theme', mode);
+  StudioCanvas.sync();
     }
     if (theme.bodyFont) {
       var fontName = theme.bodyFont.split(',')[0].replace(/['"]/g, '').trim();
@@ -9994,7 +10075,7 @@ function importThemeFromHTML() {
  *   ]
  * }
  */
-function exportProject() {
+function getProjectSnapshot() {
   ensureProject();
   // Sync current page into project
   var pg = state.project.pages[state.project.activePageIdx];
@@ -10031,6 +10112,15 @@ function exportProject() {
     tools: tools
   };
 
+  return StudioSecurity.model(data);
+}
+
+async function publishProject() {
+  return StudioSecurity.publish(getProjectSnapshot());
+}
+
+function exportProject() {
+  var data = getProjectSnapshot();
   var json = JSON.stringify(data, null, 2);
   var blob = new Blob([json], { type: 'application/json' });
   var a = document.createElement('a');
@@ -10154,7 +10244,12 @@ function importJSON() {
 }
 
 function validateImportData(data) {
+  var securityError = null;
+  var sanitized = false;
+  try { var originalJSON = JSON.stringify(data); data = StudioSecurity.model(data); sanitized = JSON.stringify(data) !== originalJSON; } catch (e) { securityError = e.message; }
   var result = { ok: true, type: '', data: null, errors: [], warnings: [] };
+  if (securityError) return {ok:false,type:'',data:null,errors:[securityError],warnings:[]};
+  if (sanitized) result.warnings.push('Unsafe markup or unsupported values were removed. Native HTML scripts and event attributes are not imported; use SafeScript handlers for behavior.');
   if (!data || typeof data !== 'object' || Array.isArray(data)) { result.ok = false; result.errors.push('The file must contain a JSON object.'); return result; }
   var version = data.safeStudio || data.safestudio || data.version;
   if (version && String(version) !== '1.0') result.warnings.push('This file uses schema ' + String(version) + '; compatible fields will be migrated where possible.');
@@ -10240,7 +10335,7 @@ function validateImportData(data) {
 
 function openImportReview(result) {
   state._pendingImport = result;
-  var body = document.getElementById('manage-dlg-body');
+  var body = StudioDocument.getElementById('manage-dlg-body');
   var list = function(items, color) { return items.length ? '<ul style="margin:6px 0 10px;padding-left:20px;color:' + color + ';font-size:12px;line-height:1.5">' + items.map(function(item) { return '<li>' + escHtml(item) + '</li>'; }).join('') + '</ul>' : ''; };
   body.innerHTML = '<button class="mg-close" onclick="SS.closeManageDlg()" aria-label="Close">✕</button><div class="mg-title">Review import</div>' +
     '<div class="mg-subtitle">' + (result.ok ? 'We checked this ' + escHtml(result.type) + ' file. Review any repairs before importing.' : 'This file needs corrections before it can be imported.') + '</div>' +
@@ -10248,13 +10343,13 @@ function openImportReview(result) {
     (!result.errors.length && !result.warnings.length ? '<p style="font-size:12px;color:var(--green)">No issues found.</p>' : '') +
     '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn-sm" onclick="SS.closeManageDlg()">Cancel</button>' +
     (result.ok ? '<button class="btn-primary" onclick="SS.applyValidatedImport()">Import ' + (result.warnings.length ? 'repaired ' : '') + escHtml(result.type) + '</button>' : '<button class="btn-sm" disabled>Import unavailable</button>') + '</div>';
-  document.getElementById('manage-dlg').classList.add('open');
+  StudioDocument.getElementById('manage-dlg').classList.add('open');
 }
 
 function applyValidatedImport() {
   var pending = state._pendingImport;
   if (!pending || !pending.ok || !pending.data) return;
-  document.getElementById('manage-dlg').classList.remove('open');
+  StudioDocument.getElementById('manage-dlg').classList.remove('open');
   state._pendingImport = null;
   try {
     if (pending.type === 'project') importProject(pending.data);
@@ -10310,22 +10405,22 @@ function mobTab(panel) {
     console: 'console-pane'
   };
   var allPanelIds = Array.from(new Set(Object.keys(panelMap).map(function(key) { return panelMap[key]; })));
-  var tbs = document.querySelectorAll('#tab-bar .tb');
+  var tbs = StudioDocument.querySelectorAll('#tab-bar .tb');
 
   // Check if tapping the already-active panel → dismiss it (toggle)
   var panelElId = panelMap[panel] || panel;
-  var panelEl = document.getElementById(panelElId);
+  var panelEl = StudioDocument.getElementById(panelElId);
   var isAlreadyOpen = panelEl && panelEl.classList.contains('mob-active') &&
     (panel === 'add' ? state.inspectorTab === 'add' : panel === 'props' ? state.inspectorTab === 'properties' : true);
 
   // Clear ALL panels
   allPanelIds.forEach(function(key) {
-    var el = document.getElementById(key);
+    var el = StudioDocument.getElementById(key);
     if (el) el.classList.remove('mob-active');
   });
   tbs.forEach(function(tb) { tb.classList.remove('active'); });
 
-  var bd = document.getElementById('mob-backdrop');
+  var bd = StudioDocument.getElementById('mob-backdrop');
   if (isAlreadyOpen || panel === 'canvas') {
     if (panel === 'code') state.codeOpen = false;
     if (bd) bd.classList.remove('active');
@@ -10340,7 +10435,7 @@ function mobTab(panel) {
 
   // Open the panel
   if (panel === 'code') {
-    var cp = document.getElementById('code-panel');
+    var cp = StudioDocument.getElementById('code-panel');
     if (cp) {
       cp.classList.add('mob-active', 'open');
       state.codeOpen = true;
@@ -10382,7 +10477,7 @@ function mobTab(panel) {
   if (panel === 'console') {
     renderConsole();
     // Clear the notification badge when console is opened
-    var badge = document.getElementById('console-badge');
+    var badge = StudioDocument.getElementById('console-badge');
     if (badge) { badge.style.display = 'none'; badge.textContent = ''; }
   }
 }
@@ -10403,7 +10498,7 @@ function ssLog(msg, level) {
 }
 
 function updateConsoleBadge() {
-  var badge = document.getElementById('console-badge');
+  var badge = StudioDocument.getElementById('console-badge');
   if (!badge) return;
   var e = _consoleCounts.error || 0;
   var w = _consoleCounts.warn || 0;
@@ -10426,7 +10521,7 @@ function updateConsoleBadge() {
 }
 
 function renderConsole() {
-  var list = document.getElementById('console-list');
+  var list = StudioDocument.getElementById('console-list');
   if (!list) return;
   list.innerHTML = _consoleMsgs.map(function(m) {
     return '<div class="console-line ' + m.level + '">' +
@@ -10447,7 +10542,7 @@ function clearConsole() {
 /* ─── TOAST ─────────────────────────────────────────────── */
 let _toastTimer = null;
 function showToast(msg, type='info') {
-  const t = document.getElementById('toast');
+  const t = StudioDocument.getElementById('toast');
   t.textContent = msg;
   t.className = `show ${type}`;
   clearTimeout(_toastTimer);
@@ -10460,12 +10555,14 @@ function showToast(msg, type='info') {
 /* ── Mobile scroll-vs-tap detection ── */
 /* If user drags > 10px in any direction, it's a scroll — suppress block/section click */
 var _touchStartX = 0, _touchStartY = 0, _touchDidScroll = false;
-document.addEventListener('touchstart', function(e) {
+StudioDocument.addEventListener('touchstart', function(e) {
+    e=StudioCanvas.event(e);
   _touchStartX = e.touches[0].clientX;
   _touchStartY = e.touches[0].clientY;
   _touchDidScroll = false;
 }, { passive: true });
-document.addEventListener('touchmove', function(e) {
+StudioDocument.addEventListener('touchmove', function(e) {
+    e=StudioCanvas.event(e);
   var dx = Math.abs(e.touches[0].clientX - _touchStartX);
   var dy = Math.abs(e.touches[0].clientY - _touchStartY);
   if (dx > 10 || dy > 10) _touchDidScroll = true;
@@ -10473,29 +10570,31 @@ document.addEventListener('touchmove', function(e) {
 
 /* ─── KEYBOARD SHORTCUTS ────────────────────────────────── */
 /* ── Mobile touch tooltips: show on touchstart, hide on touchend/cancel ── */
-document.addEventListener('touchstart', e => {
+StudioDocument.addEventListener('touchstart', e => {
+    e=StudioCanvas.event(e);
   const btn = e.target.closest('.tt');
   if (btn) { btn.classList.add('touch-tip'); }
 }, { passive: true });
-document.addEventListener('touchend', () => {
-  document.querySelectorAll('.touch-tip').forEach(el => el.classList.remove('touch-tip'));
+StudioDocument.addEventListener('touchend', () => {
+  StudioDocument.querySelectorAll('.touch-tip').forEach(el => el.classList.remove('touch-tip'));
 }, { passive: true });
-document.addEventListener('touchcancel', () => {
-  document.querySelectorAll('.touch-tip').forEach(el => el.classList.remove('touch-tip'));
+StudioDocument.addEventListener('touchcancel', () => {
+  StudioDocument.querySelectorAll('.touch-tip').forEach(el => el.classList.remove('touch-tip'));
 }, { passive: true });
 
-document.addEventListener('keydown', e => {
+StudioDocument.addEventListener('keydown', e => {
+    e=StudioCanvas.event(e);
   if (e.key === 'Escape') {
     // Cancel tool drag if active
     if (state._draggingTool) {
       state._draggingTool = null;
-      document.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
+      StudioDocument.querySelectorAll('.ss-block.drop-target').forEach(el => el.classList.remove('drop-target'));
       showToast('Drag cancelled', 'info');
       return;
     }
     // Cancel swap if active
     if (state._swapSource) {
-      const el = document.getElementById(`block-${state._swapSource.si}-${state._swapSource.bi}`);
+      const el = StudioDocument.getElementById(`block-${state._swapSource.si}-${state._swapSource.bi}`);
       if (el) el.style.outline = '';
       state._swapSource = null;
       showToast('Swap cancelled', 'info');
@@ -10578,7 +10677,7 @@ window.SS = {
   updatePageProp, onSectionLabelBlur, updateSecProp, updateBlockProp, updateToolOption, addBlockTool,
   setMode, togglePreview,
   openQbixRuntimeHelp, retryQbixRuntime,
-  setDevice, toggleTheme, setThemePalette, setThemeBg, setCustomAccent,
+  setDevice, previewSectionLayout, resetSectionResponsive, toggleTheme, setThemePalette, setThemeBg, setCustomAccent,
   setTab, updatePageTitle,
   setInspectorTab, renderProps, addAssetFile, addAssetURL, setAssetAlt, removeAsset, applyAssetToSelectedBlock,
   createRecoveryCheckpoint, recoverLastCheckpoint, sharePreview,
@@ -10587,7 +10686,7 @@ window.SS = {
   switchProjectTab, addProjectPage, removeProjectPage, renderProjectTabs,
   // Clone & Import/Export
   openCloneModal, closeCloneModal, cloneFromHTML, importThemeFromHTML,
-  exportProject, importProject, exportPageJSON, exportToolJSON, importJSON, validateImportData, openImportReview, applyValidatedImport,
+  exportProject, getProjectSnapshot, publishProject, importProject, exportPageJSON, exportToolJSON, importJSON, validateImportData, openImportReview, applyValidatedImport,
   mobTab, openPage, ssLog, clearConsole, updateConsoleBadge, renderConsole,
   // Debug IDE
   dbgRun, dbgStep, dbgStepOver, dbgStepOut, dbgContinue, dbgStop, editLocal, showDebugError, dbgFocusErrorLine, copyDebugError,
@@ -10615,9 +10714,9 @@ function buildSimulatedEvent() {
   if (state.codeTarget) {
     var { si, bi } = state.codeTarget;
     if (bi !== null && bi !== undefined) {
-      el = document.getElementById('block-' + si + '-' + bi);
+      el = StudioDocument.getElementById('block-' + si + '-' + bi);
     } else {
-      el = document.getElementById('sec-' + si);
+      el = StudioDocument.getElementById('sec-' + si);
     }
   }
   var typeMap = {
@@ -10635,7 +10734,7 @@ function buildSimulatedEvent() {
 }
 
 function showDebugError(err) {
-  var card = document.getElementById('debug-error-card');
+  var card = StudioDocument.getElementById('debug-error-card');
   if (!card) return;
   var message = String(err && err.message || err || 'Unknown runtime error');
   state._lastDebugError = message;
@@ -10684,7 +10783,7 @@ function dbgStartSession() {
 
   // If already active, stop first
   if (state.debugSession) dbgStop();
-  var errorCard = document.getElementById('debug-error-card');
+  var errorCard = StudioDocument.getElementById('debug-error-card');
   if (errorCard) { errorCard.style.display = 'none'; errorCard.innerHTML = ''; }
 
   // Get the target block's DOM element for scoped execution
@@ -10692,9 +10791,9 @@ function dbgStartSession() {
   if (state.codeTarget) {
     const { si, bi } = state.codeTarget;
     if (bi !== null && bi !== undefined) {
-      domRoot = document.getElementById(`block-${si}-${bi}`);
+      domRoot = StudioDocument.getElementById(`block-${si}-${bi}`);
     } else {
-      domRoot = document.getElementById(`sec-${si}`);
+      domRoot = StudioDocument.getElementById(`sec-${si}`);
     }
   }
 
@@ -10715,7 +10814,7 @@ function dbgStartSession() {
     // Inject simulated event and context into scope
     var simEvent = buildSimulatedEvent();
     debugScope.event = simEvent;
-    var cvFrame = document.getElementById('cv-frame');
+    var cvFrame = StudioDocument.getElementById('cv-frame');
     debugScope.context = {
       block: domRoot || cvFrame || document.body,
       section: domRoot ? (domRoot.closest('.ss-section') || cvFrame) : (cvFrame || document.body),
@@ -10781,9 +10880,9 @@ function dbgStartSession() {
 
     updateDebugButtons();
     // Expand the code panel for debug
-    document.getElementById('code-panel').classList.add('debug-active');
-    document.getElementById('locals-panel').classList.add('active');
-    document.getElementById('debug-panel').classList.add('active');
+    StudioDocument.getElementById('code-panel').classList.add('debug-active');
+    StudioDocument.getElementById('locals-panel').classList.add('active');
+    StudioDocument.getElementById('debug-panel').classList.add('active');
     // Refresh CodeMirror after layout change (locals panel appeared, editor shrank)
     if (state.cmEditor) setTimeout(function() {
       state.cmEditor.refresh();
@@ -10791,7 +10890,7 @@ function dbgStartSession() {
     }, 50);
     // Open timeline tab when debugging starts (desktop: IDE tab, mobile: skip — user can tap Timeline)
     if (window.innerWidth > 768) {
-      var tlTab = document.querySelector('.ide-tab[data-panel="timeline"]');
+      var tlTab = StudioDocument.querySelector('.ide-tab[data-panel="timeline"]');
       if (tlTab && !tlTab.classList.contains('active')) ideTab('timeline');
     }
     renderTimelineTree();
@@ -10846,9 +10945,9 @@ function dbgStop() {
   state.debugState = 'idle';
   state.debugSession = null;
   clearDebugUI();
-  document.getElementById('code-panel').classList.remove('debug-active');
-  document.getElementById('locals-panel').classList.remove('active');
-  document.getElementById('debug-panel').classList.remove('active');
+  StudioDocument.getElementById('code-panel').classList.remove('debug-active');
+  StudioDocument.getElementById('locals-panel').classList.remove('active');
+  StudioDocument.getElementById('debug-panel').classList.remove('active');
   // Timeline pane stays open — it's independent
   showToast('Debug session stopped', 'info');
 }
@@ -10989,11 +11088,12 @@ function showBreakpointMenu(line, x, y) {
 
   document.body.appendChild(menu);
   // Ensure within viewport
-  var rect = menu.getBoundingClientRect();
+  var rect = StudioCanvas.rect(menu);
   if (rect.right > window.innerWidth) menu.style.left = (window.innerWidth - rect.width - 8) + 'px';
   if (rect.bottom > window.innerHeight) menu.style.top = (window.innerHeight - rect.height - 8) + 'px';
 
   menu.addEventListener('click', function(e) {
+    e=StudioCanvas.event(e);
     var item = e.target.closest('[data-action]');
     if (!item) return;
     var action = item.dataset.action;
@@ -11015,12 +11115,12 @@ function showBreakpointMenu(line, x, y) {
   });
 
   setTimeout(function() {
-    document.addEventListener('click', closeBpMenu, { once: true });
+    StudioDocument.addEventListener('click', closeBpMenu, { once: true });
   }, 10);
 }
 
 function closeBpMenu() {
-  var m = document.getElementById('bp-context-menu');
+  var m = StudioDocument.getElementById('bp-context-menu');
   if (m) m.remove();
 }
 
@@ -11043,7 +11143,7 @@ function showVarTooltip(varName, value, x, y) {
   tip.style.top = (y + 20) + 'px';
   document.body.appendChild(tip);
   // Keep within viewport
-  var rect = tip.getBoundingClientRect();
+  var rect = StudioCanvas.rect(tip);
   if (rect.right > window.innerWidth) tip.style.left = (window.innerWidth - rect.width - 8) + 'px';
   if (rect.bottom > window.innerHeight) tip.style.top = (y - rect.height - 4) + 'px';
   _dbgTooltip = tip;
@@ -11355,11 +11455,12 @@ function renderAutocomplete(cm) {
   el.style.left = cursorCoords.left + 'px';
   el.style.top = (cursorCoords.bottom + 2) + 'px';
   document.body.appendChild(el);
-  var rect = el.getBoundingClientRect();
+  var rect = StudioCanvas.rect(el);
   if (rect.right > window.innerWidth) el.style.left = (window.innerWidth - rect.width - 8) + 'px';
   if (rect.bottom > window.innerHeight) el.style.top = (cursorCoords.top - rect.height - 2) + 'px';
 
   el.addEventListener('mousedown', function(e) {
+    e=StudioCanvas.event(e);
     e.preventDefault();
     var item = e.target.closest('.ss-ac-item');
     if (item) acceptCompletion(cm, parseInt(item.dataset.idx));
@@ -11435,7 +11536,7 @@ function updateDebugUI(info) {
     renderStepHistory(history);
 
     // Update time travel info
-    var timeInfo = document.getElementById('time-info');
+    var timeInfo = StudioDocument.getElementById('time-info');
     if (timeInfo) timeInfo.textContent = 'Step ' + history.length + '/' + history.length + ' L:' + (info.line || '?');
   }
 
@@ -11461,12 +11562,12 @@ function updateDebugButtons() {
   })();
 
   // Step: enabled when paused OR when idle with code (auto-start)
-  document.getElementById('dbg-step-over').disabled = !(paused || (!active && hasCode));
-  document.getElementById('dbg-continue').disabled = !paused;
-  document.getElementById('dbg-stop').disabled = !active;
+  StudioDocument.getElementById('dbg-step-over').disabled = !(paused || (!active && hasCode));
+  StudioDocument.getElementById('dbg-continue').disabled = !paused;
+  StudioDocument.getElementById('dbg-stop').disabled = !active;
 
   // Into: only show when current line has a function call
-  var stepIntoBtn = document.getElementById('dbg-step');
+  var stepIntoBtn = StudioDocument.getElementById('dbg-step');
   var hasCall = false;
   if (paused && state._debugLine != null && state.cmEditor) {
     var lineText = state.cmEditor.getLine(state._debugLine) || '';
@@ -11476,7 +11577,7 @@ function updateDebugButtons() {
   stepIntoBtn.style.display = (paused && hasCall) ? '' : 'none';
 
   // Out: only show when inside a stepped-into call (depth > 0)
-  var stepOutBtn = document.getElementById('dbg-step-out');
+  var stepOutBtn = StudioDocument.getElementById('dbg-step-out');
   var hasDepth = paused && state.debugSession && state.debugSession.callDepth && state.debugSession.callDepth() > 0;
   stepOutBtn.style.display = hasDepth ? '' : 'none';
 
@@ -11497,16 +11598,16 @@ function clearDebugHighlight() {
 function clearDebugUI() {
   clearDebugHighlight();
   _prevLocals = {};
-  document.getElementById('locals-list').innerHTML = '';
-  document.getElementById('step-list').innerHTML = '';
-  var _timeInfo = document.getElementById('time-info');
+  StudioDocument.getElementById('locals-list').innerHTML = '';
+  StudioDocument.getElementById('step-list').innerHTML = '';
+  var _timeInfo = StudioDocument.getElementById('time-info');
   if (_timeInfo) _timeInfo.textContent = 'Step 0/0';
   updateDebugButtons();
 }
 
 var _prevLocals = {}; // track previous values to highlight changes
 function renderLocals(locals) {
-  var list = document.getElementById('locals-list');
+  var list = StudioDocument.getElementById('locals-list');
   if (!locals || typeof locals !== 'object') {
     list.innerHTML = '<div style="padding:8px;color:var(--theme-fg-3);font-size:11px">No variables</div>';
     return;
@@ -11545,7 +11646,7 @@ function renderLocals(locals) {
         '>' + fv.display + '</span>' +
     '</div>';
   }).join('') || '<div style="padding:8px;color:var(--theme-fg-3);font-size:11px">No user variables</div>';
-  document.getElementById('locals-state').textContent = state.debugState;
+  StudioDocument.getElementById('locals-state').textContent = state.debugState;
 
   // Store current for next comparison
   _prevLocals = {};
@@ -11598,9 +11699,9 @@ function formatValue(value) {
   if (Array.isArray(value)) return { display: 'Array(' + value.length + ')', cls: 'obj' };
   if (typeof value === 'object') {
     var keys = Object.keys(value);
-    return { display: '{' + keys.slice(0, 3).join(', ') + (keys.length > 3 ? ', …' : '') + '}', cls: 'obj' };
+    return { display: '{' + keys.slice(0, 3).map(escHtml).join(', ') + (keys.length > 3 ? ', …' : '') + '}', cls: 'obj' };
   }
-  return { display: String(value), cls: '' };
+  return { display: escHtml(String(value)), cls: '' };
 }
 
 function escHtml(s) {
@@ -11608,7 +11709,7 @@ function escHtml(s) {
 }
 
 function renderStepHistory(history) {
-  var list = document.getElementById('step-list');
+  var list = StudioDocument.getElementById('step-list');
   var currentIdx = history.length - 1;
   list.innerHTML = history.map(function(step, i) {
     return '<div class="step-row' + (i === currentIdx ? ' current' : '') + '" onclick="SS.dbgRewind(' + i + ')">' +
@@ -11646,7 +11747,7 @@ function removeWatch(idx) {
 }
 
 function renderWatchExprs() {
-  var list = document.getElementById('watch-list');
+  var list = StudioDocument.getElementById('watch-list');
   if (!state.watchExprs.length) { list.innerHTML = ''; return; }
   list.innerHTML = state.watchExprs.map(function(expr, i) {
     var result = '—';
@@ -11782,7 +11883,7 @@ function redo() {
 }
 
 function _tlFlashNode(nodeId) {
-  var el = document.querySelector('.tl-node[data-nid="' + nodeId + '"]');
+  var el = StudioDocument.querySelector('.tl-node[data-nid="' + nodeId + '"]');
   if (!el) return;
   el.classList.remove('flash');
   // Force reflow to restart animation
@@ -11854,13 +11955,13 @@ var NODE_R = 7;
 var COMPACT_THRESHOLD = 15; // switch to compact mode above this many nodes
 
 function renderTimelineTree() {
-  var tl = document.getElementById('timeline-list');
+  var tl = StudioDocument.getElementById('timeline-list');
   if (!tl) return;
   if (!_tlTree.rootId) { tl.innerHTML = ''; return; }
 
   var nodeCount = Object.keys(_tlTree.nodes).length;
   if (nodeCount === 2) {
-    var tlTab = document.querySelector('.ide-tab[data-panel="timeline"]');
+    var tlTab = StudioDocument.querySelector('.ide-tab[data-panel="timeline"]');
     if (tlTab && !tlTab.classList.contains('active')) ideTab('timeline');
   }
 
@@ -11893,7 +11994,7 @@ function renderTimelineTree() {
 
   tl.innerHTML = html;
 
-  var info = document.getElementById('time-info');
+  var info = StudioDocument.getElementById('time-info');
   if (info) info.textContent = nodeCount + ' node' + (nodeCount !== 1 ? 's' : '');
 
   var currentRow = tl.querySelector('.tl-row.current');
@@ -11936,7 +12037,7 @@ function _tlBuildActivePath() {
 }
 
 function tlForkMenu(nodeId, event) {
-  var old = document.querySelector('.tl-fork-popup');
+  var old = StudioDocument.querySelector('.tl-fork-popup');
   if (old) old.remove();
   var node = _tlTree.nodes[nodeId];
   if (!node || node.children.length < 2) return;
@@ -11953,12 +12054,12 @@ function tlForkMenu(nodeId, event) {
     opt.onclick = function(e) { e.stopPropagation(); menu.remove(); _tlSwitchBranch(nodeId, childId); };
     menu.appendChild(opt);
   });
-  var rect = event.target.getBoundingClientRect();
+  var rect = StudioCanvas.rect(event.target);
   menu.style.top = (rect.bottom + 4) + 'px';
   menu.style.right = (window.innerWidth - rect.right) + 'px';
   document.body.appendChild(menu);
   setTimeout(function() {
-    document.addEventListener('click', function closeFork() { menu.remove(); document.removeEventListener('click', closeFork); }, { once: true });
+    StudioDocument.addEventListener('click', function closeFork() { menu.remove(); StudioDocument.removeEventListener('click', closeFork); }, { once: true });
   }, 10);
 }
 
@@ -11990,7 +12091,7 @@ function _tlShowTip(e, nodeId) {
   tip.style.left = e.clientX + 'px';
   tip.style.top = (e.clientY - 30) + 'px';
   document.body.appendChild(tip);
-  var rect = tip.getBoundingClientRect();
+  var rect = StudioCanvas.rect(tip);
   if (rect.right > window.innerWidth) tip.style.left = (window.innerWidth - rect.width - 4) + 'px';
   _tlNodeTip = tip;
 }
@@ -12018,17 +12119,18 @@ function tlNodeMenu(nodeId, x, y) {
     (isCurrent ? '<div style="opacity:0.4;cursor:default">Current position</div>' : '');
 
   document.body.appendChild(menu);
-  var rect = menu.getBoundingClientRect();
+  var rect = StudioCanvas.rect(menu);
   if (rect.right > window.innerWidth) menu.style.left = (window.innerWidth - rect.width - 8) + 'px';
   if (rect.bottom > window.innerHeight) menu.style.top = (window.innerHeight - rect.height - 8) + 'px';
 
   setTimeout(function() {
-    document.addEventListener('click', closeBpMenu, { once: true });
+    StudioDocument.addEventListener('click', closeBpMenu, { once: true });
   }, 10);
 }
 
 /* ─── INIT ──────────────────────────────────────────────── */
 (function init() {
+  StudioCanvas.ensure();
   load();
   loadSharedPreview();
   ensureProject();
@@ -12056,7 +12158,7 @@ function tlNodeMenu(nodeId, x, y) {
   function _initCodeMirror() {
     if (state.cmEditor || typeof CodeMirror === 'undefined') return;
     var isMob = window.innerWidth <= 768;
-    state.cmEditor = CodeMirror(document.getElementById('code-editor'), {
+    state.cmEditor = CodeMirror(StudioDocument.getElementById('code-editor'), {
       value: '// Double-click any block to wire an event handler in SafeScript\n// Select Object + Event from the dropdowns above to begin\n',
       mode: 'javascript',
       theme: 'ss-dark',

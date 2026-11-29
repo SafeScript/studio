@@ -3,8 +3,8 @@
 
 ── Should compile ──
 ── Should fail to compile ──
-── Should run correctly ──
   FAIL: new keyword — expected compile error
+── Should run correctly ──
 ── Bracket access rewriting ──
 ── Global shadowing ──
   FAIL: Object shadowed — expected "undefined", got "object"
@@ -18,8 +18,8 @@
 ── Default parameters ──
 ── Sanitizer ──
 ── Validate API ──
-  FAIL: validate rejects new
 ── For-in / For-of ──
+  FAIL: validate rejects new
 ── Auto-async model ──
 ── Guards ──
 ── Hooks ──

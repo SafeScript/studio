@@ -9,6 +9,13 @@
     oldInput = onCodeInput,
     oldUpdate = updateDebugUI,
     oldClear = clearDebugUI;
+  StudioDocument.addEventListener('studio-canvas-reset', function () {
+    events.forEach(e => { if (e.session) e.session.stop(); });
+    events.length = 0; selectedEvent = null; queue = [];
+    const explorer = StudioDocument.getElementById('ss-debug-explorer');
+    if (explorer) explorer.hidden = true;
+    oldClear(); renderTimelineTree();
+  });
   const rawSource = (s) => s.split("\n\n// [Safe Studio event invocation]")[0];
   function executable(code) {
     const f = code.match(/^(?:\s|\/\*[\s\S]*?\*\/)*function\s+([\w$]+)\s*\(/);
@@ -88,15 +95,15 @@
     else oldUpdate({ finished: true, value: group.result });
     const dirty =
       state.cmEditor && executable(state.cmEditor.getValue()) !== s.source;
-    document.getElementById("dbg-apply-edits").disabled =
+    StudioDocument.getElementById("dbg-apply-edits").disabled =
       s.state !== "paused" || !dirty;
-    document.getElementById("ss-debug-edit-status").textContent = dirty
+    StudioDocument.getElementById("ss-debug-edit-status").textContent = dirty
       ? "Edits pending · apply on next step"
       : "v" + s.sourceVersion + " · " + s.state;
     project(s);
     renderTimelineTree();
     updateDebugButtons();
-    document.getElementById("dbg-stop").disabled =
+    StudioDocument.getElementById("dbg-stop").disabled =
       s.state !== "paused" && s.state !== "running";
   }
   function showSource(s) {
@@ -112,7 +119,7 @@
   }
   function project(s) {
     let root = s.projectDOM && s.projectDOM(),
-      box = document.getElementById("ss-debug-projection");
+      box = StudioDocument.getElementById("ss-debug-projection");
     if (!root) {
       if (box) box.remove();
       return;
@@ -120,7 +127,7 @@
     if (!box) {
       box = document.createElement("div");
       box.id = "ss-debug-projection";
-      document.getElementById("cv-wrap").appendChild(box);
+      StudioCanvas.document.getElementById("cv-wrap").appendChild(box);
     }
     root.querySelectorAll("[id]").forEach((n) => {
       n.dataset.debugId = n.id;
@@ -136,7 +143,7 @@
       "</div>";
   }
   function focusPanel(name) {
-    document.getElementById("ide-panels").classList.add("open");
+    StudioDocument.getElementById("ide-panels").classList.add("open");
     document
       .querySelectorAll(".ide-tab")
       .forEach((t) => t.classList.toggle("active", t.dataset.panel === name));
@@ -185,11 +192,11 @@
       showToast("Pause or stop the active event first", "info");
       return false;
     }
-    const frame = document.getElementById("cv-frame"),
+    const frame = StudioDocument.getElementById("cv-frame"),
       target =
         settings.element ||
         (state.codeTarget &&
-          document.getElementById(
+          StudioDocument.getElementById(
             state.codeTarget.bi == null
               ? "sec-" + state.codeTarget.si
               : "block-" + state.codeTarget.si + "-" + state.codeTarget.bi,
@@ -220,14 +227,15 @@
     events.push(group);
     selectedEvent = group.id;
     state.debugState = "running";
-    const errorCard = document.getElementById("debug-error-card");
+    const errorCard = StudioDocument.getElementById("debug-error-card");
     errorCard.style.display = "none";
     try {
       const s = SafeScript.debug(executable(code), scope, {
+        ...StudioSecurity.executionOptions(),
         captureAllLocals: true,
         pauseOn: "before",
         breakpoints: Array.from(state.breakpoints),
-        dom: { root: frame },
+        dom: { root: frame, policy: StudioSecurity.domPolicy() },
         maxOps: 100000,
         onPause: () => later(),
         onStep: () => later(),
@@ -245,16 +253,16 @@
       bindSession(group, s);
       state.debugSession = s;
       state.debugState = s.state;
-      document.getElementById("code-panel").classList.add("debug-active");
-      document.getElementById("locals-panel").classList.add("active");
-      document.getElementById("debug-panel").classList.add("active");
+      StudioDocument.getElementById("code-panel").classList.add("debug-active");
+      StudioDocument.getElementById("locals-panel").classList.add("active");
+      StudioDocument.getElementById("debug-panel").classList.add("active");
       document.body.classList.add("ss-debug-active");
       // The new event is an expandable entry in the existing page timeline.
       pushUndo(group.label, "event");
       group.pageNode = _tlTree.currentId;
       if (
         settings.actual &&
-        !document.getElementById("ss-pause-events").checked &&
+        !StudioDocument.getElementById("ss-pause-events").checked &&
         !state.breakpoints.has(s.currentLine)
       )
         s.continue();
@@ -314,11 +322,11 @@
     state.debugState = "idle";
     state.debugSession = null;
     document.body.classList.remove("ss-debug-active");
-    document.getElementById("ss-debug-projection")?.remove();
+    StudioDocument.getElementById("ss-debug-projection")?.remove();
     oldClear();
-    document.getElementById("code-panel").classList.remove("debug-active");
-    document.getElementById("locals-panel").classList.remove("active");
-    document.getElementById("debug-panel").classList.remove("active");
+    StudioDocument.getElementById("code-panel").classList.remove("debug-active");
+    StudioDocument.getElementById("locals-panel").classList.remove("active");
+    StudioDocument.getElementById("debug-panel").classList.remove("active");
     renderTimelineTree();
   };
   editLocal = function (name, raw) {
@@ -349,7 +357,7 @@
   renderStepHistory = function (history) {
     const s = state.debugSession;
     if (!s || !s.getTimeline) return;
-    document.getElementById("step-list").innerHTML = history
+    StudioDocument.getElementById("step-list").innerHTML = history
       .map(
         (h, i) =>
           '<button class="step-row' +
@@ -368,7 +376,7 @@
   };
   renderTimelineTree = function () {
     oldRender();
-    const list = document.getElementById("timeline-list");
+    const list = StudioDocument.getElementById("timeline-list");
     if (!list) return;
     events.forEach((g) => {
       const s = g.session;
@@ -458,18 +466,18 @@
     });
     const group = current(),
       s = group && group.session,
-      explorer = document.getElementById("ss-debug-explorer");
+      explorer = StudioDocument.getElementById("ss-debug-explorer");
     explorer.hidden = !s || state.debugState === "idle";
     if (!s) return;
     const t = s.getTimeline(),
-      range = document.getElementById("ss-debug-scrubber");
+      range = StudioDocument.getElementById("ss-debug-scrubber");
     range.max = Math.max(0, t.path.length - 1);
     range.value = Math.max(
       0,
       t.path.findIndex((n) => n.id === s.currentNodeId),
     );
     range.disabled = s.state === "running";
-    document.getElementById("ss-debug-position").textContent =
+    StudioDocument.getElementById("ss-debug-position").textContent =
       group.label +
       " · " +
       s.state +
@@ -478,7 +486,7 @@
       " / " +
       t.path.length;
     const leaves = t.nodes.filter((n) => !n.children.length);
-    const select = document.getElementById("ss-debug-branches");
+    const select = StudioDocument.getElementById("ss-debug-branches");
     const options = leaves
       .map(
         (n, i) =>
@@ -488,8 +496,8 @@
           (i + 1) +
           " · " +
           (n.result !== undefined
-            ? "result " + format(n.result)
-            : n.label || "L" + n.line) +
+            ? "result " + escHtml(format(n.result))
+            : escHtml(n.label || "L" + n.line)) +
           " · v" +
           n.version +
           "</option>",
@@ -499,7 +507,7 @@
     const leaf = t.path[t.path.length - 1];
     if (leaf) select.value = leaf.id;
     select.disabled = s.state === "running";
-    document.getElementById("time-info").textContent =
+    StudioDocument.getElementById("time-info").textContent =
       s.nodes.size + " checkpoints · " + leaves.length + " futures";
     const values = Object.entries(s.getLocals())
       .filter(
@@ -507,7 +515,7 @@
           typeof v !== "function" && !["event", "context"].includes(k),
       )
       .slice(0, 6);
-    document.getElementById("ss-debug-values").innerHTML =
+    StudioDocument.getElementById("ss-debug-values").innerHTML =
       values
         .map(
           ([k, v]) =>
@@ -529,10 +537,10 @@
       if (r.bottom > b.bottom || r.top < b.top)
         list.scrollTop += r.bottom - b.bottom + 12;
     }
-    document.getElementById("ss-debug-queue").textContent = queue.length
+    StudioDocument.getElementById("ss-debug-queue").textContent = queue.length
       ? queue.length + " event(s) queued"
       : "";
-    document.getElementById("ss-debug-next").disabled =
+    StudioDocument.getElementById("ss-debug-next").disabled =
       !queue.length || s.state === "paused" || s.state === "running";
     drawForks(s, t);
   };
@@ -622,7 +630,7 @@
             : "") +
         '"/></g>';
     });
-    document.getElementById("ss-debug-fork-map").innerHTML =
+    StudioDocument.getElementById("ss-debug-fork-map").innerHTML =
       '<svg viewBox="0 0 ' +
       width +
       " " +
@@ -632,7 +640,7 @@
       "</svg>";
   }
   _runHandler = function (code, eventObj, el) {
-    if (!document.getElementById("ss-record-events").checked) {
+    if (!StudioDocument.getElementById("ss-record-events").checked) {
       try {
         const scope = buildElementScope(
           code,
@@ -642,9 +650,9 @@
         scope.context = {
           block: el,
           section: el.closest(".ss-section"),
-          page: document.getElementById("cv-frame"),
+          page: StudioDocument.getElementById("cv-frame"),
         };
-        SafeScript.run(executable(code), scope).catch(showDebugError);
+        StudioSecurity.runHandler(executable(code), scope, StudioCanvas.root).catch(showDebugError);
       } catch (e) {
         showDebugError(e);
       }
@@ -747,7 +755,7 @@
     },
     debugEvents: events,
   });
-  const toolbar = document.getElementById("dbg-toolbar");
+  const toolbar = StudioDocument.getElementById("dbg-toolbar");
   toolbar.insertAdjacentHTML(
     "beforeend",
     '<button class="dbg-btn" id="dbg-apply-edits" onclick="SS.dbgEditAndContinue()" disabled>Apply edits</button><button class="dbg-btn" id="dbg-show-timeline" onclick="SS.showDebugTimeline()">Explore ↗</button>',
@@ -758,20 +766,20 @@
       "afterend",
       '<span id="ss-debug-edit-status" aria-live="polite"></span>',
     );
-  const pane = document.getElementById("timeline-pane");
+  const pane = StudioDocument.getElementById("timeline-pane");
   const explorer = document.createElement("section");
   explorer.id = "ss-debug-explorer";
   explorer.hidden = true;
   explorer.innerHTML =
     '<div class="ss-explorer-top"><strong>Execution explorer</strong><span id="ss-debug-position" aria-live="polite"></span><button class="btn-sm" onclick="SS.showDebugCode()">Edit handler</button></div><div class="ss-explorer-controls"><button class="btn-sm" onclick="SS.dbgStep()">Step</button><button class="btn-sm" id="ss-explorer-continue" onclick="SS.dbgContinue()">Continue from here</button><button class="btn-sm" onclick="SS.dbgFork()">Fork here</button><select id="ss-debug-branches" aria-label="Recorded futures" onchange="SS.seekDebug(this.value)"></select><button class="btn-sm" onclick="SS.dbgCommit()">Commit</button><button class="btn-sm" onclick="SS.dbgDiscard()">Discard</button></div><div id="ss-debug-fork-map"></div><input type="range" id="ss-debug-scrubber" min="0" max="0" value="0" step="1" aria-label="Scrub event execution" oninput="SS.scrubDebug(this.value)"><div id="ss-debug-values"></div><div class="ss-explorer-foot">Scrub to inspect · continuing from the past preserves the original future <span id="ss-debug-queue"></span><button class="btn-sm" id="ss-debug-next" onclick="SS.nextDebugEvent()" disabled>Next event</button></div>';
-  pane.insertBefore(explorer, document.getElementById("timeline-list"));
+  pane.insertBefore(explorer, StudioDocument.getElementById("timeline-list"));
   const settings = document.createElement("div");
   settings.className = "ss-event-record-settings";
   settings.innerHTML =
     '<label><input type="checkbox" id="ss-record-events" checked> Record Test events</label><label><input type="checkbox" id="ss-pause-events"> Pause on each event</label>';
   pane.insertBefore(settings, explorer);
   // Pending source edits never get applied merely by inspecting a historical checkpoint.
-  document.addEventListener("keydown", (e) => {
+  StudioDocument.addEventListener("keydown", (e) => {
     if (
       e.key === "Escape" &&
       state.debugState === "paused" &&

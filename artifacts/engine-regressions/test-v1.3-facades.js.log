@@ -40,9 +40,9 @@
 
   Browser bundle — build integrity
     ✓ browser.js builds without error
-    ✓ bundle contains DOM modules
-    ✓ bundle contains SafeJQuery and SafeQ in types
-    ✓ bundle is a valid IIFE
+    ✓ bundle includes working DOM facades
+    ✓ bundle exposes SafeJQuery and SafeQ type names
+    ✓ bundle loads as a standalone browser script
 
 ══════════════════════════════════════════════════
 SafeScript v1.3 — New Facade Tests

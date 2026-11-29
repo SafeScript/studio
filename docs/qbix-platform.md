@@ -27,11 +27,11 @@ Qbix and its plugins provide building blocks for accounts, invitations, real-tim
 
 ## How the connection works
 
-Load Studio in the same document after your Qbix application's normal client bootstrap. The Test-mode adapter detects the tool setup, activation, and lookup APIs, mounts non-custom Qbix tools with their saved options, and includes tools inside reusable nested layouts.
+Load Studio in the same document after your Qbix application's normal client bootstrap. The Test-mode adapter detects the tool setup, activation, and lookup APIs. Native tools require an explicit host allowlist and a host option validator; only those tools can mount, including inside reusable nested layouts. Shared previews receive no native tools or account capabilities. See the [trusted host setup](security.md#connect-trusted-qbix-tools) for a working configuration example.
 
 Returning to Edit or rerendering disposes the mounted instances and restores the editor previews. Custom tools keep their authored composition and can contain live Qbix tool blocks.
 
-The host supplies its existing session, configuration, tool definitions, and backend. Studio does not load app credentials or establish a new authenticated session by itself. Connected tools perform the reads and writes their normal implementations and current user permissions allow.
+The host supplies its existing session, configuration, tool definitions, backend, and any explicitly scoped Users/Streams capabilities. Studio does not load app credentials or establish a new authenticated session by itself. Connected tools perform the reads and writes their normal implementations and current user permissions allow.
 
 ![Edit-mode tool preview and conceptual Qbix-connected Test-mode chat](images/connected-tools.svg)
 
@@ -54,3 +54,5 @@ The tool-mounting adapter is implemented and covered with an API-shaped Qbix stu
 The repository also includes a [Streams × SafeScript integration design](../STREAMS-SAFESCRIPT-INTEGRATION.md). It describes broader integration directions. Treat stream-backed editor saving, automatic collaborative editing, platform pickers, and related design proposals as separate integration work rather than features automatically enabled by the current adapter.
 
 Resources: [Qbix Platform](https://github.com/Qbix/Platform) · [Platform developer guide](https://qbix.com/platform/guide) · [Studio architecture](../SAFE-STUDIO-ARCHITECTURE.md)
+
+Connected publication uses the included [server validation adapter](security.md#validate-publication-on-the-server). The application must wire its own authorization and persistence callbacks into its route.

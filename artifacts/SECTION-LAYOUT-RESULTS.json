@@ -1,0 +1,922 @@
+{
+  "checks": [
+    {
+      "name": "Desktop controls expose inherited widths and all seven mobile arrangements",
+      "ok": true,
+      "detail": {
+        "width": 1118,
+        "scroll": 1118,
+        "display": "grid",
+        "grid": "868.797px 217.188px",
+        "children": [
+          {
+            "width": 868.796875,
+            "top": 16,
+            "left": 16,
+            "display": "block"
+          },
+          {
+            "width": 217.1875,
+            "top": 16,
+            "left": 884.796875,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 1118,
+        "viewport": 1118
+      }
+    },
+    {
+      "name": "Desktop percentage input preserves 80/20 proportions with a gap",
+      "ok": true,
+      "detail": {
+        "width": 1118,
+        "scroll": 1118,
+        "display": "grid",
+        "grid": "856px 214px",
+        "children": [
+          {
+            "width": 856,
+            "top": 16,
+            "left": 16,
+            "display": "block"
+          },
+          {
+            "width": 214,
+            "top": 16,
+            "left": 888,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 1118,
+        "viewport": 1118
+      }
+    },
+    {
+      "name": "Stack is full width on phones and desktop proportions survive returning to desktop",
+      "ok": true,
+      "detail": {
+        "width": 1118,
+        "scroll": 1118,
+        "display": "grid",
+        "grid": "856px 214px",
+        "children": [
+          {
+            "width": 856,
+            "top": 16,
+            "left": 16,
+            "display": "block"
+          },
+          {
+            "width": 214,
+            "top": 16,
+            "left": 888,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 1118,
+        "viewport": 1118
+      }
+    },
+    {
+      "name": "Tablet preview retains desktop columns and phone preview uses the mobile arrangement",
+      "ok": true,
+      "detail": {
+        "tablet": {
+          "width": 1118,
+          "scroll": 1118,
+          "display": "grid",
+          "grid": "856px 214px",
+          "children": [
+            {
+              "width": 856,
+              "top": 16,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 214,
+              "top": 16,
+              "left": 888,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1118,
+          "viewport": 1118
+        },
+        "phone": {
+          "width": 1118,
+          "scroll": 1118,
+          "display": "grid",
+          "grid": "1086px",
+          "children": [
+            {
+              "width": 1086,
+              "top": 16,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 1086,
+              "top": 120.9375,
+              "left": 16,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1118,
+          "viewport": 1118
+        }
+      }
+    },
+    {
+      "name": "Keep desktop proportions retains 80/20 at 320, 360, 390 and 430px",
+      "ok": true,
+      "detail": [
+        {
+          "width": 270,
+          "scroll": 270,
+          "display": "grid",
+          "grid": "177.594px 44.4062px",
+          "children": [
+            {
+              "width": 177.59375,
+              "top": 99,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 44.40625,
+              "top": 99,
+              "left": 209.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 270,
+          "viewport": 270
+        },
+        {
+          "width": 310,
+          "scroll": 310,
+          "display": "grid",
+          "grid": "209.594px 52.3906px",
+          "children": [
+            {
+              "width": 209.59375,
+              "top": 77,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 52.390625,
+              "top": 77,
+              "left": 241.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 310,
+          "viewport": 310
+        },
+        {
+          "width": 340,
+          "scroll": 340,
+          "display": "grid",
+          "grid": "233.594px 58.4062px",
+          "children": [
+            {
+              "width": 233.59375,
+              "top": 77,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 58.40625,
+              "top": 77,
+              "left": 265.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 340,
+          "viewport": 340
+        },
+        {
+          "width": 380,
+          "scroll": 380,
+          "display": "grid",
+          "grid": "265.594px 66.4062px",
+          "children": [
+            {
+              "width": 265.59375,
+              "top": 69,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 66.40625,
+              "top": 69,
+              "left": 297.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 380,
+          "viewport": 380
+        }
+      ]
+    },
+    {
+      "name": "Phone Properties has accessible 44px controls with no horizontal overflow",
+      "ok": true,
+      "detail": [
+        {
+          "width": 293,
+          "scroll": 293,
+          "controls": [
+            {
+              "height": 44,
+              "left": 26,
+              "right": 295
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 295
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 295
+            },
+            {
+              "height": 50,
+              "left": 26,
+              "right": 155.5
+            },
+            {
+              "height": 50,
+              "left": 163.5,
+              "right": 295
+            }
+          ],
+          "viewport": 320
+        },
+        {
+          "width": 333,
+          "scroll": 333,
+          "controls": [
+            {
+              "height": 44,
+              "left": 26,
+              "right": 335
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 335
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 335
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 175.5
+            },
+            {
+              "height": 44,
+              "left": 183.5,
+              "right": 335
+            }
+          ],
+          "viewport": 360
+        },
+        {
+          "width": 363,
+          "scroll": 363,
+          "controls": [
+            {
+              "height": 44,
+              "left": 26,
+              "right": 365
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 365
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 365
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 190.5
+            },
+            {
+              "height": 44,
+              "left": 198.5,
+              "right": 365
+            }
+          ],
+          "viewport": 390
+        },
+        {
+          "width": 403,
+          "scroll": 403,
+          "controls": [
+            {
+              "height": 44,
+              "left": 26,
+              "right": 405
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 405
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 405
+            },
+            {
+              "height": 44,
+              "left": 26,
+              "right": 210.5
+            },
+            {
+              "height": 44,
+              "left": 218.5,
+              "right": 405
+            }
+          ],
+          "viewport": 430
+        }
+      ]
+    },
+    {
+      "name": "Wrap responds to available space and the minimum width can be changed on a phone",
+      "ok": true,
+      "detail": {
+        "width": 340,
+        "scroll": 340,
+        "display": "flex",
+        "grid": "80fr 20fr",
+        "children": [
+          {
+            "width": 172,
+            "top": 77,
+            "left": 16,
+            "display": "block"
+          },
+          {
+            "width": 120,
+            "top": 77,
+            "left": 204,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 340,
+        "viewport": 340
+      }
+    },
+    {
+      "name": "Horizontal scrolling preserves the authored grid and contains overflow",
+      "ok": true,
+      "detail": {
+        "width": 340,
+        "scroll": 948,
+        "display": "grid",
+        "grid": "720px 180px",
+        "children": [
+          {
+            "width": 720,
+            "top": 77,
+            "left": 16,
+            "display": "block"
+          },
+          {
+            "width": 180,
+            "top": 77,
+            "left": 752,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 340,
+        "viewport": 340
+      }
+    },
+    {
+      "name": "Responsive settings persist through save, reload and project JSON",
+      "ok": true,
+      "detail": {
+        "mode": "scroll",
+        "width": 900
+      }
+    },
+    {
+      "name": "Use layout defaults resets overrides without changing blocks",
+      "ok": true,
+      "detail": "stack"
+    },
+    {
+      "name": "Tables retain native table rows and columns with a focusable horizontal scroll region",
+      "ok": true,
+      "detail": {
+        "display": "table",
+        "rows": 2,
+        "columns": 6,
+        "region": {
+          "role": "region",
+          "tab": 0,
+          "width": 292,
+          "scroll": 900
+        }
+      }
+    },
+    {
+      "name": "Nested layouts inherit their own mobile setting without widening the page",
+      "ok": true,
+      "detail": {
+        "width": 292,
+        "scroll": 292,
+        "display": "grid",
+        "grid": "195.188px 48.7969px",
+        "children": [
+          {
+            "width": 195.1875,
+            "top": 1623.96875,
+            "left": 40,
+            "display": "block"
+          },
+          {
+            "width": 48.796875,
+            "top": 1623.96875,
+            "left": 251.1875,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 340,
+        "viewport": 340
+      }
+    },
+    {
+      "name": "Nested section settings can be managed through the phone Properties sheet",
+      "ok": true,
+      "detail": {
+        "mode": "desktop",
+        "min": 200
+      }
+    },
+    {
+      "name": "Tabs affect phone presentation only and desktop shows every column",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Nested tabs can be switched independently",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Carousel is scoped to mobile and restores the desktop grid",
+      "ok": true,
+      "detail": {
+        "width": 1118,
+        "scroll": 1118,
+        "display": "grid",
+        "grid": "856px 214px",
+        "children": [
+          {
+            "width": 856,
+            "top": 16,
+            "left": 16,
+            "display": "block"
+          },
+          {
+            "width": 214,
+            "top": 16,
+            "left": 888,
+            "display": "block"
+          }
+        ],
+        "documentWidth": 1118,
+        "viewport": 1118
+      }
+    },
+    {
+      "name": "Invalid imported layout values cannot become CSS or attributes",
+      "ok": true,
+      "detail": {
+        "desktopColumns": "",
+        "mobileLayout": "",
+        "mobileMinColumnWidth": 180,
+        "mobileScrollWidth": 2400
+      }
+    },
+    {
+      "name": "Exported stack, wrap, keep and scroll match the phone canvas",
+      "ok": true,
+      "detail": [
+        {
+          "width": 390,
+          "scroll": 390,
+          "display": "grid",
+          "grid": "358px",
+          "children": [
+            {
+              "width": 358,
+              "top": 16,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 358,
+              "top": 109,
+              "left": 16,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 390,
+          "viewport": 390
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "display": "flex",
+          "grid": "4fr 1fr",
+          "children": [
+            {
+              "width": 358,
+              "top": 218,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 358,
+              "top": 311,
+              "left": 16,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 390,
+          "viewport": 390
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "display": "grid",
+          "grid": "273.594px 68.4062px",
+          "children": [
+            {
+              "width": 273.59375,
+              "top": 420,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 68.40625,
+              "top": 420,
+              "left": 305.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 390,
+          "viewport": 390
+        },
+        {
+          "width": 390,
+          "scroll": 948,
+          "display": "grid",
+          "grid": "720px 180px",
+          "children": [
+            {
+              "width": 720,
+              "top": 661,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 180,
+              "top": 661,
+              "left": 752,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 390,
+          "viewport": 390
+        }
+      ]
+    },
+    {
+      "name": "Exported tables and nested layouts retain their structures",
+      "ok": true,
+      "detail": {
+        "table": {
+          "rows": 2,
+          "cols": 6,
+          "region": "region",
+          "scroll": 900,
+          "width": 358
+        },
+        "nested": {
+          "width": 358,
+          "scroll": 358,
+          "display": "grid",
+          "grid": "248px 62px",
+          "children": [
+            {
+              "width": 248,
+              "top": 912,
+              "left": 32,
+              "display": "block"
+            },
+            {
+              "width": 62,
+              "top": 912,
+              "left": 296,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 390,
+          "viewport": 390
+        }
+      }
+    },
+    {
+      "name": "Exported mobile arrangements leave desktop widths intact",
+      "ok": true,
+      "detail": [
+        {
+          "width": 768,
+          "scroll": 768,
+          "display": "grid",
+          "grid": "576px 144px",
+          "children": [
+            {
+              "width": 576,
+              "top": 16,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 144,
+              "top": 16,
+              "left": 608,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 768,
+          "viewport": 768
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "display": "grid",
+          "grid": "576px 144px",
+          "children": [
+            {
+              "width": 576,
+              "top": 169,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 144,
+              "top": 169,
+              "left": 608,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 768,
+          "viewport": 768
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "display": "grid",
+          "grid": "576px 144px",
+          "children": [
+            {
+              "width": 576,
+              "top": 322,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 144,
+              "top": 322,
+              "left": 608,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 768,
+          "viewport": 768
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "display": "grid",
+          "grid": "576px 144px",
+          "children": [
+            {
+              "width": 576,
+              "top": 475,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 144,
+              "top": 475,
+              "left": 608,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 768,
+          "viewport": 768
+        },
+        {
+          "width": 1024,
+          "scroll": 1024,
+          "display": "grid",
+          "grid": "780.797px 195.188px",
+          "children": [
+            {
+              "width": 780.796875,
+              "top": 16,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 195.1875,
+              "top": 16,
+              "left": 812.796875,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1024,
+          "viewport": 1024
+        },
+        {
+          "width": 1024,
+          "scroll": 1024,
+          "display": "grid",
+          "grid": "780.797px 195.188px",
+          "children": [
+            {
+              "width": 780.796875,
+              "top": 125,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 195.1875,
+              "top": 125,
+              "left": 812.796875,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1024,
+          "viewport": 1024
+        },
+        {
+          "width": 1024,
+          "scroll": 1024,
+          "display": "grid",
+          "grid": "780.797px 195.188px",
+          "children": [
+            {
+              "width": 780.796875,
+              "top": 234,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 195.1875,
+              "top": 234,
+              "left": 812.796875,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1024,
+          "viewport": 1024
+        },
+        {
+          "width": 1024,
+          "scroll": 1024,
+          "display": "grid",
+          "grid": "780.797px 195.188px",
+          "children": [
+            {
+              "width": 780.796875,
+              "top": 343,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 195.1875,
+              "top": 343,
+              "left": 812.796875,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1024,
+          "viewport": 1024
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "display": "grid",
+          "grid": "1113.59px 278.391px",
+          "children": [
+            {
+              "width": 1113.59375,
+              "top": 16,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 278.390625,
+              "top": 16,
+              "left": 1145.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1440,
+          "viewport": 1440
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "display": "grid",
+          "grid": "1113.59px 278.391px",
+          "children": [
+            {
+              "width": 1113.59375,
+              "top": 125,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 278.390625,
+              "top": 125,
+              "left": 1145.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1440,
+          "viewport": 1440
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "display": "grid",
+          "grid": "1113.59px 278.391px",
+          "children": [
+            {
+              "width": 1113.59375,
+              "top": 234,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 278.390625,
+              "top": 234,
+              "left": 1145.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1440,
+          "viewport": 1440
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "display": "grid",
+          "grid": "1113.59px 278.391px",
+          "children": [
+            {
+              "width": 1113.59375,
+              "top": 343,
+              "left": 16,
+              "display": "block"
+            },
+            {
+              "width": 278.390625,
+              "top": 343,
+              "left": 1145.59375,
+              "display": "block"
+            }
+          ],
+          "documentWidth": 1440,
+          "viewport": 1440
+        }
+      ]
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "pageErrors": []
+}

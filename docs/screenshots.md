@@ -7,9 +7,23 @@ Explore the editor on desktop and mobile. The PNGs below are actual browser capt
 ## Contents
 
 - [Authoring](#authoring)
+- [First page](#first-page)
 - [Debugging](#debugging)
 - [UX walkthroughs](#ux-walkthroughs)
 - [Illustrations](#illustrations)
+
+## First page
+
+The current starter guides a new user from an empty canvas to a working page. These captures include the mobile title row and the actual three-step guide.
+
+| State | Capture |
+| --- | --- |
+| Start on a phone | [View](../quick-start-screenshots/01-start-mobile.png) |
+| Choose a starting point | [Phone](../quick-start-screenshots/02-choose-mobile.png) · [Desktop](../quick-start-screenshots/05-choose-desktop.png) |
+| First editable page | [Phone](../quick-start-screenshots/03-first-page-mobile.png) · [Desktop](../quick-start-screenshots/06-first-page-desktop.png) |
+| Test the working button | [View](../quick-start-screenshots/04-test-mobile.png) |
+
+[Follow the first-page guide →](getting-started.md)
 
 ## Authoring
 

@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "name": "A phone starts from a visible Create in a minute action",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "The starter sheet fits 320–430px viewports and uses large touch targets",
+      "ok": true,
+      "detail": [
+        320,
+        360,
+        390,
+        430
+      ]
+    },
+    {
+      "name": "Two taps create a named, editable page without an account",
+      "ok": true,
+      "detail": {
+        "title": "My first mobile site",
+        "sections": 2,
+        "guide": true,
+        "saved": true,
+        "selectedTitle": "📄 My first mobile site"
+      }
+    },
+    {
+      "name": "The mobile title gets its own full-width row",
+      "ok": true,
+      "detail": {
+        "title": {
+          "x": 8,
+          "y": 48.5,
+          "width": 374,
+          "height": 40,
+          "top": 48.5,
+          "right": 382,
+          "bottom": 88.5,
+          "left": 8
+        },
+        "project": {
+          "x": 54,
+          "y": 4.5,
+          "width": 328,
+          "height": 40,
+          "top": 4.5,
+          "right": 382,
+          "bottom": 44.5,
+          "left": 54
+        },
+        "tools": {
+          "x": 8,
+          "y": 92.5,
+          "width": 374,
+          "height": 42,
+          "top": 92.5,
+          "right": 382,
+          "bottom": 134.5,
+          "left": 8
+        },
+        "width": 390
+      }
+    },
+    {
+      "name": "Edit headline focuses actual canvas text",
+      "ok": true,
+      "detail": "Built on my phone"
+    },
+    {
+      "name": "Try the page runs its real SafeScript button",
+      "ok": true,
+      "detail": "Hello! Your page is working ✓"
+    },
+    {
+      "name": "A mobile project download includes the edited content and handlers",
+      "ok": true,
+      "detail": {
+        "filename": "my-project.safestudio",
+        "pages": 1
+      }
+    },
+    {
+      "name": "Creating another starter preserves the existing page",
+      "ok": true,
+      "detail": {
+        "title": "My business",
+        "pages": [
+          "My first mobile site",
+          "My business"
+        ]
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "pageErrors": []
+}

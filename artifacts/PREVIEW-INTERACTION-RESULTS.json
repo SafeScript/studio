@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "name": "Block drag reorders across iframe coordinates and preserves handler mapping",
+      "ok": true,
+      "detail": {
+        "first": "<p style=\"padding-top:30px;padding-right:30px;padding-bottom:30px;padding-left:30px;\">Second</p>",
+        "keys": [
+          "0:1:onClick"
+        ]
+      }
+    },
+    {
+      "name": "Resize handles translate pointer movement correctly",
+      "ok": true,
+      "detail": {
+        "css": "width:467px;",
+        "width": 467
+      }
+    },
+    {
+      "name": "Mobile content drawer stays inside the script-disabled document",
+      "ok": true,
+      "detail": {
+        "exists": true,
+        "owner": true,
+        "parentLeak": false,
+        "text": "Drawer content📱"
+      }
+    },
+    {
+      "name": "HTML export runs page and reusable-tool handlers only through SafeScript",
+      "ok": true,
+      "detail": {
+        "text": "Export done\nNested done",
+        "errors": []
+      }
+    },
+    {
+      "name": "Export metadata and handler strings cannot terminate trusted scripts",
+      "ok": true,
+      "detail": {
+        "probe": 0,
+        "text": "</script><script>window.__probe=1</script>"
+      }
+    },
+    {
+      "name": "Mobile HTML export preserves drawer interactions and SafeScript handlers",
+      "ok": true,
+      "detail": {
+        "handler": "Ran safely",
+        "drawerRestored": true,
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "Rich-text formatting acts on the canvas selection and survives saving",
+      "ok": true,
+      "detail": "<div class=\"\"><p style=\"padding-top:30px;padding-right:30px;padding-bottom:30px;padding-left:30px;\"><b>First</b></p></div>\n  <div class=\"\"></div><div class=\"\"></div><div class=\"\"></div>"
+    }
+  ],
+  "failures": [],
+  "pageErrors": []
+}

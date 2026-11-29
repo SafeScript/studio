@@ -1,0 +1,71 @@
+{
+  "safestudio": "1.0",
+  "type": "project",
+  "name": "My Project",
+  "pages": [
+    {
+      "id": "page-1",
+      "title": "My first mobile site",
+      "sections": [
+        {
+          "layoutKey": "hero-centered",
+          "customId": "Welcome",
+          "blocks": [
+            {
+              "role": "heading",
+              "tool": "Streams/html",
+              "customId": "Headline",
+              "content": "<div class=\"\"><h1 contenteditable=\"false\" style=\"font-size:clamp(30px, 6vw, 56px);line-height:1.12;margin-top:8px;margin-right:0px;margin-bottom:8px;margin-left:0px;\">Built on my phone</h1></div>\n  <div class=\"\"></div><div class=\"\"></div><div class=\"\"></div>"
+            },
+            {
+              "role": "text",
+              "tool": "Streams/html",
+              "content": "<p contenteditable=\"false\" style=\"font-size:18px;line-height:1.6;max-width:600px;margin-top:12px;margin-right:auto;margin-bottom:12px;margin-left:auto;\">A page can do more than look good. Try the button below, then change how it works.</p>"
+            },
+            {
+              "role": "action",
+              "tool": "Streams/html",
+              "customId": "Action",
+              "content": "<button class=\"starter-action\" style=\"background-image:initial;background-position-x:initial;background-position-y:initial;background-size:initial;background-repeat:initial;background-attachment:initial;background-origin:initial;background-clip:initial;background-color:rgb(79, 70, 229);color:rgb(255, 255, 255);border-top-width:0px;border-right-width:0px;border-bottom-width:0px;border-left-width:0px;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;border-top-color:currentcolor;border-right-color:currentcolor;border-bottom-color:currentcolor;border-left-color:currentcolor;border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-right-radius:12px;border-bottom-left-radius:12px;padding-top:16px;padding-right:24px;padding-bottom:16px;padding-left:24px;font-size:16px;cursor:pointer;\">Say hello →</button>"
+            }
+          ]
+        },
+        {
+          "layoutKey": "text-2col",
+          "customId": "About",
+          "blocks": [
+            {
+              "role": "text",
+              "tool": "Streams/html",
+              "content": "<h2 contenteditable=\"false\">What I am working on</h2><p contenteditable=\"false\">Use this space to share your story. Select this block to change its content, style, and layout.</p>"
+            },
+            {
+              "role": "text",
+              "tool": "Streams/html",
+              "content": "<h2 contenteditable=\"false\">Made to be yours</h2><p contenteditable=\"false\">Add a photo, pick a color palette, or build another section. Your project travels as a small JSON file.</p>"
+            }
+          ]
+        }
+      ],
+      "handlers": {
+        "0:2:onClick": "context.block.querySelector(\"button\").textContent = \"Hello! Your page is working ✓\";"
+      },
+      "classStyles": {},
+      "seo": {
+        "description": "",
+        "keywords": "",
+        "author": "",
+        "ogImage": "",
+        "twitterCard": "summary_large_image"
+      },
+      "theme": {
+        "palette": "indigo",
+        "bg": "dark",
+        "font": "Inter"
+      },
+      "fonts": [],
+      "assets": []
+    }
+  ],
+  "tools": []
+}
