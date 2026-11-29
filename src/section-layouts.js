@@ -76,7 +76,14 @@ function tracks(grid, width) {
 }
 function attributes(sec, layout) {
   const s = settings(sec, layout);
-  return ' data-mobile-arrangement="' + s.mode + '"';
+  return ' data-mobile-arrangement="' + s.mode + '"' + importAttributes(sec);
+}
+function importAttributes(sec) {
+  const devices = Array.isArray(sec.importDevices) ? sec.importDevices.filter(d => ['desktop','tablet','mobile'].includes(d)) : [];
+  return devices.length ? ' data-import-devices="' + devices.join(' ') + '"' : '';
+}
+function importRules(prefix, device) {
+  return prefix + '[data-import-devices]:not([data-import-devices~="' + device + '"]){display:none!important}';
 }
 function style(sec, layout) {
   const s = settings(sec, layout),
@@ -109,6 +116,13 @@ ${prefix}.ss-mobile-tabs{display:flex}${prefix}.ss-carousel-dots{display:flex}
 `;
 }
 const css = `
+${importRules('#cv-wrap.dev-desktop ', 'desktop')}
+${importRules('#cv-wrap.dev-tablet ', 'tablet')}
+${importRules('#cv-wrap.dev-mobile ', 'mobile')}
+@media(min-width:1024px){${importRules('#ss-export-root ', 'desktop')}}
+@media(min-width:768px) and (max-width:1023px){${importRules('#ss-export-root ', 'tablet')}}
+@media(max-width:767px){${importRules('#ss-export-root ', 'mobile')}}
+
 .ss-layout-controls{min-width:0;margin:14px 0;padding:12px;border:1px solid var(--theme-border);border-radius:10px}
 .ss-layout-controls legend{font-size:12px;font-weight:600;color:var(--theme-brand);padding:0 5px}
 .ss-layout-controls label{display:block;font-size:12px;margin:10px 0 6px;color:var(--theme-fg)}
@@ -204,6 +218,7 @@ module.exports = {
   columns,
   settings,
   attributes,
+  importAttributes,
   style,
   childStyle,
   css,

@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "Capture CLI rejects private destinations by default",
+      "ok": true
+    },
+    {
+      "name": "Real browser requests use separate desktop, tablet and phone identities",
+      "ok": true,
+      "detail": [
+        {
+          "device": "desktop",
+          "width": 1440
+        },
+        {
+          "device": "tablet",
+          "width": 820
+        },
+        {
+          "device": "mobile",
+          "width": 390
+        }
+      ]
+    },
+    {
+      "name": "Captured computed styles reproduce external CSS despite sandboxed local analysis",
+      "ok": true,
+      "detail": [
+        "4.0000fr 1.0000fr",
+        "2.0000fr 1.0000fr",
+        "1fr"
+      ]
+    },
+    {
+      "name": "Capture bundle file upload reaches review without changing the page",
+      "ok": true
+    }
+  ],
+  "passed": 4,
+  "failed": 0
+}

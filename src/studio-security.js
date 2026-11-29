@@ -167,7 +167,8 @@ function model(value) {
   function walk(v) {
     if (!v || typeof v !== "object") return;
     for (const k of Object.keys(v)) {
-      if (k === "desktopColumns") v[k] = sectionLayouts.columns(v[k]);
+      if (k === "importDevices") v[k] = Array.isArray(v[k]) ? [...new Set(v[k].filter(d => ["desktop","tablet","mobile"].includes(d)))] : [];
+      else if (k === "desktopColumns") v[k] = sectionLayouts.columns(v[k]);
       else if (k === "mobileMinColumnWidth")
         v[k] = sectionLayouts.number(v[k], 180, 120, 1200);
       else if (k === "mobileScrollWidth")
@@ -347,6 +348,7 @@ module.exports.configureHost = (options) => {
   const previousHost = host;
   const previousOrigins = module.exports.resourceOrigins().join(" ");
   host = Object.freeze({
+    captureImport: typeof options.captureImport === "function" ? options.captureImport : null,
     publish: typeof options.publish === "function" ? options.publish : null,
     capabilities: Object.freeze(
       Object.assign(Object.create(null), options.capabilities || {}),
@@ -655,3 +657,16 @@ module.exports.previewResourceURL = (value) =>
   resourceAllowed(value)
     ? url(value)
     : "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+
+// This editor-only adapter is never included in untrusted handler capabilities.
+module.exports.importer = require('./intelligent-import')(module.exports);
+module.exports.hasImportCapture = () => !!(host && host.captureImport);
+module.exports.captureImport = async (url, signal) => {
+  if (!host || !host.captureImport) throw new Error('No capture service is connected. Upload captures or paste HTML instead.');
+  const source = module.exports.importer.sourceURL(url);
+  if (!source) throw new Error('Enter the original page URL first.');
+  const result = await host.captureImport({url: source, devices: module.exports.importer.devices.map(d => ({...d})), signal});
+  if (signal && signal.aborted) throw new Error('Import cancelled.');
+  if (!result || !Array.isArray(result.captures)) throw new Error('Capture service must return a captures array.');
+  return result;
+};

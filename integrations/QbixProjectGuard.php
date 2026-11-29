@@ -112,6 +112,7 @@ class SafeStudio_ProjectGuard
                 elseif ($key==='tool' && is_string($child) && !in_array($child,$allowedTools,true)) self::reject('tool not allowed');
                 elseif ($key==='customId' && !preg_match('/^[A-Za-z0-9]*$/',(string)$child)) self::reject('invalid element ID');
                 elseif ($key==='mobileLayout') { if (!is_string($child) || !in_array($child,array('','stack','wrap','desktop','scroll','accordion','tabs','carousel'),true)) self::reject('invalid mobile arrangement'); }
+                elseif ($key==='importDevices') { if (!is_array($child) || count($child)>3) self::reject('invalid import devices'); foreach ($child as $device) if (!in_array($device,array('desktop','tablet','mobile'),true)) self::reject('invalid import device'); $child=array_values(array_unique($child)); }
                 elseif ($key==='desktopColumns') {
                     if (!is_string($child) || strlen($child)>200) self::reject('invalid desktop columns');
                     $tokens=preg_split('/\s+/',trim($child));

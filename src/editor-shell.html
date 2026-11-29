@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-<head>
+<head><script>/* SERVER_CONTEXT */
+var StudioHostStorage = (function(){
+ const scope=window.__STUDIO_SCOPE__;
+ if(scope != null && typeof scope !== 'string') throw new TypeError('Studio server scope must be a string.');
+ const key=k=>scope?'ss-server:'+scope+':'+k:k;
+ return Object.freeze({getItem:k=>window.localStorage.getItem(key(k)),setItem:(k,v)=>window.localStorage.setItem(key(k),v),removeItem:k=>window.localStorage.removeItem(key(k))});
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Safe Studio</title>
@@ -1913,18 +1920,12 @@ body.preview-mode #tab-bar{display:none!important}
   <div class="modal-backdrop"></div>
   <div class="modal-box" style="max-width:600px">
     <div class="modal-hd">
-      <h3>🌐 Clone a Website</h3>
+      <h3>Import a website</h3>
       <div style="flex:1"></div>
       <button class="btn-icon" onclick="SS.closeCloneModal()">✕</button>
     </div>
     <div class="modal-body" id="clone-body" style="padding:16px">
-      <p style="font-size:12px;color:var(--theme-fg-2);margin-bottom:12px">Paste HTML source of any webpage to recreate it as an editable Safe Studio page. On any site, right-click → View Page Source, select all, copy, and paste below.</p>
-      <textarea id="clone-html" style="width:100%;height:200px;font-family:var(--theme-font-mono);font-size:11px;padding:10px;border:1px solid var(--theme-border);border-radius:var(--radius);background:var(--theme-bg-3);color:var(--theme-fg);resize:vertical" placeholder="Paste HTML source here…"></textarea>
-      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
-        <button class="btn-primary" style="flex:1" onclick="SS.cloneFromHTML()">🌐 Clone Site</button>
-        <label style="font-size:11px;color:var(--theme-fg-3);display:flex;align-items:center;gap:4px"><input type="checkbox" id="clone-theme" checked> Apply theme</label>
-      </div>
-      <div id="clone-status" style="margin-top:8px;font-size:11px;color:var(--theme-fg-3)"></div>
+      <div id="intelligent-import-controls"></div>
     </div>
   </div>
 </div>
@@ -4206,7 +4207,7 @@ function renderSection(sec, si) {
   return `<div class="ss-section${isSel?' selected':''}${secClasses?' '+secClasses:''}${mobileCarousel}"
     id="sec-${si}"
     data-ss-id="${secCustomId}"
-    data-si="${si}"${mobileLayoutAttr}${mobileBpAttr}
+    data-si="${si}"${StudioSecurity.sectionLayouts.importAttributes(sec)}${mobileLayoutAttr}${mobileBpAttr}
     onclick="SS.onSectionClick(event,${si})">
   <div class="ss-section-hd">
     <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
@@ -4384,7 +4385,7 @@ function renderProps() {
   var saveStatus = StudioDocument.getElementById('ss-save-state');
   if (saveStatus && state._lastSaveError) saveStatus.textContent = 'Save failed';
   var recoverButton = StudioDocument.getElementById('ss-recover-btn');
-  try { if (recoverButton) recoverButton.style.display = localStorage.getItem('ss-recovery') ? '' : 'none'; } catch (e) {}
+  try { if (recoverButton) recoverButton.style.display = StudioHostStorage.getItem('ss-recovery') ? '' : 'none'; } catch (e) {}
   if (state.inspectorTab === 'outline') { renderOutlinePanel(pc); return; }
   if (state.inspectorTab === 'assets') { renderAssetsPanel(pc); return; }
   if (state.inspectorTab === 'add') { renderAddPanel(pc); return; }
@@ -4601,7 +4602,7 @@ function renderProps() {
         </div>
         <div class="prop-row" style="flex-direction:column;align-items:stretch;gap:5px">
           <label class="prop-label">Layout inside this block</label>
-          <button class="btn-secondary" onclick="SS.createNestedLayout(${si},${bi})">${getCustomTools().some(t => t.id === block.tool) ? 'Edit component contents' : 'Build layout inside'}</button>
+          <button class="btn-secondary" style="min-height:44px" onclick="SS.createNestedLayout(${si},${bi})">${getCustomTools().some(t => t.id === block.tool && isNestedLayoutTool(t)) ? 'Edit layout contents' : getCustomTools().some(t => t.id === block.tool) ? 'Edit component contents' : 'Build layout inside'}</button>
           <span style="font-size:10px;color:var(--theme-fg-3)">Add sections and content inside this block, or reuse them on another page.</span>
         </div>
         <div class="prop-row">
@@ -4769,6 +4770,7 @@ function onSectionClick(event, si) {
 }
 
 function selectSection(si) {
+  if (state.page.sections[si]?.importDevices?.length && !state.page.sections[si].importDevices.includes(state.device)) setDevice(state.page.sections[si].importDevices[0]);
   if (state.editing) stopEdit();
   state.sel = { kind:'section', si };
   renderCanvas();
@@ -4777,6 +4779,7 @@ function selectSection(si) {
 }
 
 function selectBlock(si, bi) {
+  if (state.page.sections[si]?.importDevices?.length && !state.page.sections[si].importDevices.includes(state.device)) setDevice(state.page.sections[si].importDevices[0]);
   if (state.editing && (state.editing.si !== si || state.editing.bi !== bi)) stopEdit();
   state.sel = { kind:'block', si, bi };
   if (state.tab !== 'blocks') { state.tab = 'blocks'; }
@@ -6933,7 +6936,7 @@ function onSectionLabelBlur(si, el) {
 function renderSectionLayoutControls(sec, si, layout) {
   const s = StudioSecurity.sectionLayouts.settings(sec, layout);
   const choices = [['stack','Stack — full-width columns'],['wrap','Wrap when needed'],['desktop','Keep desktop proportions'],['scroll','Scroll horizontally'],['accordion','Accordion'],['tabs','Tabs'],['carousel','Carousel']];
-  return `<fieldset class="ss-layout-controls"><legend>Responsive layout</legend>
+  return `${Array.isArray(sec.importDevices) ? '<fieldset class="ss-layout-controls"><legend>Imported section visibility</legend><p>Identical shared sections update together. Device-specific sections can be edited independently.</p>' + ['desktop','tablet','mobile'].map(device => '<label style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" style="width:20px;min-height:20px" aria-label="Show imported section on ' + device + '" ' + (sec.importDevices.includes(device)?'checked':'') + ' onchange="SS.toggleImportDevice(' + si + ',\'' + device + '\',this.checked)">' + device + '</label>').join('') + '</fieldset>' : ''}<fieldset class="ss-layout-controls"><legend>Responsive layout</legend>
     <label for="ss-desktop-columns">Desktop columns</label>
     <input id="ss-desktop-columns" class="prop-input" value="${escHtml(sec.desktopColumns||'')}" placeholder="${escHtml(layout.grid||'1fr')}" onchange="SS.updateSecProp(${si},'desktopColumns',this.value)" aria-describedby="ss-columns-help">
     <p id="ss-columns-help">Inherit the selected layout, or enter widths such as 4fr 1fr for an 80/20 split.</p>
@@ -9111,7 +9114,7 @@ function exportHTML() {
     const tabsBar = sec.mobileLayout === 'tabs' ? '\n  <div class="ss-mobile-tabs">' +
       sec.blocks.map((b,bi) => '<button class="ss-tab-btn'+(bi===0?' active':'')+'" data-export-tab="'+bi+'">'+(b.mobileTriggerLabel||b.role||'Tab '+(bi+1))+'</button>').join('') +
       '</div>' : '';
-    return `<section id="sec-${si}" data-ss-id="${sec.customId || defaultSectionId(si)}" class="ss-page-section ss-responsive-section ${carouselClass.trim()}"${StudioSecurity.sectionLayouts.attributes(sec,layout)} style="${StudioSecurity.sectionLayouts.style(sec,layout)}display:grid;grid-template-columns:${StudioSecurity.sectionLayouts.settings(sec,layout).grid};gap:${sec.gap||'0'};padding:${sec.padding||layout.padding||'40px 24px'};${layout.align==='center'?'text-align:center;':''}${bgStyle}"${mobileLayoutAttr}>${tabsBar}
+    return `<section id="sec-${si}" data-ss-id="${sec.customId || defaultSectionId(si)}" class="ss-page-section ss-responsive-section ${carouselClass.trim()}"${StudioSecurity.sectionLayouts.attributes(sec,layout)} style="${StudioSecurity.sectionLayouts.style(sec,layout)}display:grid;grid-template-columns:${StudioSecurity.sectionLayouts.settings(sec,layout).grid};gap:${sec.gap||'0'};padding:${sec.padding||layout.padding||'40px 24px'};${layout.align==='center'?'text-align:center;':''}${bgStyle}${escHtml(sec.customCSS||'')}"${mobileLayoutAttr}>${tabsBar}
   ${sec.blocks.map((b,bi) => {
     const html = blockInnerHTML(b,si,bi);
     const mobileMode = b.mobileDisplay || '';
@@ -9120,7 +9123,7 @@ function exportHTML() {
     const needsTrigger = mobileMode && mobileMode !== 'inline' && mobileMode !== 'hidden';
     const triggerHTML = needsTrigger ? '<div class="ss-accordion-trigger" data-export-toggle><span class="ss-trigger-label">'+triggerLabel+'</span><span class="ss-trigger-chevron">▾</span></div>' : '';
     const tabHidden = sec.mobileLayout === 'tabs' && bi > 0;
-    return `  <div id="block-${si}-${bi}" data-ss-id="${(sec.customId || defaultSectionId(si)) + '_' + (b.customId || defaultBlockId(bi))}" class="block block-${b.role}"${mobileAttr} data-mobile-tab="${tabHidden?'inactive':'active'}" style="${StudioSecurity.sectionLayouts.childStyle(sec,layout,bi)}">${triggerHTML}<div class="ss-block-body">${html}</div></div>`;
+    return `  <div id="block-${si}-${bi}" data-ss-id="${(sec.customId || defaultSectionId(si)) + '_' + (b.customId || defaultBlockId(bi))}" class="block block-${b.role}"${mobileAttr} data-mobile-tab="${tabHidden?'inactive':'active'}" style="${StudioSecurity.sectionLayouts.childStyle(sec,layout,bi)}${escHtml(b.customCSS||'')}">${triggerHTML}<div class="ss-block-body">${html}</div></div>`;
   }).join('\n  ')}
 </section>`;
   }).join('\n\n');
@@ -9220,11 +9223,11 @@ function save() {
     return;
   }
   try {
-    var oldPage = localStorage.getItem('ss-page');
+    var oldPage = StudioHostStorage.getItem('ss-page');
     if (oldPage && Date.now() - (state._lastCheckpointAt || 0) > 5 * 60 * 1000) {
       try {
-        var oldRecovery = { savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: JSON.parse(oldPage), handlers: StudioSecurity.model(JSON.parse(localStorage.getItem('ss-handlers') || '{}')) };
-        localStorage.setItem('ss-recovery', JSON.stringify(oldRecovery));
+        var oldRecovery = { savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: JSON.parse(oldPage), handlers: StudioSecurity.model(JSON.parse(StudioHostStorage.getItem('ss-handlers') || '{}')) };
+        StudioHostStorage.setItem('ss-recovery', JSON.stringify(oldRecovery));
         state._lastCheckpointAt = Date.now();
       } catch (checkpointError) {}
     }
@@ -9233,11 +9236,11 @@ function save() {
       var tempPage = Object.assign({}, state.page);
       tempPage.sections = state._pageState.sections;
       tempPage.title = state._pageState.title;
-      localStorage.setItem('ss-page', JSON.stringify(tempPage));
-      localStorage.setItem('ss-handlers', JSON.stringify(state._pageState.handlers));
+      StudioHostStorage.setItem('ss-page', JSON.stringify(tempPage));
+      StudioHostStorage.setItem('ss-handlers', JSON.stringify(state._pageState.handlers));
     } else {
-      localStorage.setItem('ss-page', JSON.stringify(state.page));
-      localStorage.setItem('ss-handlers', JSON.stringify(state.handlers));
+      StudioHostStorage.setItem('ss-page', JSON.stringify(state.page));
+      StudioHostStorage.setItem('ss-handlers', JSON.stringify(state.handlers));
     }
     // Save project if it exists
     if (state.project) {
@@ -9251,7 +9254,7 @@ function save() {
         pg.classStyles = state.page.classStyles;
         pg.assets = state.page.assets || [];
       }
-      localStorage.setItem('ss-project', JSON.stringify(state.project));
+      StudioHostStorage.setItem('ss-project', JSON.stringify(state.project));
     }
     state._lastSaveError = null;
     _setSaveState('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'Changes are saved in this browser');
@@ -9273,7 +9276,7 @@ function _setSaveState(text, title) {
 
 function _updateRecoveryButton() {
   try {
-    var available = !!localStorage.getItem('ss-recovery');
+    var available = !!StudioHostStorage.getItem('ss-recovery');
     var button = StudioDocument.getElementById('ss-recover-btn');
     if (button) button.style.display = available ? '' : 'none';
   } catch (e) {}
@@ -9281,7 +9284,7 @@ function _updateRecoveryButton() {
 
 function createRecoveryCheckpoint() {
   try {
-    localStorage.setItem('ss-recovery', JSON.stringify({ savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: state.page, handlers: state.handlers }));
+    StudioHostStorage.setItem('ss-recovery', JSON.stringify({ savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: state.page, handlers: state.handlers }));
     state._lastCheckpointAt = Date.now();
     _updateRecoveryButton();
     renderProps();
@@ -9291,7 +9294,7 @@ function createRecoveryCheckpoint() {
 
 function recoverLastCheckpoint() {
   try {
-    var checkpoint = JSON.parse(localStorage.getItem('ss-recovery') || 'null');
+    var checkpoint = JSON.parse(StudioHostStorage.getItem('ss-recovery') || 'null');
     if (!checkpoint || !checkpoint.page || !Array.isArray(checkpoint.page.sections)) { showToast('No usable recovery point was found.', 'err'); return; }
     if (!confirm('Restore the saved page from ' + new Date(checkpoint.savedAt).toLocaleString() + '? Current edits will be replaced.')) return;
     if (checkpoint.pageId && state.project && Array.isArray(state.project.pages)) {
@@ -9310,8 +9313,8 @@ function recoverLastCheckpoint() {
 
 function load() {
   try {
-    const pg = localStorage.getItem('ss-page');
-    const hd = localStorage.getItem('ss-handlers');
+    const pg = StudioHostStorage.getItem('ss-page');
+    const hd = StudioHostStorage.getItem('ss-handlers');
     if (pg) {
       const data = StudioSecurity.model(JSON.parse(pg));
       Object.assign(state.page, data);
@@ -9323,7 +9326,7 @@ function load() {
     // Load custom tools into BLOCK_TOOLS
     _syncCustomToolsToBT();
     // Load project
-    var proj = localStorage.getItem('ss-project');
+    var proj = StudioHostStorage.getItem('ss-project');
     if (proj) {
       try { state.project = StudioSecurity.model(JSON.parse(proj)); } catch(e2) {}
     }
@@ -9528,77 +9531,7 @@ function closeCloneModal() {
  * Parse pasted HTML source and create a Safe Studio page from it.
  * Runs entirely client-side — no server needed.
  */
-function cloneFromHTML() {
-  var html = StudioDocument.getElementById('clone-html').value.trim();
-  var applyTheme = StudioDocument.getElementById('clone-theme').checked;
-  var statusEl = StudioDocument.getElementById('clone-status');
-  if (!html) { showToast('Paste HTML source first', 'err'); return; }
-
-  statusEl.textContent = 'Analyzing…';
-
-  try {
-    // Parse HTML into a DOM
-    var parser = new DOMParser();
-    var doc = parser.parseFromString(html, 'text/html');
-
-    // Extract theme
-    var theme = _extractTheme(doc);
-
-    // Extract sections
-    var sections = _extractSections(doc);
-
-    if (sections.length === 0) {
-      statusEl.textContent = 'No sections detected. Try pasting the full page source.';
-      return;
-    }
-
-    // Extract page title
-    var title = doc.title || 'Cloned Page';
-
-    // Extract SEO
-    var seo = _extractSEO(doc);
-
-    // Apply to Safe Studio
-    pushUndo('Clone site');
-    state.page.title = title;
-    state.page.sections = sections;
-    state.page.seo = seo;
-
-    if (applyTheme) {
-      if (theme.brand) document.documentElement.style.setProperty('--theme-brand', theme.brand);
-      if (theme.accent2) document.documentElement.style.setProperty('--theme-accent-2', theme.accent2);
-      if (theme.bg) {
-        // Detect light vs dark from background luminance
-        var bgLum = _hexLuminance(theme.bg);
-        var mode = bgLum > 0.5 ? 'light' : 'dark';
-        state.page.theme.bg = mode;
-        document.documentElement.setAttribute('data-theme', mode);
-  StudioCanvas.sync();
-      }
-      // Import fonts if detected
-      if (theme.bodyFont) {
-        var fontName = theme.bodyFont.split(',')[0].replace(/['"]/g, '').trim();
-        if (fontName && fontName !== 'system-ui' && fontName !== 'sans-serif') {
-          var gUrl = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontName) + ':wght@400;500;600;700&display=swap';
-          if (!(state.page.fonts || []).find(function(f) { return f.name === fontName; })) {
-            if (!state.page.fonts) state.page.fonts = [];
-            state.page.fonts.push({ name: fontName, family: theme.bodyFont, url: gUrl });
-          }
-        }
-      }
-    }
-
-    updatePageTitleUI();
-    renderAll();
-    renderProjectTabs();
-    save();
-    closeCloneModal();
-    showToast('Cloned ' + sections.length + ' sections from "' + title + '"', 'ok');
-  } catch (err) {
-    statusEl.textContent = 'Error: ' + err.message;
-    showToast('Clone failed: ' + err.message, 'err');
-  }
-}
+function cloneFromHTML() { return SS.cloneFromHTML(); }
 
 /**
  * Extract theme colors and fonts from parsed HTML document.
@@ -10119,6 +10052,28 @@ async function publishProject() {
   return StudioSecurity.publish(getProjectSnapshot());
 }
 
+function getServerProjectSnapshot() {
+ var p=getProjectSnapshot();
+ p.pages.forEach(function(page){page.sections.forEach(function(sec,si){
+  var layout=LAYOUTS[sec.layoutKey]||{};
+  sec.desktopColumns=StudioSecurity.sectionLayouts.settings(sec,layout).grid;
+  sec.blocks.forEach(function(block,bi){
+   if(block.tool && block.tool!=='html' && block.tool!=='text' && (block.toolOptions || getCustomTools().find(t=>t.id===block.tool))) throw new Error('Native/custom tools require the connected tool adapter. Keep this project as a standalone export.');
+   block.content=blockInnerHTML(block,si,bi);block.tool='html';
+  });
+ });});return p;
+}
+window.getServerProjectSnapshot=getServerProjectSnapshot;
+window.loadServerProject=function(project){
+ var reviewed=validateImportData(project);
+ if(!reviewed.ok || reviewed.type!=='project') throw new Error('Invalid server project: '+reviewed.errors.join('; '));
+ while(state.editingToolId) exitToolEditor();
+ importProject(reviewed.data);renderProjectTabs();state.codeOpen=false;mobTab('canvas');
+ document.getElementById('ide-panels').classList.remove('open');
+ document.querySelectorAll('.ide-tab.active,.ide-panel.active').forEach(el=>el.classList.remove('active'));
+ document.getElementById('code-panel').classList.remove('open','mob-active');
+};
+window.getServerActivePageId=function(){return state.project.pages[state.project.activePageIdx].id;};
 function exportProject() {
   var data = getProjectSnapshot();
   var json = JSON.stringify(data, null, 2);

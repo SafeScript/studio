@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "name": "Three viewport analysis preserves nested layouts, navigation, footer and full content",
+      "ok": true,
+      "detail": {
+        "sections": 5,
+        "nested": 12
+      }
+    },
+    {
+      "name": "Real CSS produces 80/20 desktop, 2/1 tablet and stacked phone native layouts",
+      "ok": true,
+      "detail": [
+        "4.0000fr 1.0000fr",
+        "1.9999fr 1.0000fr",
+        "1fr"
+      ]
+    },
+    {
+      "name": "Device visibility follows media queries without losing either navigation version",
+      "ok": true
+    },
+    {
+      "name": "Server-specific device bodies survive independently and are labelled supplied HTML",
+      "ok": true
+    },
+    {
+      "name": "Host capture adapter gets three viewport requests and explicit cancellation",
+      "ok": true
+    },
+    {
+      "name": "Malformed, oversized, duplicate-device and credential URLs are rejected",
+      "ok": true
+    },
+    {
+      "name": "Untrusted scripts, events and reserved editor hooks are inert and sanitized",
+      "ok": true
+    },
+    {
+      "name": "UI review leaves existing page untouched until explicit replacement",
+      "ok": true
+    },
+    {
+      "name": "Canvas shows only its device sections and outline selection switches device",
+      "ok": true
+    },
+    {
+      "name": "Project round trip retains device variants and nested tool definitions",
+      "ok": true
+    },
+    {
+      "name": "Shared sections merge safely; different source ordering remains independent",
+      "ok": true
+    },
+    {
+      "name": "Picture sources select phone and desktop artwork without network requests",
+      "ok": true
+    },
+    {
+      "name": "Direct text, escaped headings and large paragraphs are preserved",
+      "ok": true
+    },
+    {
+      "name": "Nested layouts open for editing and return to their parent on desktop and phone",
+      "ok": true
+    },
+    {
+      "name": "Imported visibility controls remain editable and cannot hide a section everywhere",
+      "ok": true
+    },
+    {
+      "name": "Standalone HTML export preserves device visibility, nested grids and source section styles",
+      "ok": true
+    },
+    {
+      "name": "Import dialog fits a phone viewport with touch-sized controls",
+      "ok": true
+    },
+    {
+      "name": "Local analysis blocks all source resource requests at the browser boundary",
+      "ok": true
+    },
+    {
+      "name": "No runtime errors during import",
+      "ok": true
+    }
+  ],
+  "passed": 19,
+  "failed": 0
+}

@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "name": "Server draft and recovery storage is namespaced for app/runtime/project/user scopes",
+      "ok": true,
+      "detail": {
+        "a": "Private A",
+        "b": "Private B",
+        "recovery": "Private B",
+        "plain": null
+      }
+    },
+    {
+      "name": "Standalone drafts retain their original storage keys and do not read scoped drafts",
+      "ok": true
+    },
+    {
+      "name": "Scoped removeItem cannot delete another project or the standalone draft",
+      "ok": true
+    },
+    {
+      "name": "Static server snapshots resolve authored columns without changing the live model",
+      "ok": true,
+      "detail": {
+        "active": "server-home",
+        "columns": "4fr 1fr"
+      }
+    },
+    {
+      "name": "Native options and nested custom tools fail closed in the static server adapter",
+      "ok": true
+    },
+    {
+      "name": "Intelligent nested imports keep their standalone export path and are not silently flattened for Server",
+      "ok": true
+    },
+    {
+      "name": "Malformed server projects are rejected before replacing the current draft",
+      "ok": true
+    },
+    {
+      "name": "Server loads unwind nested editing and close desktop/mobile handler panes",
+      "ok": true
+    },
+    {
+      "name": "Phone server project load and static snapshot preserve the selected page",
+      "ok": true
+    },
+    {
+      "name": "Unavailable browser storage leaves the editor usable and reports save failures",
+      "ok": true
+    },
+    {
+      "name": "Combined adapter has no uncaught browser errors",
+      "ok": true
+    }
+  ],
+  "passed": 11,
+  "failed": 0
+}

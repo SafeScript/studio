@@ -54,6 +54,7 @@ const root = path.resolve(__dirname, ".."),
             "security/tool-catalog.json",
             "tests/security/qbix-guard.php",
             "tests/security/vectors.json",
+            "artifacts/IMPORTED-PROJECT-FIXTURE.json",
           ].map((n) => path.join(root, n)),
         )) {
         php.mkdir(path.dirname(file));

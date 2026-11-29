@@ -228,7 +228,7 @@
       "detail": {
         "error": "SafeScript: native operation timed out; worker terminated",
         "pulses": 29,
-        "elapsed": 313.69999999925494,
+        "elapsed": 343.29999999701977,
         "stats": {
           "completed": 0,
           "terminated": 1
@@ -254,7 +254,7 @@
       "ok": true,
       "detail": {
         "error": "SafeScript: native operation timed out; worker terminated",
-        "pulses": 28,
+        "pulses": 24,
         "stats": {
           "completed": 0,
           "terminated": 1

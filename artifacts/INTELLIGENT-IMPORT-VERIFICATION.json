@@ -1,0 +1,109 @@
+{
+  "feature": "Safe Studio v1.1 – Boldly Go: intelligent import and Safe Server adapter",
+  "baseStudioCommit": "732a6322a9a7ef0c93673e11e36b54692d72be13",
+  "safeScriptCommit": "afdd83b130613aaa06ffb47c0d25c67f11f69a99",
+  "verifiedAt": "2026-11-29T02:08:10.184057+00:00",
+  "runtime": "Playwright Chromium with desktop/tablet/phone viewport and user-agent emulation; PHP-WASM with real pinned Qbix embed sanitizer",
+  "passed": 244,
+  "failed": 0,
+  "suites": [
+    {
+      "report": "EXHAUSTIVE-TEST-RESULTS.json",
+      "passed": 41,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/BUNDLE-VERIFICATION.json",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/SECURITY-BOUNDARY-RESULTS.json",
+      "passed": 45,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/FINAL-HARDENING-RESULTS.json",
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/SECTION-LAYOUT-RESULTS.json",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/QUICK-START-RESULTS.json",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/PREVIEW-INTERACTION-RESULTS.json",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/DOM-POLICY-RESULTS.json",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/EXECUTION-EXPLORER-RESULTS.json",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/QBIX-GUARD-RESULTS.json",
+      "passed": 39,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/INTELLIGENT-IMPORT-RESULTS.json",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/IMPORT-CAPTURE-RESULTS.json",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/SERVER-ADAPTER-RESULTS.json",
+      "passed": 11,
+      "failed": 0
+    }
+  ],
+  "engineFilesChanged": [],
+  "overlayExcludes": [
+    ".git",
+    ".gitmodules",
+    "safescript/",
+    "node_modules/",
+    "screenshots"
+  ],
+  "limits": [
+    "Best-effort editable reconstruction, not pixel-perfect arbitrary browser emulation.",
+    "Actual server device responses require uploaded captures, the included developer capture command, or a trusted host capture adapter.",
+    "The host HTTP capture endpoint and its isolated worker are not installed by this overlay.",
+    "Source JavaScript/backend behavior is not imported; unsupported effects and resources require review.",
+    "The unchanged engine legacy compiler/battle failures documented in SECURITY-BASELINE-COMPARISON.json were not addressed or rerun by this Studio change."
+  ],
+  "cleanOverlayVerification": {
+    "fullManifestMatched": true,
+    "gitMetadataPreserved": true,
+    "submoduleMetadataPreserved": true,
+    "rebuiltEditorAndEngineBundlesByteIdentical": true
+  },
+  "requestedTag": "v1.1",
+  "requestedTagAnnotation": "v1.1 – Boldly Go",
+  "tagCreatedByThisTask": false,
+  "serverAdapter": {
+    "suppliedPatchSHA256": "6bc9a21d21e80037ddf352d53d89d795afd581ede73671318b6fb641d227f6e5",
+    "applied": true,
+    "storageAccessLazy": true,
+    "serverLoadsValidatedBeforeMutation": true,
+    "nestedEditorUnwoundBeforeServerLoad": true,
+    "staticOnly": true,
+    "safeServerHTTPOrPHARRetested": false
+  }
+}

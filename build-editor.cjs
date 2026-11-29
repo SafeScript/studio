@@ -95,7 +95,8 @@ const root = __dirname,
         "\n" +
         fs.readFileSync(path.join(root, "src/security-ui.js"), "utf8") +
         "\n" +
-        fs.readFileSync(path.join(root, "src/quick-start.js"), "utf8"),
+        fs.readFileSync(path.join(root, "src/quick-start.js"), "utf8") + "\n" +
+        fs.readFileSync(path.join(root, "src/import-ui.js"), "utf8"),
     );
   // Fail the build if any generated inline script is syntactically invalid.
   const vm = require("vm");

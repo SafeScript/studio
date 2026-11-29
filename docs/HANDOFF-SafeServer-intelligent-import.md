@@ -1,0 +1,17 @@
+# Safe Server handoff: three-device import capture
+
+Studio now reconstructs nested editable sections from three device captures. The overlay includes a browser capture producer, responsive import UI, native section visibility, review/provenance reporting and tests. Wire the existing authenticated branch/route import action to this adapter; do not replace the existing branch ownership, publication or route import workflow.
+
+1. Supply `captureImport` in the host's existing `StudioSecurity.configureHost` call, together with its existing publication, resource and native-tool settings. Reconfiguration replaces those settings.
+2. Receive `{url,devices,signal}`. Authorize the exact source app/branch/routes and apply normal CSRF/session checks. Capture one selected route per request; a multi-page flow should repeat this contract per route and attach the results to the intended project.
+3. For each requested device, create a fresh, isolated browser context with an appropriate User-Agent, viewport and mobile/touch settings. Actually request the page for each device; do not reuse desktop HTML and call it a mobile response.
+4. Render in a dedicated capture worker with enforced network/process isolation, response-size/time/concurrency limits, downloads disabled, no inherited Studio credentials, and route-scoped authentication only where explicitly authorized. Use network-layer controls against private/metadata access and DNS rebinding. Browser request routing alone is insufficient for a public capture service.
+5. Return `{captures:[{device,url,viewport,userAgent,html,computed,...}]}`. `tools/capture-site.cjs` is the reference producer. The browser-captured body has computed key `""`; descendant elements carry `data-import-key` attributes to align rendered computed styles and geometry with DOM nodes after sanitization. Capture CSS fields come from `require('../src/intelligent-import').captureProperties`.
+6. Call/retain the existing review workflow before replacing a current page. Studio's capture button opens the same analysis/review result; imported markup never runs inside the editor.
+7. Keep source scripts, PHP/backend routes and sessions outside the editable import model. Existing native tool grants and approved resource origins remain explicit. Generic external sites may be captured only through an appropriately isolated service or an explicitly invoked local developer command.
+
+See `docs/intelligent-import.md` for the exact envelope, example adapter, limits and unsupported visual features. Do not expose `tools/capture-site.cjs` directly as an unrestricted HTTP endpoint. It is a developer CLI with fresh contexts, basic HTTP request filtering and a total watchdog; the server must supply the worker security boundary and authorization.
+
+Studio's new `section.importDevices` list accepts `desktop`, `tablet`, `mobile`; the updated `integrations/QbixProjectGuard.php` validates it. Sections identical across all captures share one editable composition only when source order agrees. Different versions remain independently editable and render at desktop/tablet/phone breakpoints. Existing standalone export and project serialization retain these fields.
+
+Tests: `npm run test:import` exercises a device-varying local server, rendered JavaScript, external CSS, capture upload, nested editing, visibility, source-order reconciliation and exported pages. The PHP guard suite also validates a complete generated imported project fixture.

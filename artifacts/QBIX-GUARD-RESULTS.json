@@ -240,9 +240,24 @@
       "name": "Unbounded scrolling width",
       "ok": true,
       "detail": true
+    },
+    {
+      "name": "Imported device visibility survives server validation",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Invalid imported device visibility is rejected",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "Complete intelligently imported project passes publication validation",
+      "ok": true,
+      "detail": true
     }
   ],
-  "passed": 36,
+  "passed": 39,
   "failed": 0,
   "referenceCommit": "f782c0ef12031e27e2283001188d50f1ebba1079",
   "runtime": "PHP-WASM 8.3.36"

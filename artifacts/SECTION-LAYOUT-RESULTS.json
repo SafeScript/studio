@@ -56,26 +56,26 @@
       "name": "Stack is full width on phones and desktop proportions survive returning to desktop",
       "ok": true,
       "detail": {
-        "width": 1118,
-        "scroll": 1118,
+        "width": 974,
+        "scroll": 974,
         "display": "grid",
-        "grid": "856px 214px",
+        "grid": "740.797px 185.203px",
         "children": [
           {
-            "width": 856,
+            "width": 740.796875,
             "top": 16,
             "left": 16,
             "display": "block"
           },
           {
-            "width": 214,
+            "width": 185.203125,
             "top": 16,
-            "left": 888,
+            "left": 772.796875,
             "display": "block"
           }
         ],
-        "documentWidth": 1118,
-        "viewport": 1118
+        "documentWidth": 974,
+        "viewport": 974
       }
     },
     {
@@ -83,48 +83,48 @@
       "ok": true,
       "detail": {
         "tablet": {
-          "width": 1118,
-          "scroll": 1118,
+          "width": 1064,
+          "scroll": 1064,
           "display": "grid",
-          "grid": "856px 214px",
+          "grid": "812.797px 203.188px",
           "children": [
             {
-              "width": 856,
+              "width": 812.796875,
               "top": 16,
               "left": 16,
               "display": "block"
             },
             {
-              "width": 214,
+              "width": 203.1875,
               "top": 16,
-              "left": 888,
+              "left": 844.796875,
               "display": "block"
             }
           ],
-          "documentWidth": 1118,
-          "viewport": 1118
+          "documentWidth": 1064,
+          "viewport": 1064
         },
         "phone": {
-          "width": 1118,
-          "scroll": 1118,
+          "width": 1064,
+          "scroll": 1064,
           "display": "grid",
-          "grid": "1086px",
+          "grid": "1032px",
           "children": [
             {
-              "width": 1086,
+              "width": 1032,
               "top": 16,
               "left": 16,
               "display": "block"
             },
             {
-              "width": 1086,
+              "width": 1032,
               "top": 120.9375,
               "left": 16,
               "display": "block"
             }
           ],
-          "documentWidth": 1118,
-          "viewport": 1118
+          "documentWidth": 1064,
+          "viewport": 1064
         }
       }
     },

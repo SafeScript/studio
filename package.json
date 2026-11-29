@@ -14,7 +14,10 @@
     "test:build": "node tests/test-build.cjs",
     "test:hardening": "node tests/test-final-hardening.cjs",
     "test:quick-start": "node tests/test-quick-start.cjs",
-    "test:layouts": "node tests/test-section-layouts.cjs"
+    "test:layouts": "node tests/test-section-layouts.cjs",
+    "test:import": "node tests/test-intelligent-import.cjs && node tests/test-import-capture.cjs",
+    "capture:import": "node tools/capture-site.cjs",
+    "test:server-adapter": "node tests/test-server-adapter.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

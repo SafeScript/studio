@@ -21,6 +21,7 @@ The editor runs from a **self-contained HTML file**. **No server, account, or de
 - [Explore what could happen](#explore-what-could-happen)
 - [Connect a living application](#connect-a-living-application)
 - [See it in action](#see-it-in-action)
+- [Import an existing website](#import-an-existing-website)
 - [Content security](#content-security)
 - [Go deeper](#go-deeper)
 
@@ -99,6 +100,12 @@ Connect Safe Studio to **[Qbix Platform](https://github.com/Qbix/Platform)** to 
 
 **[Browse desktop and mobile screenshots, debugging captures, and SVG illustrations →](docs/screenshots.md)**
 
+## Import an existing website
+
+Import rendered desktop, tablet and phone captures into editable nested layouts. Safe Studio shares identical sections and keeps device-specific content and layouts separately editable. Review the reconstruction before replacing a page.
+
+**[Website import, device captures and host integration →](docs/intelligent-import.md)**
+
 ## Content security
 
 Imported content is sanitized before rendering. The canvas runs in a script-disabled sandbox; page behavior uses scoped SafeScript handlers. External resources require editor or host grants, and native Qbix tools require an explicit host allowlist and validated options.
@@ -107,6 +114,8 @@ Imported content is sanitized before rendering. The canvas runs in a script-disa
 
 ## Go deeper
 
+- [Safe Server adapter and scoped browser drafts](docs/SAFE-SERVER-ADAPTER.md)
+- [v1.1 – Boldly Go release notes](RELEASE-v1.1.md)
 - [Build from source and run checks](docs/development.md)
 - [Architecture and feature reference](SAFE-STUDIO-ARCHITECTURE.md)
 - [Instructions for LLMs and bots](LLM.md)

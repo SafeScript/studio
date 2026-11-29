@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-<head>
+<head><script>/* SERVER_CONTEXT */
+var StudioHostStorage = (function(){
+ const scope=window.__STUDIO_SCOPE__;
+ if(scope != null && typeof scope !== 'string') throw new TypeError('Studio server scope must be a string.');
+ const key=k=>scope?'ss-server:'+scope+':'+k:k;
+ return Object.freeze({getItem:k=>window.localStorage.getItem(key(k)),setItem:(k,v)=>window.localStorage.setItem(key(k),v),removeItem:k=>window.localStorage.removeItem(key(k))});
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Safe Studio</title>
@@ -1985,6 +1992,13 @@ body.ss-debug-active.preview-mode #code-panel {
 }
 </style>
 <style>
+#cv-wrap.dev-desktop [data-import-devices]:not([data-import-devices~="desktop"]){display:none!important}
+#cv-wrap.dev-tablet [data-import-devices]:not([data-import-devices~="tablet"]){display:none!important}
+#cv-wrap.dev-mobile [data-import-devices]:not([data-import-devices~="mobile"]){display:none!important}
+@media(min-width:1024px){#ss-export-root [data-import-devices]:not([data-import-devices~="desktop"]){display:none!important}}
+@media(min-width:768px) and (max-width:1023px){#ss-export-root [data-import-devices]:not([data-import-devices~="tablet"]){display:none!important}}
+@media(max-width:767px){#ss-export-root [data-import-devices]:not([data-import-devices~="mobile"]){display:none!important}}
+
 .ss-layout-controls{min-width:0;margin:14px 0;padding:12px;border:1px solid var(--theme-border);border-radius:10px}
 .ss-layout-controls legend{font-size:12px;font-weight:600;color:var(--theme-brand);padding:0 5px}
 .ss-layout-controls label{display:block;font-size:12px;margin:10px 0 6px;color:var(--theme-fg)}
@@ -2304,18 +2318,12 @@ body:not(.preview-mode) .ss-block .ss-mobile-tabs .ss-tab-btn{pointer-events:aut
   <div class="modal-backdrop"></div>
   <div class="modal-box" style="max-width:600px">
     <div class="modal-hd">
-      <h3>🌐 Clone a Website</h3>
+      <h3>Import a website</h3>
       <div style="flex:1"></div>
       <button class="btn-icon" onclick="SS.closeCloneModal()">✕</button>
     </div>
     <div class="modal-body" id="clone-body" style="padding:16px">
-      <p style="font-size:12px;color:var(--theme-fg-2);margin-bottom:12px">Paste HTML source of any webpage to recreate it as an editable Safe Studio page. On any site, right-click → View Page Source, select all, copy, and paste below.</p>
-      <textarea id="clone-html" style="width:100%;height:200px;font-family:var(--theme-font-mono);font-size:11px;padding:10px;border:1px solid var(--theme-border);border-radius:var(--radius);background:var(--theme-bg-3);color:var(--theme-fg);resize:vertical" placeholder="Paste HTML source here…"></textarea>
-      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
-        <button class="btn-primary" style="flex:1" onclick="SS.cloneFromHTML()">🌐 Clone Site</button>
-        <label style="font-size:11px;color:var(--theme-fg-3);display:flex;align-items:center;gap:4px"><input type="checkbox" id="clone-theme" checked> Apply theme</label>
-      </div>
-      <div id="clone-status" style="margin-top:8px;font-size:11px;color:var(--theme-fg-3)"></div>
+      <div id="intelligent-import-controls"></div>
     </div>
   </div>
 </div>
@@ -16110,7 +16118,7 @@ var SafeScript = (() => {
         let document2 = window2.document;
         const originalDocument = document2;
         const currentScript = originalDocument.currentScript;
-        const HTMLTemplateElement = window2.HTMLTemplateElement, Node = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser = window2.DOMParser, trustedTypes = window2.trustedTypes;
+        const HTMLTemplateElement = window2.HTMLTemplateElement, Node = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser2 = window2.DOMParser, trustedTypes = window2.trustedTypes;
         const ElementPrototype = Element.prototype;
         const cloneNode = lookupGetter(ElementPrototype, "cloneNode");
         const remove = lookupGetter(ElementPrototype, "remove");
@@ -16695,7 +16703,7 @@ var SafeScript = (() => {
           if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && NAMESPACE === HTML_NAMESPACE) dirty = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + dirty + "</body></html>";
           const dirtyPayload = trustedTypesPolicy ? _createTrustedHTML(dirty) : dirty;
           if (NAMESPACE === HTML_NAMESPACE) try {
-            doc = new DOMParser().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
+            doc = new DOMParser2().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
           } catch (_) {
           }
           if (!doc || !doc.documentElement) {
@@ -17644,7 +17652,14 @@ var SafeScript = (() => {
       }
       function attributes(sec, layout) {
         const s = settings(sec, layout);
-        return ' data-mobile-arrangement="' + s.mode + '"';
+        return ' data-mobile-arrangement="' + s.mode + '"' + importAttributes(sec);
+      }
+      function importAttributes(sec) {
+        const devices = Array.isArray(sec.importDevices) ? sec.importDevices.filter((d) => ["desktop", "tablet", "mobile"].includes(d)) : [];
+        return devices.length ? ' data-import-devices="' + devices.join(" ") + '"' : "";
+      }
+      function importRules(prefix, device) {
+        return prefix + '[data-import-devices]:not([data-import-devices~="' + device + '"]){display:none!important}';
       }
       function style(sec, layout) {
         const s = settings(sec, layout), widths = tracks(s.grid, s.width);
@@ -17669,6 +17684,13 @@ ${prefix}.ss-mobile-tabs{display:flex}${prefix}.ss-carousel-dots{display:flex}
 `;
       }
       var css = `
+${importRules("#cv-wrap.dev-desktop ", "desktop")}
+${importRules("#cv-wrap.dev-tablet ", "tablet")}
+${importRules("#cv-wrap.dev-mobile ", "mobile")}
+@media(min-width:1024px){${importRules("#ss-export-root ", "desktop")}}
+@media(min-width:768px) and (max-width:1023px){${importRules("#ss-export-root ", "tablet")}}
+@media(max-width:767px){${importRules("#ss-export-root ", "mobile")}}
+
 .ss-layout-controls{min-width:0;margin:14px 0;padding:12px;border:1px solid var(--theme-border);border-radius:10px}
 .ss-layout-controls legend{font-size:12px;font-weight:600;color:var(--theme-brand);padding:0 5px}
 .ss-layout-controls label{display:block;font-size:12px;margin:10px 0 6px;color:var(--theme-fg)}
@@ -17750,11 +17772,520 @@ ${rules("#cv-wrap.dev-mobile ")}
         columns,
         settings,
         attributes,
+        importAttributes,
         style,
         childStyle,
         css,
         prepare
       };
+    }
+  });
+
+  // src/intelligent-import.js
+  var require_intelligent_import = __commonJS({
+    "src/intelligent-import.js"(exports, module) {
+      var createPurifier = require_purify_cjs();
+      var devices = Object.freeze([
+        { device: "desktop", width: 1440, height: 1e3 },
+        { device: "tablet", width: 820, height: 1180 },
+        { device: "mobile", width: 390, height: 844 }
+      ]);
+      var properties = "display color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-align text-decoration text-transform white-space word-break overflow-wrap padding-top padding-right padding-bottom padding-left margin-top margin-right margin-bottom margin-left border-top border-right border-bottom border-left border-radius box-shadow opacity max-width min-height aspect-ratio object-fit object-position vertical-align list-style-type list-style-position grid-column grid-row grid-template-areas align-self justify-self align-items justify-items align-content justify-content row-gap column-gap".split(
+        " "
+      );
+      var containers = /* @__PURE__ */ new Set([
+        "BODY",
+        "MAIN",
+        "DIV",
+        "SECTION",
+        "ARTICLE",
+        "ASIDE",
+        "HEADER",
+        "FOOTER",
+        "NAV"
+      ]);
+      var maxHTML = 4 * 1024 * 1024;
+      function sourceURL(value) {
+        if (!value) return "";
+        const u = new URL(value);
+        if (!["https:", "http:"].includes(u.protocol) || u.username || u.password)
+          throw new Error("Use an HTTP(S) source URL without credentials.");
+        return u.href;
+      }
+      module.exports = function createImporter(security) {
+        const purifier = createPurifier(window);
+        let sequence = 0;
+        function absolute(value, base, navigation) {
+          if (!value) return "";
+          if (!base && !/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(value)) return "";
+          try {
+            return security.url(
+              new URL(value, base || "https://import.invalid/").href,
+              navigation ? "navigation" : "image"
+            );
+          } catch (_) {
+            return "";
+          }
+        }
+        async function inspect(capture, spec, report, tools, prefix) {
+          if (typeof capture.html !== "string" || capture.html.length > maxHTML || new TextEncoder().encode(capture.html).length > maxHTML)
+            throw new Error("Each capture must contain at most 4 MiB of HTML.");
+          const base = sourceURL(capture.url || report.url);
+          const original = new DOMParser().parseFromString(capture.html, "text/html");
+          if (original.querySelectorAll("*").length > 12e3)
+            throw new Error(
+              "Capture exceeds 12,000 elements. Split the source into smaller pages."
+            );
+          const styles = Array.from(original.querySelectorAll("style")).map((s) => s.textContent).join("\n") + "\n" + (typeof capture.cssText === "string" ? capture.cssText : "");
+          if (styles.length > maxHTML)
+            throw new Error("Capture styles exceed 4 MiB.");
+          if (!base && original.querySelector("[src],[href]"))
+            report.warnings.add(
+              "No original URL supplied; relative resource URLs cannot be resolved."
+            );
+          if (/url\(/i.test(styles))
+            report.warnings.add(
+              "CSS background images are omitted by the resource policy; recreate approved images in Studio."
+            );
+          for (const input of original.querySelectorAll(
+            "input[type=hidden],input[type=password]"
+          ))
+            input.remove();
+          const external = original.querySelectorAll('link[rel="stylesheet"]').length;
+          const scripts = original.querySelectorAll("script").length;
+          if (external && !capture.computed)
+            report.warnings.add(
+              "External stylesheets were not fetched. Supply a browser capture for their computed styles."
+            );
+          if (scripts)
+            report.warnings.add(
+              "Source scripts are not imported; interactive behavior needs Studio handlers."
+            );
+          if (original.querySelector("iframe,object,embed,canvas"))
+            report.warnings.add(
+              "Embedded frames, plug-ins and canvas drawings require manual replacement."
+            );
+          if (original.querySelector("img") && !capture.computed)
+            report.warnings.add(
+              "Images are not loaded during local analysis; intrinsic sizes may need review."
+            );
+          if (styles.includes("::before") || styles.includes("::after"))
+            report.warnings.add(
+              "Generated pseudo-element content may need manual recreation."
+            );
+          const imageChoices = /* @__PURE__ */ new Map();
+          Array.from(original.querySelectorAll("img")).forEach((img, i) => {
+            const key = "img" + i;
+            img.setAttribute("data-import-image", key);
+            imageChoices.set(key, {
+              srcset: img.getAttribute("srcset"),
+              sources: Array.from(
+                img.closest("picture")?.querySelectorAll("source") || []
+              ).map((s) => ({ media: s.media, type: s.type, srcset: s.srcset }))
+            });
+          });
+          const safe = purifier.sanitize(original.body.outerHTML, {
+            RETURN_DOM: true,
+            WHOLE_DOCUMENT: false,
+            FORBID_TAGS: [
+              "script",
+              "style",
+              "link",
+              "meta",
+              "base",
+              "iframe",
+              "object",
+              "embed",
+              "audio",
+              "video",
+              "source",
+              "track",
+              "template"
+            ],
+            FORBID_ATTR: ["srcdoc", "autofocus", "autoplay", "is"]
+          });
+          const resources = /* @__PURE__ */ new WeakMap();
+          for (const el of safe.querySelectorAll("*")) {
+            const saved = {};
+            for (const attr of Array.from(el.attributes)) {
+              if (/^(src|srcset|href|poster|action|formaction|xlink:href)$/i.test(
+                attr.name
+              )) {
+                saved[attr.name] = attr.value;
+                el.removeAttribute(attr.name);
+              }
+              if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+            }
+            resources.set(el, saved);
+          }
+          const frame = document.createElement("iframe");
+          frame.title = "Isolated import analysis";
+          frame.setAttribute("sandbox", "allow-same-origin");
+          frame.setAttribute("aria-hidden", "true");
+          frame.style.cssText = `position:fixed;left:-20000px;top:0;width:${spec.width}px;height:${spec.height}px;visibility:hidden;pointer-events:none;border:0`;
+          const ready = new Promise((resolve, reject) => {
+            frame.onload = resolve;
+            frame.onerror = () => reject(new Error("Could not open isolated analysis frame."));
+          });
+          frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;none&#39;; form-action &#39;none&#39;; base-uri &#39;none&#39;"><body></body>';
+          document.body.appendChild(frame);
+          try {
+            let index2 = function(el, path, depth = 0) {
+              if (depth > 64) throw new Error("Source nesting exceeds 64 levels.");
+              paths.set(el, path);
+              Array.from(el.children).forEach(
+                (c, i) => index2(c, path ? path + "." + i : String(i), depth + 1)
+              );
+            }, measured2 = function(el) {
+              const local = view.getComputedStyle(el), entry = supplied && Object.prototype.hasOwnProperty.call(
+                supplied,
+                el.getAttribute("data-import-key") || paths.get(el)
+              ) ? supplied[el.getAttribute("data-import-key") || paths.get(el)] : null;
+              return {
+                get: (p) => entry && typeof entry.style?.[p] === "string" ? entry.style[p] : local.getPropertyValue(p),
+                rect: entry && entry.rect && Number.isFinite(entry.rect.width) && Number.isFinite(entry.rect.top) ? entry.rect : el.getBoundingClientRect()
+              };
+            }, css2 = function(el, leaf) {
+              const m = measured2(el), out = [];
+              for (const prop of properties) {
+                if (!leaf && prop === "display") continue;
+                const val = m.get(prop);
+                if (val && !(prop === "background-image" && /url\(/i.test(val)))
+                  out.push(prop + ":" + val);
+              }
+              if (["fixed", "sticky", "absolute"].includes(m.get("position")))
+                report.warnings.add(
+                  "Positioned elements are converted to normal flow; review overlays and sticky navigation."
+                );
+              return security.css(out.join(";")) + "box-sizing:border-box;";
+            }, visible2 = function(el) {
+              const m = measured2(el);
+              return m.get("display") !== "none" && m.get("visibility") !== "hidden" && !el.hidden;
+            }, leafHTML2 = function(el) {
+              function copy(node, depth) {
+                if (depth > 32) throw new Error("Source nesting exceeds 32 levels.");
+                if (node.nodeType === 3) return doc.createTextNode(node.textContent);
+                if (node.nodeType !== 1 || !visible2(node))
+                  return doc.createTextNode("");
+                const clone = node.cloneNode(false), r = resources.get(node) || {};
+                clone.removeAttribute("data-import-key");
+                clone.removeAttribute("data-import-image");
+                clone.setAttribute("style", css2(node, true));
+                if (node.tagName === "IMG") {
+                  const width = measured2(node).rect.width;
+                  if (width > 0) {
+                    clone.style.width = width + "px";
+                    clone.style.maxWidth = "100%";
+                    clone.style.height = "auto";
+                  }
+                }
+                for (const name of ["src", "href", "poster", "cite", "xlink:href"]) {
+                  const raw = r[name] || node.getAttribute(name);
+                  if (raw) {
+                    const url = absolute(raw, base, name.includes("href"));
+                    if (url) clone.setAttribute(name, url);
+                  }
+                }
+                if (r.srcset)
+                  report.warnings.add(
+                    "Responsive image candidates are reduced to the captured or fallback image."
+                  );
+                for (const child of node.childNodes)
+                  clone.appendChild(copy(child, depth + 1));
+                return clone;
+              }
+              const box = doc.createElement("div");
+              box.appendChild(copy(el, 0));
+              return security.html(box.innerHTML);
+            }, canNest2 = function(el) {
+              if (!containers.has(el.tagName) || !el.children.length) return false;
+              if (Array.from(el.childNodes).some(
+                (n) => n.nodeType === 3 && n.textContent.trim()
+              ))
+                return false;
+              const display = measured2(el).get("display");
+              return /grid|flex/.test(display) || !Array.from(el.children).filter(visible2).some((c) => /^inline/.test(measured2(c).get("display")));
+            }, section2 = function(el, depth) {
+              if (depth > 12)
+                throw new Error(
+                  "Nested layout exceeds 12 levels. Split this page into smaller components."
+                );
+              const m = measured2(el), children = Array.from(el.children).filter(visible2).sort(
+                (a, b) => (parseInt(measured2(a).get("order")) || 0) - (parseInt(measured2(b).get("order")) || 0)
+              );
+              if (m.get("display").includes("flex") && /-reverse$/.test(m.get("flex-direction")))
+                children.reverse();
+              let grid = "1fr";
+              if (m.get("display").includes("grid")) {
+                const tracks = m.get("grid-template-columns").match(/\d+(?:\.\d+)?px/g) || [];
+                if (tracks.length > 1 && tracks.length <= 12) {
+                  const min = Math.max(1, Math.min(...tracks.map(parseFloat)));
+                  grid = tracks.map((t) => (parseFloat(t) / min).toFixed(4) + "fr").join(" ");
+                }
+              } else if (m.get("display").includes("flex") && !m.get("flex-direction").includes("column") && children.length > 1) {
+                const first = measured2(children[0]).rect;
+                const row = m.get("flex-wrap") === "nowrap" ? children : children.filter((c) => {
+                  const r = measured2(c).rect;
+                  return r.top < first.top + first.height - 1 && r.top + r.height > first.top + 1;
+                });
+                if (row.length > 1 && row.length <= 12) {
+                  const min = Math.max(
+                    1,
+                    Math.min(...row.map((c) => measured2(c).rect.width))
+                  );
+                  grid = row.map(
+                    (c) => (Math.max(1, measured2(c).rect.width) / min).toFixed(4) + "fr"
+                  ).join(" ");
+                }
+              }
+              const blocks = children.length ? children.map((c, i) => block2(c, depth + 1, i)) : [{ role: "content", tool: "", content: leafHTML2(el) }];
+              return {
+                layoutKey: "text-full",
+                desktopColumns: grid,
+                mobileLayout: "desktop",
+                padding: "0px",
+                gap: m.get("row-gap") === "normal" ? "0px" : m.get("row-gap") || "0px",
+                customCSS: css2(el, false),
+                customId: "Imported" + ++sequence,
+                blocks
+              };
+            }, block2 = function(el, depth, index3) {
+              if (canNest2(el)) {
+                const id = "_custom/import" + prefix + ++sequence, nested = section2(el, depth);
+                tools.push({
+                  id,
+                  kind: "nested-layout",
+                  name: (el.getAttribute("aria-label") || el.id || el.tagName.toLowerCase()) + " \xB7 " + spec.device,
+                  icon: "\u25A6",
+                  cat: "custom",
+                  desc: "Imported nested layout. Select the block and choose Edit layout contents.",
+                  structure: { sections: [nested], handlers: {}, classStyles: {} }
+                });
+                return {
+                  role: "content",
+                  tool: id,
+                  customId: "Layout" + index3,
+                  customCSS: "min-width:0;" + security.css(
+                    "grid-column:" + measured2(el).get("grid-column") + ";grid-row:" + measured2(el).get("grid-row") + ";"
+                  ),
+                  content: null
+                };
+              }
+              return {
+                role: /^H[1-6]$/.test(el.tagName) ? "heading" : el.tagName === "IMG" ? "media" : "content",
+                tool: "",
+                content: leafHTML2(el),
+                customId: "Content" + index3,
+                customCSS: "min-width:0;" + security.css(
+                  "grid-column:" + measured2(el).get("grid-column") + ";grid-row:" + measured2(el).get("grid-row") + ";"
+                )
+              };
+            };
+            var index = index2, measured = measured2, css = css2, visible = visible2, leafHTML = leafHTML2, canNest = canNest2, section = section2, block = block2;
+            await ready;
+            const doc = frame.contentDocument;
+            const style = doc.createElement("style");
+            style.textContent = styles;
+            doc.head.appendChild(style);
+            for (const attr of Array.from(original.body.attributes))
+              if (["style", "class", "dir", "lang"].includes(attr.name))
+                doc.body.setAttribute(attr.name, attr.value);
+            if (original.body.hasAttribute("data-import-key"))
+              doc.body.setAttribute(
+                "data-import-key",
+                original.body.getAttribute("data-import-key")
+              );
+            while (safe.firstChild) doc.body.appendChild(safe.firstChild);
+            const view = frame.contentWindow;
+            for (const img of doc.querySelectorAll("img[data-import-image]")) {
+              const choice = imageChoices.get(img.getAttribute("data-import-image"));
+              const source = choice.sources.find(
+                (s) => (!s.media || view.matchMedia(s.media).matches) && (!s.type || /^image\/(?:avif|webp|png|jpeg|gif)$/.test(s.type))
+              );
+              const set = source?.srcset || choice.srcset;
+              if (set && !capture.computed) {
+                const candidates2 = set.split(",").map((s) => {
+                  const m = s.trim().match(/^(\S+)(?:\s+(\d+(?:\.\d+)?)(w|x))?$/);
+                  return m ? { url: m[1], size: Number(m[2] || 1), unit: m[3] || "x" } : null;
+                }).filter(Boolean);
+                const target = img.getBoundingClientRect().width || spec.width;
+                candidates2.sort(
+                  (a, b) => (a.unit === "w" ? a.size : a.size * target) - (b.unit === "w" ? b.size : b.size * target)
+                );
+                const selected = candidates2.find(
+                  (c) => (c.unit === "w" ? c.size : c.size * target) >= target
+                ) || candidates2[candidates2.length - 1];
+                if (selected) resources.get(img).src = selected.url;
+              }
+            }
+            const paths = /* @__PURE__ */ new WeakMap();
+            index2(doc.body, "");
+            const supplied = capture.computed && typeof capture.computed === "object" ? capture.computed : null;
+            const candidates = Array.from(doc.body.childNodes).some(
+              (n) => n.nodeType === 3 && n.textContent.trim()
+            ) ? [doc.body] : Array.from(doc.body.children).filter(visible2);
+            const sections = candidates.map((el, i) => {
+              const sec = canNest2(el) ? section2(el, 0) : {
+                layoutKey: "text-full",
+                padding: "0px",
+                gap: "0px",
+                mobileLayout: "desktop",
+                blocks: [block2(el, 0, i)]
+              };
+              sec.importDevices = [spec.device];
+              sec.customId = spec.device.charAt(0).toUpperCase() + spec.device.slice(1) + (el.id || el.tagName.toLowerCase()).replace(/[^a-zA-Z0-9]/g, "") + (i + 1);
+              sec.customCSS = css2(doc.body, false) + "margin:0;" + (sec.customCSS || "");
+              return sec;
+            });
+            return {
+              sections,
+              keys: candidates.map((el, i) => el.tagName + ":" + (el.id || i)),
+              title: original.title,
+              seo: {
+                description: original.querySelector('meta[name="description"]')?.content || ""
+              }
+            };
+          } finally {
+            frame.remove();
+          }
+        }
+        async function analyze(input) {
+          const source = sourceURL(input.url || "");
+          if (JSON.stringify(input).length > 16 * 1024 * 1024)
+            throw new Error("Import bundle exceeds 16 MiB.");
+          const report = {
+            url: source,
+            devices: [],
+            warnings: /* @__PURE__ */ new Set(),
+            sections: 0,
+            nestedLayouts: 0
+          };
+          const provided = Array.isArray(input.captures) ? input.captures : [];
+          if (provided.length > 3 || new Set(provided.map((c) => c.device)).size !== provided.length || provided.some((c) => !devices.some((d) => d.device === c.device)))
+            throw new Error("Supply at most one capture for each device.");
+          const desktop = provided.find((c) => c.device === "desktop") || {
+            html: input.html,
+            url: source
+          };
+          if (typeof desktop.html !== "string" || !desktop.html.trim())
+            throw new Error(
+              "Supply desktop HTML or a desktop browser capture first."
+            );
+          const captures = devices.map(
+            (spec) => provided.find((c) => c.device === spec.device) || {
+              html: input[spec.device + "HTML"] || desktop.html,
+              url: source || desktop.url,
+              simulated: true
+            }
+          );
+          const tools = [], sections = [], sets = [];
+          let title = "", seo = {};
+          const prefix = Date.now().toString(36) + (++sequence).toString(36);
+          for (let i = 0; i < devices.length; i++) {
+            const capture = captures[i], spec = devices[i];
+            const result = await inspect(capture, spec, report, tools, prefix);
+            sections.push(...result.sections);
+            sets.push(result);
+            title = title || result.title;
+            seo = i === 0 ? result.seo : seo;
+            const separatelySupplied = provided.some((c) => c.device === spec.device) || !!input[spec.device + "HTML"] || spec.device === "desktop";
+            report.devices.push({
+              device: spec.device,
+              width: spec.width,
+              sections: result.sections.length,
+              evidence: provided.some((c) => c.device === spec.device) && capture.userAgent && capture.viewport?.width === spec.width ? "browser-capture" : separatelySupplied ? "supplied-html" : "viewport-simulation",
+              userAgent: typeof capture.userAgent === "string" ? capture.userAgent.slice(0, 500) : ""
+            });
+          }
+          if (!sections.length) throw new Error("No visible content detected.");
+          const lookup = new Map(tools.map((t) => [t.id, t]));
+          function canonical(value) {
+            if (Array.isArray(value)) return value.map(canonical);
+            if (!value || typeof value !== "object") return value;
+            const out = {};
+            for (const key of Object.keys(value).sort()) {
+              if (["customId", "importDevices"].includes(key)) continue;
+              if (key === "tool" && lookup.has(value[key]))
+                out.nested = canonical(lookup.get(value[key]).structure);
+              else out[key] = canonical(value[key]);
+            }
+            return out;
+          }
+          const aligned = sets.every(
+            (s) => JSON.stringify(s.keys) === JSON.stringify(sets[0].keys)
+          );
+          let reconciled = sections;
+          if (aligned) {
+            reconciled = [];
+            for (let i = 0; i < sets[0].sections.length; i++) {
+              const seen = /* @__PURE__ */ new Map();
+              for (const set of sets) {
+                const sec = set.sections[i], signature = JSON.stringify(canonical(sec));
+                if (seen.has(signature)) {
+                  const shared = seen.get(signature);
+                  shared.importDevices.push(...sec.importDevices);
+                  shared.customId = shared.customId.replace(
+                    /^(Desktop|Tablet|Mobile)/,
+                    "Shared"
+                  );
+                } else {
+                  seen.set(signature, sec);
+                  reconciled.push(sec);
+                }
+              }
+            }
+          }
+          const reachable = /* @__PURE__ */ new Set();
+          function visit(sections2) {
+            for (const sec of sections2)
+              for (const block of sec.blocks || []) {
+                if (block.tool === "") delete block.tool;
+                if (lookup.has(block.tool) && !reachable.has(block.tool)) {
+                  reachable.add(block.tool);
+                  visit(lookup.get(block.tool).structure.sections);
+                }
+              }
+          }
+          visit(reconciled);
+          const usedTools = tools.filter((t) => reachable.has(t.id));
+          report.reconciliation = {
+            alignedSourceOrder: aligned,
+            sharedSections: reconciled.filter((s) => s.importDevices.length > 1).length,
+            deviceSpecificSections: reconciled.filter(
+              (s) => s.importDevices.length === 1
+            ).length
+          };
+          report.sections = reconciled.length;
+          report.nestedLayouts = usedTools.length;
+          if (report.devices.some((d) => d.evidence === "viewport-simulation"))
+            report.warnings.add(
+              "Missing device responses use desktop HTML at that viewport; server-side mobile differences are unverified."
+            );
+          report.warnings.add(
+            "Layouts are sampled at three widths; exports use phone below 768px, tablet below 1024px, and desktop above. Review intermediate widths."
+          );
+          report.warnings.add(
+            "Shared identical sections update together; different device variants are independently editable. Review all three previews before publishing."
+          );
+          return security.model({
+            title: title || "Imported page",
+            seo,
+            sections: reconciled,
+            customTools: usedTools,
+            importReport: { ...report, warnings: Array.from(report.warnings) }
+          });
+        }
+        return Object.freeze({ analyze, devices, sourceURL });
+      };
+      module.exports.captureProperties = properties.concat([
+        "grid-template-columns",
+        "grid-template-rows",
+        "flex-direction",
+        "flex-wrap",
+        "position",
+        "visibility",
+        "order"
+      ]);
     }
   });
 
@@ -17902,7 +18433,8 @@ ${rules("#cv-wrap.dev-mobile ")}
         function walk(v) {
           if (!v || typeof v !== "object") return;
           for (const k of Object.keys(v)) {
-            if (k === "desktopColumns") v[k] = sectionLayouts.columns(v[k]);
+            if (k === "importDevices") v[k] = Array.isArray(v[k]) ? [...new Set(v[k].filter((d) => ["desktop", "tablet", "mobile"].includes(d)))] : [];
+            else if (k === "desktopColumns") v[k] = sectionLayouts.columns(v[k]);
             else if (k === "mobileMinColumnWidth")
               v[k] = sectionLayouts.number(v[k], 180, 120, 1200);
             else if (k === "mobileScrollWidth")
@@ -18061,6 +18593,7 @@ ${rules("#cv-wrap.dev-mobile ")}
         const previousHost = host;
         const previousOrigins = module.exports.resourceOrigins().join(" ");
         host = Object.freeze({
+          captureImport: typeof options.captureImport === "function" ? options.captureImport : null,
           publish: typeof options.publish === "function" ? options.publish : null,
           capabilities: Object.freeze(
             Object.assign(/* @__PURE__ */ Object.create(null), options.capabilities || {})
@@ -18295,6 +18828,17 @@ ${rules("#cv-wrap.dev-mobile ")}
         }
       };
       module.exports.previewResourceURL = (value) => resourceAllowed(value) ? url(value) : "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+      module.exports.importer = require_intelligent_import()(module.exports);
+      module.exports.hasImportCapture = () => !!(host && host.captureImport);
+      module.exports.captureImport = async (url2, signal) => {
+        if (!host || !host.captureImport) throw new Error("No capture service is connected. Upload captures or paste HTML instead.");
+        const source = module.exports.importer.sourceURL(url2);
+        if (!source) throw new Error("Enter the original page URL first.");
+        const result = await host.captureImport({ url: source, devices: module.exports.importer.devices.map((d) => ({ ...d })), signal });
+        if (signal && signal.aborted) throw new Error("Import cancelled.");
+        if (!result || !Array.isArray(result.captures)) throw new Error("Capture service must return a captures array.");
+        return result;
+      };
     }
   });
   return require_studio_security();
@@ -20917,7 +21461,7 @@ function renderSection(sec, si) {
   return `<div class="ss-section${isSel?' selected':''}${secClasses?' '+secClasses:''}${mobileCarousel}"
     id="sec-${si}"
     data-ss-id="${secCustomId}"
-    data-si="${si}"${mobileLayoutAttr}${mobileBpAttr}
+    data-si="${si}"${StudioSecurity.sectionLayouts.importAttributes(sec)}${mobileLayoutAttr}${mobileBpAttr}
     onclick="SS.onSectionClick(event,${si})">
   <div class="ss-section-hd">
     <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
@@ -21095,7 +21639,7 @@ function renderProps() {
   var saveStatus = StudioDocument.getElementById('ss-save-state');
   if (saveStatus && state._lastSaveError) saveStatus.textContent = 'Save failed';
   var recoverButton = StudioDocument.getElementById('ss-recover-btn');
-  try { if (recoverButton) recoverButton.style.display = localStorage.getItem('ss-recovery') ? '' : 'none'; } catch (e) {}
+  try { if (recoverButton) recoverButton.style.display = StudioHostStorage.getItem('ss-recovery') ? '' : 'none'; } catch (e) {}
   if (state.inspectorTab === 'outline') { renderOutlinePanel(pc); return; }
   if (state.inspectorTab === 'assets') { renderAssetsPanel(pc); return; }
   if (state.inspectorTab === 'add') { renderAddPanel(pc); return; }
@@ -21312,7 +21856,7 @@ function renderProps() {
         </div>
         <div class="prop-row" style="flex-direction:column;align-items:stretch;gap:5px">
           <label class="prop-label">Layout inside this block</label>
-          <button class="btn-secondary" onclick="SS.createNestedLayout(${si},${bi})">${getCustomTools().some(t => t.id === block.tool) ? 'Edit component contents' : 'Build layout inside'}</button>
+          <button class="btn-secondary" style="min-height:44px" onclick="SS.createNestedLayout(${si},${bi})">${getCustomTools().some(t => t.id === block.tool && isNestedLayoutTool(t)) ? 'Edit layout contents' : getCustomTools().some(t => t.id === block.tool) ? 'Edit component contents' : 'Build layout inside'}</button>
           <span style="font-size:10px;color:var(--theme-fg-3)">Add sections and content inside this block, or reuse them on another page.</span>
         </div>
         <div class="prop-row">
@@ -21480,6 +22024,7 @@ function onSectionClick(event, si) {
 }
 
 function selectSection(si) {
+  if (state.page.sections[si]?.importDevices?.length && !state.page.sections[si].importDevices.includes(state.device)) setDevice(state.page.sections[si].importDevices[0]);
   if (state.editing) stopEdit();
   state.sel = { kind:'section', si };
   renderCanvas();
@@ -21488,6 +22033,7 @@ function selectSection(si) {
 }
 
 function selectBlock(si, bi) {
+  if (state.page.sections[si]?.importDevices?.length && !state.page.sections[si].importDevices.includes(state.device)) setDevice(state.page.sections[si].importDevices[0]);
   if (state.editing && (state.editing.si !== si || state.editing.bi !== bi)) stopEdit();
   state.sel = { kind:'block', si, bi };
   if (state.tab !== 'blocks') { state.tab = 'blocks'; }
@@ -23644,7 +24190,7 @@ function onSectionLabelBlur(si, el) {
 function renderSectionLayoutControls(sec, si, layout) {
   const s = StudioSecurity.sectionLayouts.settings(sec, layout);
   const choices = [['stack','Stack — full-width columns'],['wrap','Wrap when needed'],['desktop','Keep desktop proportions'],['scroll','Scroll horizontally'],['accordion','Accordion'],['tabs','Tabs'],['carousel','Carousel']];
-  return `<fieldset class="ss-layout-controls"><legend>Responsive layout</legend>
+  return `${Array.isArray(sec.importDevices) ? '<fieldset class="ss-layout-controls"><legend>Imported section visibility</legend><p>Identical shared sections update together. Device-specific sections can be edited independently.</p>' + ['desktop','tablet','mobile'].map(device => '<label style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" style="width:20px;min-height:20px" aria-label="Show imported section on ' + device + '" ' + (sec.importDevices.includes(device)?'checked':'') + ' onchange="SS.toggleImportDevice(' + si + ',\'' + device + '\',this.checked)">' + device + '</label>').join('') + '</fieldset>' : ''}<fieldset class="ss-layout-controls"><legend>Responsive layout</legend>
     <label for="ss-desktop-columns">Desktop columns</label>
     <input id="ss-desktop-columns" class="prop-input" value="${escHtml(sec.desktopColumns||'')}" placeholder="${escHtml(layout.grid||'1fr')}" onchange="SS.updateSecProp(${si},'desktopColumns',this.value)" aria-describedby="ss-columns-help">
     <p id="ss-columns-help">Inherit the selected layout, or enter widths such as 4fr 1fr for an 80/20 split.</p>
@@ -25822,7 +26368,7 @@ function exportHTML() {
     const tabsBar = sec.mobileLayout === 'tabs' ? '\n  <div class="ss-mobile-tabs">' +
       sec.blocks.map((b,bi) => '<button class="ss-tab-btn'+(bi===0?' active':'')+'" data-export-tab="'+bi+'">'+(b.mobileTriggerLabel||b.role||'Tab '+(bi+1))+'</button>').join('') +
       '</div>' : '';
-    return `<section id="sec-${si}" data-ss-id="${sec.customId || defaultSectionId(si)}" class="ss-page-section ss-responsive-section ${carouselClass.trim()}"${StudioSecurity.sectionLayouts.attributes(sec,layout)} style="${StudioSecurity.sectionLayouts.style(sec,layout)}display:grid;grid-template-columns:${StudioSecurity.sectionLayouts.settings(sec,layout).grid};gap:${sec.gap||'0'};padding:${sec.padding||layout.padding||'40px 24px'};${layout.align==='center'?'text-align:center;':''}${bgStyle}"${mobileLayoutAttr}>${tabsBar}
+    return `<section id="sec-${si}" data-ss-id="${sec.customId || defaultSectionId(si)}" class="ss-page-section ss-responsive-section ${carouselClass.trim()}"${StudioSecurity.sectionLayouts.attributes(sec,layout)} style="${StudioSecurity.sectionLayouts.style(sec,layout)}display:grid;grid-template-columns:${StudioSecurity.sectionLayouts.settings(sec,layout).grid};gap:${sec.gap||'0'};padding:${sec.padding||layout.padding||'40px 24px'};${layout.align==='center'?'text-align:center;':''}${bgStyle}${escHtml(sec.customCSS||'')}"${mobileLayoutAttr}>${tabsBar}
   ${sec.blocks.map((b,bi) => {
     const html = blockInnerHTML(b,si,bi);
     const mobileMode = b.mobileDisplay || '';
@@ -25831,7 +26377,7 @@ function exportHTML() {
     const needsTrigger = mobileMode && mobileMode !== 'inline' && mobileMode !== 'hidden';
     const triggerHTML = needsTrigger ? '<div class="ss-accordion-trigger" data-export-toggle><span class="ss-trigger-label">'+triggerLabel+'</span><span class="ss-trigger-chevron">▾</span></div>' : '';
     const tabHidden = sec.mobileLayout === 'tabs' && bi > 0;
-    return `  <div id="block-${si}-${bi}" data-ss-id="${(sec.customId || defaultSectionId(si)) + '_' + (b.customId || defaultBlockId(bi))}" class="block block-${b.role}"${mobileAttr} data-mobile-tab="${tabHidden?'inactive':'active'}" style="${StudioSecurity.sectionLayouts.childStyle(sec,layout,bi)}">${triggerHTML}<div class="ss-block-body">${html}</div></div>`;
+    return `  <div id="block-${si}-${bi}" data-ss-id="${(sec.customId || defaultSectionId(si)) + '_' + (b.customId || defaultBlockId(bi))}" class="block block-${b.role}"${mobileAttr} data-mobile-tab="${tabHidden?'inactive':'active'}" style="${StudioSecurity.sectionLayouts.childStyle(sec,layout,bi)}${escHtml(b.customCSS||'')}">${triggerHTML}<div class="ss-block-body">${html}</div></div>`;
   }).join('\n  ')}
 </section>`;
   }).join('\n\n');
@@ -25931,11 +26477,11 @@ function save() {
     return;
   }
   try {
-    var oldPage = localStorage.getItem('ss-page');
+    var oldPage = StudioHostStorage.getItem('ss-page');
     if (oldPage && Date.now() - (state._lastCheckpointAt || 0) > 5 * 60 * 1000) {
       try {
-        var oldRecovery = { savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: JSON.parse(oldPage), handlers: StudioSecurity.model(JSON.parse(localStorage.getItem('ss-handlers') || '{}')) };
-        localStorage.setItem('ss-recovery', JSON.stringify(oldRecovery));
+        var oldRecovery = { savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: JSON.parse(oldPage), handlers: StudioSecurity.model(JSON.parse(StudioHostStorage.getItem('ss-handlers') || '{}')) };
+        StudioHostStorage.setItem('ss-recovery', JSON.stringify(oldRecovery));
         state._lastCheckpointAt = Date.now();
       } catch (checkpointError) {}
     }
@@ -25944,11 +26490,11 @@ function save() {
       var tempPage = Object.assign({}, state.page);
       tempPage.sections = state._pageState.sections;
       tempPage.title = state._pageState.title;
-      localStorage.setItem('ss-page', JSON.stringify(tempPage));
-      localStorage.setItem('ss-handlers', JSON.stringify(state._pageState.handlers));
+      StudioHostStorage.setItem('ss-page', JSON.stringify(tempPage));
+      StudioHostStorage.setItem('ss-handlers', JSON.stringify(state._pageState.handlers));
     } else {
-      localStorage.setItem('ss-page', JSON.stringify(state.page));
-      localStorage.setItem('ss-handlers', JSON.stringify(state.handlers));
+      StudioHostStorage.setItem('ss-page', JSON.stringify(state.page));
+      StudioHostStorage.setItem('ss-handlers', JSON.stringify(state.handlers));
     }
     // Save project if it exists
     if (state.project) {
@@ -25962,7 +26508,7 @@ function save() {
         pg.classStyles = state.page.classStyles;
         pg.assets = state.page.assets || [];
       }
-      localStorage.setItem('ss-project', JSON.stringify(state.project));
+      StudioHostStorage.setItem('ss-project', JSON.stringify(state.project));
     }
     state._lastSaveError = null;
     _setSaveState('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'Changes are saved in this browser');
@@ -25984,7 +26530,7 @@ function _setSaveState(text, title) {
 
 function _updateRecoveryButton() {
   try {
-    var available = !!localStorage.getItem('ss-recovery');
+    var available = !!StudioHostStorage.getItem('ss-recovery');
     var button = StudioDocument.getElementById('ss-recover-btn');
     if (button) button.style.display = available ? '' : 'none';
   } catch (e) {}
@@ -25992,7 +26538,7 @@ function _updateRecoveryButton() {
 
 function createRecoveryCheckpoint() {
   try {
-    localStorage.setItem('ss-recovery', JSON.stringify({ savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: state.page, handlers: state.handlers }));
+    StudioHostStorage.setItem('ss-recovery', JSON.stringify({ savedAt: new Date().toISOString(), pageId: state.project && state.project.pages[state.project.activePageIdx] ? state.project.pages[state.project.activePageIdx].id : null, page: state.page, handlers: state.handlers }));
     state._lastCheckpointAt = Date.now();
     _updateRecoveryButton();
     renderProps();
@@ -26002,7 +26548,7 @@ function createRecoveryCheckpoint() {
 
 function recoverLastCheckpoint() {
   try {
-    var checkpoint = JSON.parse(localStorage.getItem('ss-recovery') || 'null');
+    var checkpoint = JSON.parse(StudioHostStorage.getItem('ss-recovery') || 'null');
     if (!checkpoint || !checkpoint.page || !Array.isArray(checkpoint.page.sections)) { showToast('No usable recovery point was found.', 'err'); return; }
     if (!confirm('Restore the saved page from ' + new Date(checkpoint.savedAt).toLocaleString() + '? Current edits will be replaced.')) return;
     if (checkpoint.pageId && state.project && Array.isArray(state.project.pages)) {
@@ -26021,8 +26567,8 @@ function recoverLastCheckpoint() {
 
 function load() {
   try {
-    const pg = localStorage.getItem('ss-page');
-    const hd = localStorage.getItem('ss-handlers');
+    const pg = StudioHostStorage.getItem('ss-page');
+    const hd = StudioHostStorage.getItem('ss-handlers');
     if (pg) {
       const data = StudioSecurity.model(JSON.parse(pg));
       Object.assign(state.page, data);
@@ -26034,7 +26580,7 @@ function load() {
     // Load custom tools into BLOCK_TOOLS
     _syncCustomToolsToBT();
     // Load project
-    var proj = localStorage.getItem('ss-project');
+    var proj = StudioHostStorage.getItem('ss-project');
     if (proj) {
       try { state.project = StudioSecurity.model(JSON.parse(proj)); } catch(e2) {}
     }
@@ -26239,77 +26785,7 @@ function closeCloneModal() {
  * Parse pasted HTML source and create a Safe Studio page from it.
  * Runs entirely client-side — no server needed.
  */
-function cloneFromHTML() {
-  var html = StudioDocument.getElementById('clone-html').value.trim();
-  var applyTheme = StudioDocument.getElementById('clone-theme').checked;
-  var statusEl = StudioDocument.getElementById('clone-status');
-  if (!html) { showToast('Paste HTML source first', 'err'); return; }
-
-  statusEl.textContent = 'Analyzing…';
-
-  try {
-    // Parse HTML into a DOM
-    var parser = new DOMParser();
-    var doc = parser.parseFromString(html, 'text/html');
-
-    // Extract theme
-    var theme = _extractTheme(doc);
-
-    // Extract sections
-    var sections = _extractSections(doc);
-
-    if (sections.length === 0) {
-      statusEl.textContent = 'No sections detected. Try pasting the full page source.';
-      return;
-    }
-
-    // Extract page title
-    var title = doc.title || 'Cloned Page';
-
-    // Extract SEO
-    var seo = _extractSEO(doc);
-
-    // Apply to Safe Studio
-    pushUndo('Clone site');
-    state.page.title = title;
-    state.page.sections = sections;
-    state.page.seo = seo;
-
-    if (applyTheme) {
-      if (theme.brand) document.documentElement.style.setProperty('--theme-brand', theme.brand);
-      if (theme.accent2) document.documentElement.style.setProperty('--theme-accent-2', theme.accent2);
-      if (theme.bg) {
-        // Detect light vs dark from background luminance
-        var bgLum = _hexLuminance(theme.bg);
-        var mode = bgLum > 0.5 ? 'light' : 'dark';
-        state.page.theme.bg = mode;
-        document.documentElement.setAttribute('data-theme', mode);
-  StudioCanvas.sync();
-      }
-      // Import fonts if detected
-      if (theme.bodyFont) {
-        var fontName = theme.bodyFont.split(',')[0].replace(/['"]/g, '').trim();
-        if (fontName && fontName !== 'system-ui' && fontName !== 'sans-serif') {
-          var gUrl = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontName) + ':wght@400;500;600;700&display=swap';
-          if (!(state.page.fonts || []).find(function(f) { return f.name === fontName; })) {
-            if (!state.page.fonts) state.page.fonts = [];
-            state.page.fonts.push({ name: fontName, family: theme.bodyFont, url: gUrl });
-          }
-        }
-      }
-    }
-
-    updatePageTitleUI();
-    renderAll();
-    renderProjectTabs();
-    save();
-    closeCloneModal();
-    showToast('Cloned ' + sections.length + ' sections from "' + title + '"', 'ok');
-  } catch (err) {
-    statusEl.textContent = 'Error: ' + err.message;
-    showToast('Clone failed: ' + err.message, 'err');
-  }
-}
+function cloneFromHTML() { return SS.cloneFromHTML(); }
 
 /**
  * Extract theme colors and fonts from parsed HTML document.
@@ -26830,6 +27306,28 @@ async function publishProject() {
   return StudioSecurity.publish(getProjectSnapshot());
 }
 
+function getServerProjectSnapshot() {
+ var p=getProjectSnapshot();
+ p.pages.forEach(function(page){page.sections.forEach(function(sec,si){
+  var layout=LAYOUTS[sec.layoutKey]||{};
+  sec.desktopColumns=StudioSecurity.sectionLayouts.settings(sec,layout).grid;
+  sec.blocks.forEach(function(block,bi){
+   if(block.tool && block.tool!=='html' && block.tool!=='text' && (block.toolOptions || getCustomTools().find(t=>t.id===block.tool))) throw new Error('Native/custom tools require the connected tool adapter. Keep this project as a standalone export.');
+   block.content=blockInnerHTML(block,si,bi);block.tool='html';
+  });
+ });});return p;
+}
+window.getServerProjectSnapshot=getServerProjectSnapshot;
+window.loadServerProject=function(project){
+ var reviewed=validateImportData(project);
+ if(!reviewed.ok || reviewed.type!=='project') throw new Error('Invalid server project: '+reviewed.errors.join('; '));
+ while(state.editingToolId) exitToolEditor();
+ importProject(reviewed.data);renderProjectTabs();state.codeOpen=false;mobTab('canvas');
+ document.getElementById('ide-panels').classList.remove('open');
+ document.querySelectorAll('.ide-tab.active,.ide-panel.active').forEach(el=>el.classList.remove('active'));
+ document.getElementById('code-panel').classList.remove('open','mob-active');
+};
+window.getServerActivePageId=function(){return state.project.pages[state.project.activePageIdx].id;};
 function exportProject() {
   var data = getProjectSnapshot();
   var json = JSON.stringify(data, null, 2);
@@ -30120,6 +30618,205 @@ function tlNodeMenu(nodeId, x, y) {
     }
     guide.open = false;
   });
+})();
+
+/* A review step precedes any mutation of the current page. */
+(function () {
+	let pending = null,
+		generation = 0,
+		controller = null;
+	SS.toggleImportDevice = function (si, device, checked) {
+		const sec = state.page.sections[si];
+		const devices = Array.isArray(sec.importDevices)
+			? sec.importDevices.slice()
+			: ["desktop", "tablet", "mobile"];
+		const next = devices.filter((d) => d !== device);
+		if (checked) next.push(device);
+		if (!next.length) {
+			showToast("Keep at least one visible device.", "err");
+			renderProps();
+			return;
+		}
+		SS.updateSecProp(si, "importDevices", next);
+	};
+	const oldClose = SS.closeCloneModal;
+	const el = (id) => document.getElementById(id);
+	const field = (id, label, placeholder) =>
+		'<label for="' +
+		id +
+		'">' +
+		label +
+		'</label><textarea id="' +
+		id +
+		'" placeholder="' +
+		placeholder +
+		'"></textarea>';
+	SS.openCloneModal = function () {
+		generation++;
+		pending = null;
+		if (controller) controller.abort();
+		el("clone-modal").classList.add("open");
+		el("intelligent-import-controls").innerHTML =
+			"<style>#clone-modal .modal-box{max-width:720px;width:calc(100% - 20px);max-height:calc(100dvh - 24px);overflow:auto}#clone-modal label{display:block;margin:10px 0 5px;font-size:13px}#clone-modal textarea,#clone-modal input[type=url]{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:10px;color:var(--theme-fg);background:var(--theme-bg-3);border:1px solid var(--theme-border);border-radius:6px}#clone-modal textarea{height:120px;font-family:monospace}#clone-modal button,#clone-modal input[type=file]{min-height:44px}#clone-status{white-space:pre-wrap;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.clone-import-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.clone-import-actions button{flex:1;min-width:120px}</style>" +
+			"<p>Preserve content and nested layouts. Compare desktop, tablet and phone versions before replacing this page. Each device variant stays editable.</p>" +
+			'<label for="clone-url">Original page URL (resolves relative links and images)</label><input type="url" id="clone-url" placeholder="https://example.com/page">' +
+			'<div class="clone-import-actions"><button class="btn-secondary" id="clone-capture" onclick="SS.captureWebsiteImport()">Capture three devices</button><label>Upload capture bundle or HTML<input id="clone-file" type="file" accept=".json,.html,.htm" onchange="SS.readWebsiteImport(this)"></label></div>' +
+			'<p id="clone-capture-help"></p>' +
+			field(
+				"clone-html",
+				"Desktop HTML",
+				"Paste full HTML, including inline styles",
+			) +
+			'<details><summary style="min-height:44px;cursor:pointer">Separate tablet and phone responses (optional)</summary>' +
+			field(
+				"clone-tablet",
+				"Tablet HTML",
+				"Leave empty to simulate desktop HTML at tablet width",
+			) +
+			field(
+				"clone-mobile",
+				"Phone HTML",
+				"Leave empty to simulate desktop HTML at phone width",
+			) +
+			"</details>" +
+			'<div class="clone-import-actions"><button class="btn-primary" id="clone-analyze" onclick="SS.cloneFromHTML()">Analyze and review</button><button class="btn-primary" id="clone-apply" onclick="SS.applyWebsiteImport()" disabled>Replace current page</button></div><div id="clone-status" role="status" aria-live="polite"></div>';
+		const has = StudioSecurity.hasImportCapture();
+		el("clone-capture").disabled = !has;
+		el("clone-capture-help").textContent = has
+			? "Connected capture service checks each device separately."
+			: "No capture service connected. Paste HTML or upload a three-device capture bundle. One HTML response can simulate viewport changes, but cannot verify what a server sends to another device.";
+		for (const id of [
+			"clone-url",
+			"clone-html",
+			"clone-tablet",
+			"clone-mobile",
+		])
+			el(id).addEventListener("input", () => {
+				generation++;
+				pending = null;
+				el("clone-apply").disabled = true;
+			});
+	};
+	SS.closeCloneModal = function () {
+		generation++;
+		pending = null;
+		if (controller) controller.abort();
+		oldClose();
+	};
+	async function review(input) {
+		const version = ++generation;
+		pending = null;
+		el("clone-apply").disabled = true;
+		el("clone-status").textContent =
+			"Analyzing nested layouts at 1440, 820 and 390 pixels…";
+		try {
+			const result = await StudioSecurity.importer.analyze(input);
+			if (version !== generation) return;
+			pending = result;
+			const report = result.importReport;
+			el("clone-status").textContent =
+				result.title +
+				"\n" +
+				report.sections +
+				" sections · " +
+				report.reconciliation.sharedSections +
+				" shared · " +
+				report.nestedLayouts +
+				" nested layouts\n" +
+				report.devices
+					.map(
+						(d) => d.device + ": " + d.sections + " sections — " + d.evidence,
+					)
+					.join("\n") +
+				"\n\nReview:\n" +
+				report.warnings.map((w) => "• " + w).join("\n");
+			el("clone-apply").disabled = false;
+		} catch (error) {
+			if (version === generation)
+				el("clone-status").textContent =
+					"Import could not be analyzed: " + error.message;
+		}
+	}
+	SS.cloneFromHTML = function () {
+		return review({
+			url: el("clone-url").value.trim(),
+			html: el("clone-html").value,
+			tabletHTML: el("clone-tablet").value,
+			mobileHTML: el("clone-mobile").value,
+		});
+	};
+	SS.readWebsiteImport = async function (input) {
+		const file = input.files[0];
+		if (!file) return;
+		if (file.size > 16 * 1024 * 1024) {
+			el("clone-status").textContent = "Import file exceeds 16 MiB.";
+			return;
+		}
+		const token = ++generation;
+		try {
+			const text = await file.text();
+			if (token !== generation) return;
+			if (/\.json$/i.test(file.name)) {
+				const data = JSON.parse(text);
+				if (!data || !Array.isArray(data.captures))
+					throw new Error("Expected a captures array.");
+				if (data.url) el("clone-url").value = data.url;
+				await review({ url: el("clone-url").value, captures: data.captures });
+			} else {
+				el("clone-html").value = text;
+				await SS.cloneFromHTML();
+			}
+		} catch (error) {
+			if (token === generation) el("clone-status").textContent = error.message;
+		}
+	};
+	SS.captureWebsiteImport = async function () {
+		const token = ++generation;
+		pending = null;
+		el("clone-apply").disabled = true;
+		if (controller) controller.abort();
+		controller = new AbortController();
+		el("clone-status").textContent =
+			"Capturing desktop, tablet and phone responses…";
+		try {
+			const result = await StudioSecurity.captureImport(
+				el("clone-url").value.trim(),
+				controller.signal,
+			);
+			if (token === generation)
+				await review({
+					url: el("clone-url").value.trim(),
+					captures: result.captures,
+				});
+		} catch (error) {
+			if (token === generation) el("clone-status").textContent = error.message;
+		}
+	};
+	SS.applyWebsiteImport = function () {
+		if (!pending) return;
+		const imported = StudioSecurity.model(pending);
+		pushUndo("Import website");
+		state.page.title = imported.title;
+		state.page.sections = imported.sections;
+		state.page.seo = imported.seo;
+		state.page.customTools = (state.page.customTools || []).concat(
+			imported.customTools,
+		);
+		state.page.importReport = imported.importReport;
+		state.handlers = {};
+		state.sel = null;
+		_syncCustomToolsToBT();
+		setDevice("desktop");
+		updatePageTitleUI();
+		renderAll();
+		renderProjectTabs();
+		save();
+		SS.closeCloneModal();
+		showToast(
+			"Imported. Check desktop, tablet and phone previews; select a nested block and choose Edit layout contents.",
+			"ok",
+		);
+	};
 })();
 
 </script>
