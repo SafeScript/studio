@@ -4010,7 +4010,8 @@ function buildToolTemplate(structure, ancestry) {
     var blocks = (sec.blocks || []).map(function(b, bi) {
       var childTool = getCustomTools().find(function(t) { return t.id === b.tool && t.structure; });
       var html;
-      if (childTool) {
+      if (b.hostComponent) { html = window.StudioEmbedded ? StudioEmbedded.placeholder(b.hostComponent) : '<p>Host component requires embedded Studio.</p>';
+      } else if (childTool) {
         html = toolPath.indexOf(childTool.id) >= 0
           ? '<div class="ss-nested-cycle">Circular nested layout skipped.</div>'
           : buildToolTemplate(childTool.structure, toolPath.concat(childTool.id));
@@ -4272,6 +4273,7 @@ function renderBlock(block, bi, si) {
 }
 
 function blockInnerHTML(block, si, bi) {
+  if (block.hostComponent) return window.StudioEmbedded ? StudioEmbedded.placeholder(block.hostComponent) : '<p>Host component requires embedded Studio.</p>';
   var customTool = getCustomTools().find(function(t) { return t.id === block.tool && t.structure; });
   if (customTool) return buildToolTemplate(customTool.structure, [customTool.id]);
   return StudioSecurity.html(blockHTML(block, si, bi));
@@ -9103,6 +9105,7 @@ function loadSharedPreview() {
 }
 
 function exportHTML() {
+  if (window.StudioEmbedded && StudioEmbedded.hasComponents(getProjectSnapshot())) { showToast('Dynamic components require the approved host renderer. Export the project definitions instead.','err'); return; }
   StudioSecurity.cleanPage(state.page);
   const sections = state.page.sections.map((sec,si) => {
     const layout = LAYOUTS[sec.layoutKey]||{};
@@ -9218,6 +9221,7 @@ function copyThemeCSS() {
 
 /* ─── PERSISTENCE ───────────────────────────────────────── */
 function save() {
+  if (window.StudioEmbedded && StudioEmbedded.active) { StudioEmbedded.changed(); return; }
   if (state._sharedPreview) {
     _setSaveState('Preview copy', 'Changes in a shared preview stay in this tab. Export JSON to keep them.');
     return;
@@ -10022,7 +10026,7 @@ function getProjectSnapshot() {
 
   // Collect all custom tools
   var tools = getCustomTools().map(function(t) {
-    return { id: t.id, name: t.name, icon: t.icon, desc: t.desc, structure: t.structure };
+    return { id: t.id, kind: t.kind, name: t.name, icon: t.icon, desc: t.desc, structure: t.structure };
   });
 
   var data = {
@@ -10049,10 +10053,12 @@ function getProjectSnapshot() {
 }
 
 async function publishProject() {
+  if(window.StudioEmbedded && StudioEmbedded.active) return StudioEmbedded.review();
   return StudioSecurity.publish(getProjectSnapshot());
 }
 
 function getServerProjectSnapshot() {
+ if(window.StudioEmbedded && StudioEmbedded.active) return StudioEmbedded.snapshot();
  var p=getProjectSnapshot();
  p.pages.forEach(function(page){page.sections.forEach(function(sec,si){
   var layout=LAYOUTS[sec.layoutKey]||{};

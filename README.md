@@ -112,6 +112,12 @@ Imported content is sanitized before rendering. The canvas runs in a script-disa
 
 **[Content security and trusted host setup →](docs/security.md)** · **[Security verification →](SECURITY-VERIFICATION.md)**
 
+## Embedded Qbix applications
+
+A versioned host API supports revision-aware saves, scoped recovery, structured component bindings and an isolated read-only renderer. The matching Server/app integration is required before enabling connected capabilities.
+
+[Embedded protocol, Hebrews adapter and remaining live acceptance](docs/EMBEDDED-QBIX.md).
+
 ## Go deeper
 
 - [Safe Server adapter and scoped browser drafts](docs/SAFE-SERVER-ADAPTER.md)

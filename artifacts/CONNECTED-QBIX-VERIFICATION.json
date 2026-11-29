@@ -1,0 +1,67 @@
+{
+  "feature": "Embedded Qbix host protocol 1",
+  "testedAt": "2026-11-29T04:36:28.655724+00:00",
+  "suites": [
+    {
+      "report": "artifacts/EMBEDDED-HOST-RESULTS.json",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/QBIX-APP-CONTRACT-RESULTS.json",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/SECURITY-BOUNDARY-RESULTS.json",
+      "passed": 45,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/BUNDLE-VERIFICATION.json",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/SERVER-ADAPTER-RESULTS.json",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/INTELLIGENT-IMPORT-RESULTS.json",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/IMPORT-CAPTURE-RESULTS.json",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "report": "artifacts/QBIX-GUARD-RESULTS.json",
+      "passed": 40,
+      "failed": 0
+    }
+  ],
+  "passed": 143,
+  "failed": 0,
+  "realBrowserCrossOriginRendererFixture": true,
+  "phpAppSessionTests": "explicit stub Users/Q classes; not a live Qbix deployment",
+  "HebrewsInspected": [
+    "web/index.php",
+    "web/Q.inc.php",
+    "handlers/Hebrews/greeting/tool.php",
+    "handlers/Hebrews/home/response/content.php",
+    "handlers/Hebrews/welcome/response/content.php"
+  ],
+  "originalAppFilesModified": false,
+  "missingRuntime": "Configured external Platform path not present",
+  "remaining": [
+    "Wire Server callbacks, component schema and approved template/region renderers.",
+    "Establish real app-session bridge and top-level login fallback.",
+    "Provision complete Hebrews Platform/plugins plus isolated database/services.",
+    "Run live authentication, roles/revocation, branch publication and optional external-action acceptance."
+  ],
+  "engineChanged": false,
+  "publishedV110Unchanged": true
+}

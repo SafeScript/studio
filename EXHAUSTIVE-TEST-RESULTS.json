@@ -334,7 +334,7 @@
       "ok": true,
       "detail": {
         "file": "export-verification.html",
-        "bytes": 923190,
+        "bytes": 951481,
         "styleColor": "rgb(185, 35, 42)",
         "renderedText": "Export Verification Works\n\nRich text content. Double-click to edit.\n\nRich text content. Double-click to edit.\n\nColumn 1\nColumn 2\nColumn 3"
       }
@@ -500,7 +500,7 @@
       "ok": true,
       "detail": {
         "assetCount": 1,
-        "assetId": "asset-1795793465713-jruf2",
+        "assetId": "asset-1795917968736-5br0g",
         "tool": "Q/image",
         "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/K7cAAAAASUVORK5CYII=",
         "alt": "A sample pixel",
@@ -513,7 +513,7 @@
       "detail": {
         "title": "Nested Persistence",
         "checkpoint": true,
-        "status": "Saved 10:31 AM"
+        "status": "Saved 09:06 PM"
       }
     },
     {

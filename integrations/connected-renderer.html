@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connected application preview</title>
+<style>body{font:16px system-ui;margin:16px}section{padding:16px;border:1px solid #bbb;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap}</style>
+<h1>Read-only application preview</h1><p id="identity">Waiting for an approved Studio connection.</p><main id="content"></main>
+<script>
+// Serve on a separate approved renderer origin. The host MUST set this exact
+// control origin in its response before serving; never take it from a query string.
+const CONTROL_ORIGIN = window.STUDIO_CONTROL_ORIGIN;
+let context=null;const waiting=new Map();
+function send(message){parent.postMessage({protocol:1,nonce:context.nonce,runtime:context.runtime,...message},CONTROL_ORIGIN);}
+window.addEventListener('message',event=>{
+ if(!CONTROL_ORIGIN||event.origin!==CONTROL_ORIGIN||event.source!==parent)return;
+ const m=event.data;if(!m||m.protocol!==1)return;
+ if(m.type==='initialize'){
+  if(typeof m.nonce!=='string'||typeof m.runtime!=='string'||!Array.isArray(m.components)||m.components.length>200)return;
+  context={nonce:m.nonce,runtime:m.runtime};waiting.clear();document.getElementById('content').replaceChildren();
+  document.getElementById('identity').textContent='Read-only: application session is checked for every provider request.';
+  for(const c of m.components){const section=document.createElement('section');const h=document.createElement('h2');h.textContent=c.component;const text=document.createElement('pre');text.textContent=c.binding?'Loading…':'No live binding selected.';section.append(h,text);document.getElementById('content').append(section);if(c.binding){const requestId=crypto.randomUUID();waiting.set(requestId,text);send({type:'read',componentId:c.id,requestId});}}
+ }else if(context&&m.nonce===context.nonce&&m.runtime===context.runtime&&waiting.has(m.requestId)){
+  const text=waiting.get(m.requestId);waiting.delete(m.requestId);
+  text.textContent=m.type==='result'?(m.data==null?'No data':JSON.stringify(m.data,null,2)):'Provider unavailable or permission expired.';
+ }
+});
+</script></html>

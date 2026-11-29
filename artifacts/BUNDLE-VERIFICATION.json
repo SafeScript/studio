@@ -4,8 +4,8 @@
       "name": "Successive builds are byte-identical across every shipped entry point",
       "ok": true,
       "detail": {
-        "index.html": "a56e3d398b60c54fea5d31a3181c2373a0b5621395ffd85bbd2d55d186dacaed",
-        "safe-studio-standalone.html": "a56e3d398b60c54fea5d31a3181c2373a0b5621395ffd85bbd2d55d186dacaed",
+        "index.html": "abc0d9686c2cab3ee6a429e71a374dff971a6200308b17b7624449547ad21601",
+        "safe-studio-standalone.html": "abc0d9686c2cab3ee6a429e71a374dff971a6200308b17b7624449547ad21601",
         "safescript/safescript.js": "5448e50c563db52d138beea2f07f10d9dcaf97e859fb911adf8d2da4cb2e7336",
         "safescript/safescript.min.js": "6e3ab7640002cb8454337a40c3d7242b18149a95e20f9a2b8e4c7504b5dbd2b2",
         "safescript/_safescript-bundle.js": "5448e50c563db52d138beea2f07f10d9dcaf97e859fb911adf8d2da4cb2e7336"

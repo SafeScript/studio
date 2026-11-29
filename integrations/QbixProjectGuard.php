@@ -101,6 +101,7 @@ class SafeStudio_ProjectGuard
             $result = array();
             foreach ($value as $key => $child) {
                 if (++$nodes > $policy['maxNodes']) self::reject('project structure limit');
+                if ($key === 'hostComponent') self::reject('structured components require the connected component schema validator');
                 if (in_array((string)$key, array('__proto__','constructor','prototype'), true)) self::reject('blocked project key');
                 if (in_array((string)$key, array('content','template'), true) && $child !== null && !is_string($child)) self::reject('HTML must be a string');
                 if ($parent === 'handlers') {

@@ -17,7 +17,9 @@
     "test:layouts": "node tests/test-section-layouts.cjs",
     "test:import": "node tests/test-intelligent-import.cjs && node tests/test-import-capture.cjs",
     "capture:import": "node tools/capture-site.cjs",
-    "test:server-adapter": "node tests/test-server-adapter.cjs"
+    "test:server-adapter": "node tests/test-server-adapter.cjs",
+    "test:embedded": "node tests/test-embedded-host.cjs",
+    "test:qbix-app": "node tests/test-qbix-app.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

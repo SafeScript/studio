@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "name": "Versioned mount loads authoritative project and starts clean",
+      "ok": true
+    },
+    {
+      "name": "Structured components and typed props survive project round trip",
+      "ok": true
+    },
+    {
+      "name": "Unsupported component versions round trip and block publication",
+      "ok": true
+    },
+    {
+      "name": "Typed schemas reject unknown fields and forged provider names",
+      "ok": true
+    },
+    {
+      "name": "Save requires acknowledgement and advances exact expected revision",
+      "ok": true
+    },
+    {
+      "name": "Apply and review use the saved revision",
+      "ok": true
+    },
+    {
+      "name": "Conflict retains unsaved draft and server revision",
+      "ok": true
+    },
+    {
+      "name": "Concurrent edits during a save remain dirty",
+      "ok": true
+    },
+    {
+      "name": "Runtime switch aborts pending reads and rejects stale responses",
+      "ok": true
+    },
+    {
+      "name": "Live provider results never enter snapshot or browser recovery",
+      "ok": true
+    },
+    {
+      "name": "Recovery is explicit and restores only the matching scoped draft as unsaved",
+      "ok": true
+    },
+    {
+      "name": "Actions and unapproved renderer origins fail closed",
+      "ok": true
+    },
+    {
+      "name": "Forged preview messages cannot invoke management operations",
+      "ok": true
+    },
+    {
+      "name": "Phone toolbar and component inspector fit the viewport",
+      "ok": true
+    },
+    {
+      "name": "A real cross-origin renderer receives typed reads but cannot invoke apply",
+      "ok": true
+    },
+    {
+      "name": "Disposal restores standalone mode",
+      "ok": true
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

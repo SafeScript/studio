@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "name": "Named provider uses app session and filters community output",
+      "ok": true
+    },
+    {
+      "name": "Forged runtime is rejected",
+      "ok": true
+    },
+    {
+      "name": "Arbitrary handler invocation is rejected",
+      "ok": true
+    },
+    {
+      "name": "Arbitrary provider parameters are rejected",
+      "ok": true
+    },
+    {
+      "name": "Logout revokes the next read without reusing panel identity",
+      "ok": true
+    }
+  ],
+  "passed": 5,
+  "failed": 0
+}
