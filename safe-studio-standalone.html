@@ -2080,6 +2080,9 @@ body:not(.preview-mode) .ss-block .ss-mobile-tabs .ss-tab-btn{pointer-events:aut
         <button class="btn-sm" onclick="SS.exportProject()" title="Export project (.safestudio)">↓ Project</button>
         <button class="btn-sm" onclick="SS.exportJSON()" title="Export current page as JSON">↓ JSON</button>
         <button class="btn-sm btn-primary" onclick="SS.exportHTML()" title="Export as HTML">↓ HTML</button>
+        <button class="btn-sm" onclick="SS.exportDOCX()" title="Export as Word document">↓ DOCX</button>
+        <button class="btn-sm" onclick="SS.exportPDF()" title="Export as PDF">↓ PDF</button>
+        <button class="btn-sm" onclick="SS.exportPPTX()" title="Export as PowerPoint">↓ PPTX</button>
         <button class="btn-icon" id="btn-theme" onclick="SS.toggleTheme()" title="Toggle theme">◑</button>
       </div>
       <details class="hd-actions-mobile" id="hd-actions-mobile">
@@ -2094,6 +2097,9 @@ body:not(.preview-mode) .ss-block .ss-mobile-tabs .ss-tab-btn{pointer-events:aut
           <button class="hd-menu-action" onclick="SS.exportProject();this.closest('details').open=false">↓ Project</button>
           <button class="hd-menu-action" onclick="SS.exportJSON();this.closest('details').open=false">↓ JSON</button>
           <button class="hd-menu-action primary" onclick="SS.exportHTML();this.closest('details').open=false">↓ HTML</button>
+          <button class="hd-menu-action" onclick="SS.exportDOCX();this.closest('details').open=false">↓ DOCX</button>
+          <button class="hd-menu-action" onclick="SS.exportPDF();this.closest('details').open=false">↓ PDF</button>
+          <button class="hd-menu-action" onclick="SS.exportPPTX();this.closest('details').open=false">↓ PPTX</button>
           <button class="hd-menu-action" onclick="SS.toggleTheme();this.closest('details').open=false">◑ Theme</button>
         </div>
       </details>
@@ -27439,11 +27445,13 @@ function exportToolJSON(toolId) {
 function importJSON() {
   var input = document.createElement('input');
   input.type = 'file';
-  input.accept = '.json,.safestudio';
+  input.accept = '.json,.safestudio,.docx,.pptx';
   input.onchange = function() {
     var file = input.files[0];
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) { showToast('Import file is larger than 10 MB.', 'err'); return; }
+    if (file.name.match(/\.docx$/i)) { importDOCX(file); return; }
+    if (file.name.match(/\.pptx$/i)) { importPPTX(file); return; }
     var reader = new FileReader();
     reader.onload = function(e) {
       try {
@@ -27902,6 +27910,7 @@ window.SS = {
   // Clone & Import/Export
   openCloneModal, closeCloneModal, cloneFromHTML, importThemeFromHTML,
   exportProject, getProjectSnapshot, publishProject, importProject, exportPageJSON, exportToolJSON, importJSON, validateImportData, openImportReview, applyValidatedImport,
+  exportDOCX, importDOCX, exportPDF, exportPPTX, importPPTX,
   mobTab, openPage, ssLog, clearConsole, updateConsoleBadge, renderConsole,
   // Debug IDE
   dbgRun, dbgStep, dbgStepOver, dbgStepOut, dbgContinue, dbgStop, editLocal, showDebugError, dbgFocusErrorLine, copyDebugError,
@@ -27914,6 +27923,270 @@ window.SS = {
   undo, redo,
   pushUndo, renderCanvas, renderProps, dbgStartSession, save,
 };
+
+/* ═══════════════════════════════════════════════════════════
+   PPTX EXPORT (browser-side, loads pptxgenjs from CDN)
+═══════════════════════════════════════════════════════════ */
+function exportPPTX() {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+  s.onload = function() { _doExportPPTX(); };
+  s.onerror = function() { showToast('Failed to load pptxgenjs', 'err'); };
+  document.head.appendChild(s);
+}
+function _doExportPPTX() {
+  ensureProject();
+  var pg = state.project.pages[state.project.activePageIdx];
+  if (!state.editingToolId) {
+    pg.sections = state.page.sections; pg.handlers = state.handlers; pg.title = state.page.title;
+  }
+  var theme = pg.theme || { palette: 'indigo', bg: 'dark' };
+  var PALS = {
+    indigo:{dk1:'1A1C2E',lt1:'FFFFFF',dk2:'6B7280',lt2:'F3F4F6',accent1:'6366F1'},
+    blue:{dk1:'1E293B',lt1:'FFFFFF',dk2:'64748B',lt2:'F1F5F9',accent1:'3B82F6'},
+    emerald:{dk1:'1A2E2A',lt1:'FFFFFF',dk2:'6B7280',lt2:'F0FDF4',accent1:'10B981'},
+    rose:{dk1:'2E1A1E',lt1:'FFFFFF',dk2:'6B7280',lt2:'FFF1F2',accent1:'F43F5E'},
+    amber:{dk1:'2E2A1A',lt1:'FFFFFF',dk2:'6B7280',lt2:'FFFBEB',accent1:'F59E0B'},
+    cyan:{dk1:'1A2E2E',lt1:'FFFFFF',dk2:'6B7280',lt2:'ECFEFF',accent1:'06B6D4'}
+  };
+  var pal = PALS[theme.palette] || PALS.indigo;
+  var isDark = theme.bg === 'dark';
+  var pres = new PptxGenJS();
+  pres.layout = 'LAYOUT_WIDE';
+  pres.author = 'Safe Studio';
+  pres.title = pg.title || 'Presentation';
+  function strip(h){return(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/?(p|div|li|h[1-6]|tr)[^>]*>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/\n{3,}/g,'\n\n').trim();}
+  function heading(h){var m=(h||'').match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i);return m?strip(m[1]):strip(h).split('\n')[0];}
+  var slideCount = 0;
+  (pg.sections || []).forEach(function(sec) {
+    var layout = sec.layoutKey || 'text-full';
+    var cat = layout.split('-')[0];
+    var blocks = sec.blocks || [];
+    if (layout === 'nav-bar' || layout.startsWith('footer') || layout.startsWith('logo-bar')) return;
+    slideCount++;
+    var slide = pres.addSlide();
+    slide.background = { color: isDark ? pal.dk1 : pal.lt1 };
+    if (cat === 'hero' || cat === 'cta') {
+      var tb = blocks.find(function(b){return b.role==='heading';});
+      var txb = blocks.find(function(b){return b.role==='text';});
+      slide.addText(heading(tb ? tb.content : ''), {x:0.8,y:1.5,w:11.7,h:2,fontSize:44,bold:true,color:isDark?pal.lt1:pal.dk1,align:'center',isTextBox:true});
+      if (txb) slide.addText(strip(txb.content), {x:1.5,y:3.8,w:10.3,h:1.5,fontSize:20,color:isDark?pal.lt2:pal.dk2,align:'center',isTextBox:true});
+    } else if (cat === 'features' || cat === 'cards') {
+      var cols = blocks.length || 3;
+      var colW = (11.7 / cols) - 0.3;
+      blocks.forEach(function(b, i) {
+        var x = 0.8 + i * (colW + 0.3);
+        slide.addShape(pres.ShapeType.roundRect, {x:x,y:1.0,w:colW,h:5.0,fill:{color:isDark?'2A2D3E':'F5F6FA'},rectRadius:0.15});
+        slide.addText(strip(b.content), {x:x+0.2,y:1.2,w:colW-0.4,h:4.6,fontSize:13,color:isDark?pal.lt1:pal.dk1,isTextBox:true,margin:0,valign:'top'});
+      });
+    } else if (cat === 'stats') {
+      var cols2 = blocks.length || 3; var colW2 = 11.7 / cols2;
+      blocks.forEach(function(b, i) {
+        var txt = strip(b.content); var lines = txt.split('\n').filter(Boolean);
+        var x2 = 0.8 + i * colW2;
+        if (lines[0]) slide.addText(lines[0], {x:x2,y:2.0,w:colW2-0.3,h:1.5,fontSize:48,bold:true,color:pal.accent1,align:'center',isTextBox:true});
+        if (lines[1]) slide.addText(lines.slice(1).join('\n'), {x:x2,y:3.5,w:colW2-0.3,h:1.0,fontSize:14,color:isDark?pal.lt2:pal.dk2,align:'center',isTextBox:true});
+      });
+    } else {
+      var hb = blocks.find(function(b){return b.role==='heading';});
+      slide.addText(hb ? heading(hb.content) : (sec.customId || 'Content'), {x:0.8,y:0.4,w:11.7,h:0.8,fontSize:28,bold:true,color:isDark?pal.lt1:pal.dk1,isTextBox:true});
+      var y = 1.5;
+      blocks.forEach(function(b) {
+        if (b.role === 'heading') return;
+        var t = strip(b.content); if (!t) return;
+        var th = Math.min(t.split('\n').length * 0.35 + 0.3, 4);
+        slide.addText(t, {x:0.8,y:y,w:11.7,h:th,fontSize:14,color:isDark?pal.lt1:pal.dk1,isTextBox:true,margin:0,valign:'top'});
+        y += th + 0.2;
+      });
+    }
+  });
+  pres.writeFile({ fileName: (pg.title || 'presentation').replace(/\s+/g, '-').toLowerCase() + '.pptx' }).then(function() {
+    showToast('PPTX exported (' + slideCount + ' slides)', 'ok');
+  }).catch(function(e) { showToast('PPTX export failed: ' + e.message, 'err'); });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PPTX IMPORT (browser-side, loads JSZip from CDN)
+═══════════════════════════════════════════════════════════ */
+function importPPTX(file) {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+  s.onload = function() { _doParsePPTX(file); };
+  s.onerror = function() { showToast('Failed to load JSZip', 'err'); };
+  document.head.appendChild(s);
+}
+function _doParsePPTX(file) {
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    JSZip.loadAsync(e.target.result).then(function(zip) {
+      var slideFiles = [];
+      zip.forEach(function(p, f) {
+        var m = p.match(/^ppt\/slides\/slide(\d+)\.xml$/);
+        if (m) slideFiles.push({ num: parseInt(m[1]), path: p, file: f });
+      });
+      slideFiles.sort(function(a, b) { return a.num - b.num; });
+      var promises = slideFiles.map(function(sf) { return sf.file.async('string'); });
+      Promise.all(promises).then(function(xmls) {
+        var sections = [];
+        xmls.forEach(function(xml, idx) {
+          var bodies = xml.match(/<p:txBody>([\s\S]*?)<\/p:txBody>/g) || [];
+          var paras = [];
+          bodies.forEach(function(b) {
+            var pMatches = b.match(/<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g) || [];
+            pMatches.forEach(function(p) {
+              var rTexts = [];
+              (p.match(/<a:r\b[^>]*>([\s\S]*?)<\/a:r>/g) || []).forEach(function(r) {
+                (r.match(/<a:t[^>]*>([\s\S]*?)<\/a:t>/g) || []).forEach(function(t) {
+                  var c = t.replace(/<[^>]+>/g, '').trim(); if (c) rTexts.push(c);
+                });
+              });
+              var txt = rTexts.join(' '); if (txt) paras.push(txt);
+            });
+          });
+          if (paras.length === 0) return;
+          var sec = { customId: 'slide' + (idx + 1), blocks: [] };
+          if (paras.length <= 2 && paras.join(' ').length < 150) {
+            sec.layoutKey = 'hero-centered';
+            if (paras[0]) sec.blocks.push({ role: 'heading', content: '<h1>' + escHtml(paras[0]) + '</h1>' });
+            if (paras[1]) sec.blocks.push({ role: 'text', content: '<p>' + escHtml(paras[1]) + '</p>' });
+          } else if (paras.length >= 4) {
+            sec.layoutKey = 'features-3col';
+            if (paras[0]) sec.blocks.push({ role: 'heading', content: '<h2>' + escHtml(paras[0]) + '</h2>' });
+            for (var i = 1; i < paras.length; i++) sec.blocks.push({ role: 'text', content: '<p>' + escHtml(paras[i]) + '</p>' });
+          } else {
+            sec.layoutKey = 'text-full';
+            paras.forEach(function(p, pi) {
+              if (pi === 0 && p.length < 60) sec.blocks.push({ role: 'heading', content: '<h2>' + escHtml(p) + '</h2>' });
+              else sec.blocks.push({ role: 'text', content: '<p>' + escHtml(p) + '</p>' });
+            });
+          }
+          sections.push(sec);
+        });
+        var title = file.name.replace(/\.pptx$/i, '').replace(/[-_]/g, ' ');
+        var projectData = {
+          type: 'project', version: 1, name: title,
+          pages: [{ title: title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), theme: state.page.theme || { palette: 'indigo', bg: 'dark' }, sections: sections, seo: { title: title } }]
+        };
+        importProject(projectData); renderProjectTabs();
+        showToast('Imported PPTX: ' + sections.length + ' sections from ' + slideFiles.length + ' slides', 'ok');
+      });
+    }).catch(function(e) { showToast('PPTX parse error: ' + e.message, 'err'); });
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DOCX EXPORT (browser-side, loads docx from CDN)
+═══════════════════════════════════════════════════════════ */
+function exportDOCX() {
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/docx@9.1.1/build/index.umd.min.js';
+  script.onload = function() { _doExportDOCX(); };
+  script.onerror = function() { showToast('Failed to load docx library', 'err'); };
+  document.head.appendChild(script);
+}
+function _doExportDOCX() {
+  var D = window.docx;
+  ensureProject();
+  var pg = state.project.pages[state.project.activePageIdx];
+  if (!state.editingToolId) { pg.sections = state.page.sections; pg.handlers = state.handlers; pg.title = state.page.title; }
+  var theme = pg.theme || { palette: 'indigo' };
+  var palColors = { indigo:{brand:'6366F1',fg:'1A1C2E'}, blue:{brand:'3B82F6',fg:'1E293B'}, emerald:{brand:'10B981',fg:'1A2E2A'}, rose:{brand:'F43F5E',fg:'2E1A1E'}, amber:{brand:'F59E0B',fg:'2E2A1A'}, cyan:{brand:'06B6D4',fg:'1A2E2E'} };
+  var pal = palColors[theme.palette] || palColors.indigo;
+  function strip(h){return(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/?(p|div|li|tr)[^>]*>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/\n{3,}/g,'\n\n').trim();}
+  function extractH(html){var m=(html||'').match(/<h([1-6])[^>]*>([\s\S]*?)<\/h[1-6]>/i);return m?{level:parseInt(m[1]),text:strip(m[2])}:null;}
+  function hlMap(n){return[null,D.HeadingLevel.HEADING_1,D.HeadingLevel.HEADING_2,D.HeadingLevel.HEADING_3,D.HeadingLevel.HEADING_4,D.HeadingLevel.HEADING_5,D.HeadingLevel.HEADING_6][n]||D.HeadingLevel.HEADING_2;}
+  var children = [];
+  children.push(new D.Paragraph({heading:D.HeadingLevel.TITLE,children:[new D.TextRun({text:pg.title||'Untitled',bold:true,size:52,color:pal.brand})]}));
+  children.push(new D.Paragraph({text:''}));
+  (pg.sections||[]).forEach(function(sec){
+    var layout=sec.layoutKey||'text-full';
+    if(layout==='nav-bar'||layout.startsWith('footer')||layout.startsWith('logo-bar'))return;
+    (sec.blocks||[]).forEach(function(block){
+      var content=block.content||'';
+      var h=extractH(content);
+      if(h){children.push(new D.Paragraph({heading:hlMap(h.level),children:[new D.TextRun({text:h.text,bold:true,color:h.level<=2?pal.brand:pal.fg})]}));return;}
+      var liM=(content).match(/<li[^>]*>([\s\S]*?)<\/li>/gi)||[];
+      if(liM.length>0){liM.forEach(function(li){var t=strip(li);if(t)children.push(new D.Paragraph({bullet:{level:0},children:[new D.TextRun({text:t})]}));});return;}
+      var text=strip(content);if(!text)return;
+      var isQ=/<blockquote/i.test(content);
+      text.split('\n').filter(Boolean).forEach(function(line){children.push(new D.Paragraph({children:[new D.TextRun({text:line,italics:isQ})],indent:isQ?{left:720}:undefined}));});
+    });
+  });
+  var doc=new D.Document({creator:'Safe Studio',title:pg.title||'Document',sections:[{properties:{page:{margin:{top:1440,right:1440,bottom:1440,left:1440}}},children:children}]});
+  D.Packer.toBlob(doc).then(function(blob){
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(pg.title||'document').replace(/\s+/g,'-').toLowerCase()+'.docx';a.click();
+    showToast('DOCX exported','ok');
+  }).catch(function(e){showToast('DOCX export failed: '+e.message,'err');});
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DOCX IMPORT (browser-side, loads mammoth from CDN)
+═══════════════════════════════════════════════════════════ */
+function importDOCX(file) {
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
+  script.onload = function() { _doImportDOCX(file); };
+  script.onerror = function() { showToast('Failed to load mammoth library', 'err'); };
+  document.head.appendChild(script);
+}
+function _doImportDOCX(file) {
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    mammoth.convertToHtml({ arrayBuffer: e.target.result }).then(function(result) {
+      var html = result.value;
+      var tmp = document.createElement('div'); tmp.innerHTML = html;
+      var sections = []; var cur = null;
+      function ens(layout) { cur = { customId: 'sec' + (sections.length + 1), layoutKey: layout, blocks: [] }; sections.push(cur); }
+      Array.from(tmp.childNodes).forEach(function(node) {
+        if (node.nodeType !== 1) return;
+        var tag = node.tagName.toLowerCase(); var text = node.textContent.trim();
+        if (!text && !node.querySelector('img')) return;
+        if (/^h[1-6]$/.test(tag)) { var lv = parseInt(tag[1]); ens(lv <= 1 ? 'hero-centered' : 'text-full'); cur.blocks.push({ role: 'heading', content: '<' + tag + '>' + escHtml(text) + '</' + tag + '>' }); return; }
+        if (!cur) ens('text-full');
+        if (tag === 'table' || tag === 'ul' || tag === 'ol') { cur.blocks.push({ role: 'text', content: node.outerHTML }); }
+        else if (tag === 'blockquote') { cur.blocks.push({ role: 'text', content: '<blockquote>' + escHtml(text) + '</blockquote>' }); }
+        else if (node.querySelector('img')) { cur.blocks.push({ role: 'media', content: '<p><em>[Image]</em></p>' }); }
+        else { cur.blocks.push({ role: 'text', content: '<p>' + escHtml(text) + '</p>' }); }
+      });
+      if (sections.length === 0) { showToast('No content found in DOCX', 'err'); return; }
+      var title = file.name.replace(/\.docx$/i, '').replace(/[-_]/g, ' ');
+      importProject({ type: 'project', version: 1, name: title, pages: [{ title: title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), theme: state.page.theme || { palette: 'indigo', bg: 'dark' }, sections: sections, seo: { title: title } }] });
+      renderProjectTabs(); showToast('Imported DOCX: ' + sections.length + ' sections', 'ok');
+    }).catch(function(e) { showToast('DOCX parse error: ' + e.message, 'err'); });
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PDF EXPORT (browser-side, loads jsPDF + html2canvas from CDN)
+═══════════════════════════════════════════════════════════ */
+function exportPDF() {
+  var loaded = 0, needed = 2;
+  function check() { loaded++; if (loaded >= needed) _doExportPDF(); }
+  if (!window.jspdf) { var s1 = document.createElement('script'); s1.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'; s1.onload = check; s1.onerror = function() { showToast('Failed to load jsPDF', 'err'); }; document.head.appendChild(s1); } else { loaded++; }
+  if (!window.html2canvas) { var s2 = document.createElement('script'); s2.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; s2.onload = check; s2.onerror = function() { showToast('Failed to load html2canvas', 'err'); }; document.head.appendChild(s2); } else { loaded++; }
+  if (loaded >= needed) _doExportPDF();
+}
+function _doExportPDF() {
+  showToast('Generating PDF...', 'info');
+  var canvas = document.getElementById('cv-frame');
+  if (!canvas) { showToast('No canvas to export', 'err'); return; }
+  var wrap = document.getElementById('cv-wrap'); var origMaxW = wrap.style.maxWidth; wrap.style.maxWidth = '900px';
+  html2canvas(canvas, { scale: 2, useCORS: true, logging: false, backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--theme-bg').trim() || '#0d1117' }).then(function(canvasEl) {
+    wrap.style.maxWidth = origMaxW;
+    var imgData = canvasEl.toDataURL('image/jpeg', 0.92);
+    var pdfW = 210, pdfMargin = 15, contentW = pdfW - 2 * pdfMargin;
+    var scale = contentW / canvasEl.width; var contentH = canvasEl.height * scale;
+    var pdf = new jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    var pageH = 297 - 2 * pdfMargin; var pages = Math.ceil(contentH / pageH);
+    for (var i = 0; i < pages; i++) { if (i > 0) pdf.addPage(); pdf.addImage(imgData, 'JPEG', pdfMargin, pdfMargin - i * pageH, contentW, contentH); }
+    var totalPages = pdf.internal.getNumberOfPages();
+    for (var p = 1; p <= totalPages; p++) { pdf.setPage(p); pdf.setFontSize(9); pdf.setTextColor(180, 180, 180); pdf.text(p + ' / ' + totalPages, pdfW / 2, 297 - 8, { align: 'center' }); }
+    pdf.save((state.page.title || 'page').replace(/\s+/g, '-').toLowerCase() + '.pdf');
+    showToast('PDF exported (' + totalPages + ' page' + (totalPages > 1 ? 's' : '') + ')', 'ok');
+  }).catch(function(e) { wrap.style.maxWidth = origMaxW; showToast('PDF export failed: ' + e.message, 'err'); });
+}
 
 /* ═══════════════════════════════════════════════════════════
    DEBUG ENGINE — SafeScript 2.0 Integration
